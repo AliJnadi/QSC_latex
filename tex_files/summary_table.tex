@@ -1,0 +1,100 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{graphicx}
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Summary of observed performance trends.}
+\label{tab:conclusion_summary}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{clcclclc}
+\hline
+\multirow{2}{*}{Parameter Varied} &
+   &
+  \multicolumn{2}{c}{MSE trajectory {[}$m^2${]}} &
+   &
+  \multirow{2}{*}{SSE Random {[}m{]}} &
+   &
+  \multirow{2}{*}{Solver Time {[}sec{]}} \\ \cline{3-4}
+                      &  & Nominal                  & Random                   &  &                          &  &            \\ \hline
+Number of samples $N$ &  & $\approx$                & $\downarrow$ (QSC)       &  & $\downarrow$ (QSC)       &  & $\uparrow$ \\
+Sampling radius $R$   &  & $\uparrow$ (LQR $<$ QSC) & $\approx$                &  & $\approx$                &  & $\approx$  \\
+Uncertainty level $U$ &  & $\approx$                & $\uparrow$ (QSC $<$ LQR) &  & $\uparrow$ (QSC $<$ LQR) &  & $\approx$  \\
+Number of actuators   &  & $\downarrow$ (QSC)       & $\downarrow$ (QSC)       &  & $\downarrow$ (QSC)       &  & $\uparrow$ \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+% \begin{table}[H]
+% \centering
+% \renewcommand{\arraystretch}{1.2}
+% \caption{Summary of observed performance trends.}
+% \label{tab:conclusion_summary}
+% \resizebox{\linewidth}{!}{
+% \begin{tabular}{l c c c c}
+% \toprule
+% Parameter Varied &
+% MSE$_{\text{traj}}^{\text{nom}}$ &
+% MSE$_{\text{traj}}^{\text{ran}}$ &
+% SSE$_{\text{ran}}$ &
+% Solver Time \\
+% \midrule
+% Number of samples $N$ &
+% $\approx$ &
+% $\downarrow$ (QSC) &
+% $\downarrow$ (QSC) &
+% $\uparrow$ \\
+% Sampling radius $r$ &
+% $\uparrow$ (LQR $<$ QSC) &
+% $\approx$  &
+% $\approx$  &
+% $\approx$  \\
+% Uncertainty level &
+% $\approx$  &
+% $\uparrow$ (QSC $<$ LQR) &
+% $\uparrow$ (QSC $<$ LQR) &
+% $\approx$  \\
+% Number of actuators $n_{\text{act}}$ &
+% $\downarrow$ (QSC) &
+% $\downarrow$ (QSC) &
+% $\downarrow$ (QSC) &
+% $\uparrow$ \\
+% \bottomrule
+% \end{tabular}
+% }
+% \end{table}
+
+
+% \begin{table}[H]
+% \centering
+% \renewcommand{\arraystretch}{1.2}
+% \caption{High-level summary of observed performance trends.}
+% \label{tab:conclusion_summary}
+% \resizebox{\linewidth}{!}{
+% \begin{tabular}{l c c c c}
+% \toprule
+% Parameter Varied &
+% MSE$_{\text{traj}}^{\text{nom}}$ &
+% MSE$_{\text{traj}}^{\text{ran}}$ &
+% SS$_{\text{ran}}$ &
+% Solver Time \\
+% \midrule
+% Number of samples $N$ &
+% $\approx$ &
+% $\downarrow$ (QSC) &
+% $\downarrow$ (QSC) &
+% $\uparrow$ \\
+% Sampling radius $r$ &
+% $\approx$ &
+% $\downarrow$ (QSC) &
+% $\downarrow$ (QSC) &
+% $\uparrow$ \\
+% Uncertainty level &
+% $\uparrow$ (both) &
+% $\uparrow$ (QSC $<$ LQR) &
+% $\uparrow$ (QSC $<$ LQR) &
+% $\uparrow$ \\
+% \bottomrule
+% \end{tabular}
+% }
+% \end{table}

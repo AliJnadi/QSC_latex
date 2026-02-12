@@ -1,0 +1,1364 @@
+%%
+%% This is file `rcdgraph.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ltthm.dtx  (with options: `2ekernel')
+%%
+%% This is a generated file.
+%%
+%% Copyright 1993 1994 1995 1996 1997
+%% The LaTeX3 Project and any individual authors listed elsewhere
+%% in this file.
+%%
+%% For further copyright information, and conditions for modification
+%% and distribution, see the file legal.txt, and any other copyright
+%% notices in this file.
+%%
+%% This file is part of the LaTeX2e system.
+%% ----------------------------------------
+%%   This system is distributed in the hope that it will be useful,
+%%   but WITHOUT ANY WARRANTY; without even the implied warranty of
+%%   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+%%
+%%   For error reports concerning UNCHANGED versions of this file no
+%%   more than one year old, see bugs.txt.
+%%
+%%   Please do not request updates from us directly.  Primary
+%%   distribution is through the CTAN archives.
+%%
+%%
+%% IMPORTANT COPYRIGHT NOTICE:
+%%
+%% You are NOT ALLOWED to distribute this file alone.
+%%
+%% You are allowed to distribute this file under the condition that it
+%% is distributed together with all the files listed in manifest.txt.
+%%
+%% If you receive only some of these files from someone, complain!
+%%
+%%
+%% Permission is granted to copy this file to another file with a
+%% clearly different name and to customize the declarations in that
+%% copy to serve the needs of your installation, provided that you
+%% comply with the conditions in the file legal.txt.
+%%
+%% However, NO PERMISSION is granted to generate or to distribute a
+%% modified version of this file under its original name.
+%%
+%% You are NOT ALLOWED to change this file.
+%%
+%%
+%% MODIFICATION ADVICE:
+%%
+%% If you want to customize this file, it is best to make a copy of
+%% the source file(s) from which it was produced.  Use a different
+%% name for your copy(ies) and modify the copy(ies); this will ensure
+%% that your modifications do not get overwritten when you install a
+%% new release of the standard system.  You should also ensure that
+%% your modified source file does not generate any modified file with
+%% the same name as a standard file.
+%%
+%% You can then easily distribute your modifications by distributing
+%% the modified and renamed copy of the source file, taking care to
+%% observe the conditions in legal.txt; this will ensure that other
+%% users can safely use your modifications.
+%%
+%% You will also need to produce your own, suitably named, .ins file to
+%% control the generation of files from your source file; this file
+%% should contain your own preambles for the files it generates, not
+%% those in the standard .ins files.
+%%
+%% The names of the source files used are shown above.
+%%
+%% Copyright (C)  2001  A.V.Shirobokov
+%%
+%% 
+\NeedsTeXFormat{LaTeX2e}[1995/06/01]
+\ProvidesPackage{rcdgraph}[1999/13/09 v01.004 graph package (AS)]
+\RequirePackage{wrapfig}
+\newif\if@graphics
+\@graphicsfalse
+\newif\if@centerlast
+\@centerlastfalse
+\DeclareOption{graph}{\@graphicstrue}
+\DeclareOption{centerlast}{\@centerlasttrue}
+\ProcessOptions
+\if@graphics
+ \RequirePackage{graphicx}
+ \RequirePackage[dvips]{color}
+ \RequirePackage{epsfig}
+\fi
+\def\draft{\Gin@drafttrue\setlength\overfullrule{5pt}}
+\def\final{\Gin@draftfalse\setlength\overfullrule{0pt}}
+\ifx\undefined\fig@width@a\newlength\fig@width@a\fi
+\ifx\undefined\fig@width@b\newlength\fig@width@b\fi
+\ifx\undefined\fig@width@c\newlength\fig@width@c\fi
+\ifx\undefined\fig@width@d\newlength\fig@width@d\fi
+\ifx\undefined\caption@width\newlength\caption@width\fi
+\ifx\figup\undefined\newlength{\figup}\fi
+\ifx\wfigup\undefined\newlength{\wfigup}\fi
+\ifx\figsep\undefined\newlength{\figsep}\fi
+\def\fnum@figure{\figurename~\thefigure}
+\newsavebox{\wfigtemp}
+\newsavebox{\figtemp}
+\newsavebox{\ffigtemp}
+\newsavebox{\fffigtemp}
+\newsavebox{\ffffigtemp}
+\setlength{\wfigup}{\p@ plus\p@ minus\p@}
+\setlength{\figup}{5\p@ plus\p@ minus\p@}
+\setlength{\textfloatsep}{3ex}
+\setlength{\intextsep}{2.5ex}
+\def\captionfont{\small\normalfont}
+\newdimen\captionwidth
+\newdimen\captionmargin
+\captionmargin=0pt
+%
+\long\def\@an@arg#1{\@ifnextchar<{#1}{\@xan@arg{#1}}}
+\long\def\@xan@arg#1{#1<>}
+\long\def\@bk@arg#1{\@ifnextchar[{#1}{\@xbk@arg{#1}}}
+\long\def\@xbk@arg#1{#1[]}
+
+%%%%%%%%%%%%%%%%%%%% Captions %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\long\def\@caption#1[#2]#3{%
+  \par
+ \begingroup
+    \@parboxrestore
+    \if@minipage
+      \@setminipage
+    \fi
+    \captionfont
+    \@ifempty{#3}{\@makecaption{\csname fnum@#1\endcsname}{}}%
+        {\@makecaption{\csname fnum@#1\endcsname}{\ignorespaces #3}}\par
+ \endgroup}
+
+
+\long\def\@makecaption#1#2{%
+   \vskip\abovecaptionskip
+   \captionwidth=\hsize
+   \leftskip\captionmargin
+   \rightskip\captionmargin
+   \advance\captionwidth by -2\captionmargin
+   \@ifempty{#2}{\setbox\@tempboxa\hbox{#1}}%
+   {\setbox\@tempboxa\hbox{#1. \ignorespaces #2}}
+    \ifdim \wd\@tempboxa >\captionwidth
+        \if@centerlast
+              \advance\leftskip by 0pt plus 1fil%
+              \advance\rightskip by 0pt plus -1fil%
+              \parfillskip0pt plus 2fil%
+              \unhbox\@tempboxa\par
+        \else
+              \unhbox\@tempboxa\par
+        \fi
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+
+\long\def\@mkcaption#1#2{%
+   \refstepcounter{figure}%
+   \@ifempty{#1}{\hb@xt@#2{\hss{\captionfont\fnum@figure}\hss}}%
+    {\setbox\@tempboxa\hbox{{\captionfont\fnum@figure. \ignorespaces #1}}
+    \ifdim \wd\@tempboxa > #2%
+       \parbox[t]{#2}{\if@centerlast
+              \advance\leftskip by 0pt plus 1fil%
+              \advance\rightskip by 0pt plus -1fil%
+              \parfillskip0pt plus 2fil%
+              \captionfont\mbox{\fnum@figure}. \ignorespaces #1\par
+           \else
+              \captionfont\mbox{\fnum@figure}. \ignorespaces #1\par%
+           \fi}%
+    \else 
+       \hb@xt@#2{\hss\box\@tempboxa\hss}\fi}}%
+
+\long\def\@mkpcaption#1#2{%
+   \refstepcounter{figure}\parbox{#2}{%
+   \parindent=1.5em\captionfont\noindent\mbox{\fnum@figure}. #1}}
+
+\long\def\@mkplcaption#1#2{\parbox{#2}{\captionfont #1}}%
+
+\long\def\@mklcaption#1#2{%
+    \setbox\@tempboxa\hbox{\captionfont #1}%
+    \ifdim \wd\@tempboxa >#2%
+      {\parbox[t]{#2}{\captionfont #1}}
+    \else
+      \hb@xt@#2{\hss\box\@tempboxa\hss}\fi}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\cfig{\@an@arg{\@cfiga}}
+\def\@cfiga<#1>#2{\mbox{$\vcenter{\hbox{\includegraphics[#1]{#2}}}$}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% #1 - star, #2 - parametres, #3 - nstr, #4 - fig, #5 - caption,
+% #6 - width caption, #7 - key (0,1)
+
+\if@graphics
+  \def\@wfigur#1<#2>[#3]#4[#5][#6]#7{%
+  \ifx*#1 \def\@param{o} \else \def\@param{O}\fi%
+  \@ifempty{#6}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#4}}}
+      {\setlength{\fig@width@a}{#6}}
+   \ifdim \fig@width@a > 0.5\textwidth 
+      \@latex@warning{���㭮� "#4" ᫨誮� ��ப��! �� �㤥� ᤥ��� �몫�����!}
+      \@figur<#2>{#4}{#5}{#7}
+   \else                  
+    \ifx#3\@empty
+         \begin{wrapfigure}{\@param}{\fig@width@a}
+         \vspace*{\wfigup} 
+         \centering
+         \includegraphics[#2]{#4}\\[5pt] 
+         \ifnum #7 = 0
+            \@ifempty{#5}{}%\vskip -\baselineskip}%
+               {\@mklcaption{#5}{\fig@width@a}}
+         \else 
+               \@mkcaption{#5}{\fig@width@a}\label{#4}
+         \fi
+        \end{wrapfigure}
+     \else
+      \begin{wrapfigure}[#3]{\@param}{\fig@width@a}
+        \vspace*{\wfigup}
+        \centering
+        \includegraphics[#2]{#4}\\[5pt]
+        \ifnum #7 = 0
+          \@ifempty{#5}{}%\vskip -\baselineskip}%
+            {\@mklcaption{#5}{\fig@width@a}}
+        \else 
+          \@mkcaption{#5}{\fig@width@a}\label{#4}
+        \fi
+        \end{wrapfigure}
+      \fi
+   \fi}
+\else
+ \def\@wfigur#1<>[#2]#3[#4][#5]#6{%
+   \ifx*#1 \def\@param{o} \else \def\@param{O}\fi%
+   \input #3 \sbox{\wfigtemp}{\csname set#3\endcsname}
+   \@ifempty{#5}{\settowidth{\fig@width@a}{\usebox{\wfigtemp}}}
+   {\setlength{\fig@width@a}{#5}}
+   \ifdim \fig@width@a > 0.5\textwidth 
+      \@latex@warning{���㭮� "#3" ᫨誮� ��ப��! �� �㤥� ᤥ��� �몫�����!}
+      \@figur<>{#3}{#4}{#6}
+   \else                  
+    \ifx#2\@empty
+         \begin{wrapfigure}{\@param}{\fig@width@a}
+         \vspace*{\wfigup} 
+         \centering
+         \usebox{\wfigtemp}\\[5pt] 
+         \ifnum #6 = 0
+            \@ifempty{#4}{\vskip -\baselineskip}%
+               {\@mklcaption{#4}{\fig@width@a}}
+         \else 
+               \@mkcaption{#4}{\fig@width@a}\label{#3}
+         \fi
+        \end{wrapfigure}
+     \else
+       \par\begin{wrapfigure}[#2]{\@param}{\fig@width@a}
+        \vspace*{\wfigup}
+        \centering
+        \usebox{\wfigtemp}\\[5pt]
+        \ifnum #6 = 0
+          \@ifempty{#4}{\vskip -\baselineskip}%
+            {\@mklcaption{#4}{\fig@width@a}}
+        \else 
+          \@mkcaption{#4}{\fig@width@a}\label{#3}
+         \fi
+        \end{wrapfigure}
+      \fi
+  \fi}
+\fi
+
+\def\wfig{\@ifstar{\@wfig{*}}{\@wfig{}}}
+\def\@wfig#1{\@an@arg{\@wfiga{#1}}}
+\def\@wfiga#1<#2>{\@bk@arg{\@wfigb{#1}<#2>}}
+\def\@wfigb#1<#2>[#3]#4{\@ifnextchar[{\@wfigba{#1}<#2>[#3]{#4}}
+     {\@wfigc{#1}<#2>[#3]{#4}}}
+\def\@wfigc#1<#2>[#3]#4{\@ifnextchar({\@wfigca{#1}<#2>[#3]{#4}}
+     {\@wfigd{#1}<#2>[#3]{#4}}}
+\def\@wfigba#1<#2>[#3]#4[#5]{\@bk@arg{\@wfigg{#1}<#2>[#3]{#4}[#5]}}
+\def\@wfigca#1<#2>[#3]#4(#5){\@bk@arg{\@wfigh{#1}<#2>[#3]{#4}(#5)}}
+\def\@wfigg#1<#2>[#3]#4[#5][#6]{\@wfigur{#1}<#2>[#3]{#4}[#5][#6]{1}}
+\def\@wfigh#1<#2>[#3]#4(#5)[#6]{\@wfigur{#1}<#2>[#3]{#4}[#5][#6]{0}}
+\def\@wfigd#1<#2>[#3]#4{\@wfigur{#1}<#2>[#3]{#4}[][]{1}}
+
+%%%%%%%%%%%%%%%%%%% 1 ���㭮� %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\if@graphics
+ \def\@pfigure#1<#2>#3[#4][#5]{%
+  \@ifempty{#5}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#3}}}
+      {\setlength{\fig@width@a}{#5}}
+  \begin{figure#1}[!htb]
+    \setlength{\caption@width}{\hsize}%
+    \advance\caption@width by -\fig@width@a\advance\caption@width by -2em%
+    \@ifempty{#5}{\relax}{%
+            \ifdim #5 > \caption@width 
+                 \relax 
+            \else
+                 \setlength{\caption@width}{#5}
+            \fi}%
+    \ifodd\c@page
+      \begin{center}
+         \mbox{\@mkpcaption{#4}{\caption@width}\label{#3}\hspace{2em}%
+         \parbox{\fig@width@a}{\centering\includegraphics[#2]{#3}}}%
+      \end{center} 
+   \else
+      \begin{center}
+          \mbox{\parbox{\fig@width@a}{\centering\includegraphics[#2]{#3}}%
+          \hspace{2em}\@mkpcaption{#4}{\caption@width}\label{#3}}%
+      \end{center} 
+   \fi
+ \end{figure#1}}
+\else
+  \def\@pfigure#1<>#2[#3][#4]{%
+     \input #2 
+     \sbox{\figtemp}{\csname set#2\endcsname}
+     \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \begin{figure#1}[!htb]
+     \setlength{\caption@width}{\hsize}%
+     \advance\caption@width by -\fig@width@a\advance\caption@width by -2em%
+     \@ifempty{#4}{\relax}{%
+             \ifdim #4 > \caption@width 
+                  \relax 
+             \else
+                  \setlength{\caption@width}{#4}\fi}%
+     \ifodd\c@page
+       \begin{center}
+         \mbox{\@mkpcaption{#3}{\caption@width}\label{#2}\hspace{2em}%
+         \parbox{\fig@width@a}{\usebox{\figtemp}}}%
+       \end{center} 
+    \else
+       \begin{center}
+          \mbox{\parbox{\fig@width@a}{\usebox{\figtemp}}\hspace{2em}%
+          \@mkpcaption{#3}{\caption@width}\label{#2}}%
+       \end{center} 
+    \fi
+   \end{figure#1}}
+ \fi
+
+\if@graphics
+ \def\@pfigurep#1<#2>#3(#4)[#5]{%
+  \@ifempty{#5}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#3}}}
+      {\setlength{\fig@width@a}{#5}}
+  \begin{figure#1}[!htb]
+    \setlength{\caption@width}{\hsize}%
+    \advance\caption@width by -\fig@width@a\advance\caption@width by -2em%
+    \@ifempty{#5}{\relax}{%
+            \ifdim #5 > \caption@width 
+                 \relax 
+            \else
+                 \setlength{\caption@width}{#5}
+            \fi}%
+    \ifodd\c@page
+      \begin{center}
+         \mbox{\@mkplcaption{#4}{\caption@width}\hspace{2em}%
+         \parbox{\fig@width@a}{\centering\includegraphics[#2]{#3}}}%
+      \end{center} 
+   \else
+      \begin{center}
+          \mbox{\parbox{\fig@width@a}{\centering\includegraphics[#2]{#3}}%
+          \hspace{2em}\@mkplcaption{#4}{\caption@width}}%
+      \end{center} 
+   \fi
+     \label{#3}
+ \end{figure#1}}
+\else
+  \def\@pfigurep#1<>#2(#3)[#4]{%
+     \input #2 
+     \sbox{\figtemp}{\csname set#2\endcsname}
+     \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \begin{figure#1}[!htb]
+     \setlength{\caption@width}{\hsize}%
+     \advance\caption@width by -\fig@width@a\advance\caption@width by -2em%
+     \@ifempty{#4}{\relax}{%
+             \ifdim #4 > \caption@width 
+                  \relax 
+             \else
+                  \setlength{\caption@width}{#4}\fi}%
+     \ifodd\c@page
+       \begin{center}
+         \mbox{\@mkplcaption{#3}{\caption@width}\hspace{2em}%
+         \parbox{\fig@width@a}{\usebox{\figtemp}}}%
+       \end{center} 
+    \else
+       \begin{center}
+          \mbox{\parbox{\fig@width@a}{\usebox{\figtemp}}\hspace{2em}%
+          \@mkplcaption{#3}{\caption@width}}%
+       \end{center} 
+    \fi
+    \label{#2}\end{figure#1}}
+ \fi
+
+
+\def\pfig{\@ifstar{\@pfigs{*}}{\@pfigs{}}}
+\def\@pfigs#1{\@an@arg{\@pfig{#1}}}
+\def\@pfig#1<#2>#3{\@ifnextchar({\@pfigp{#1}<#2>{#3}}{\@pfigab{#1}<#2>{#3}}}
+\def\@pfigab#1<#2>#3{\@bk@arg{\@pfiga{#1}<#2>{#3}}}
+\def\@pfiga#1<#2>#3[#4]{\@bk@arg{\@pfigb{#1}<#2>{#3}[#4]}}
+\def\@pfigp#1<#2>#3(#4){\@bk@arg{\@pfigpb{#1}<#2>{#3}(#4)}}
+\def\@pfigb#1<#2>#3[#4][#5]{\@pfigure{#1}<#2>{#3}[#4][#5]}
+\def\@pfigpb#1<#2>#3(#4)[#5]{\@pfigurep{#1}<#2>{#3}(#4)[#5]}
+
+%%%%%%%%%%%%%%%%%%1 ���㭮� %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\if@graphics
+ \def\@figur#1<#2>#3#4#5{% ��������� ���㭮�
+    \begin{figure#1}[!ht]
+      \vspace*{\figup}
+        \begin{center}
+          \@ifempty{#2}
+              {\includegraphics{#3}}%
+               {\includegraphics[#2]{#3}}\vspace{-4mm}
+        \end{center}
+    \ifnum #5 = 0
+       \captionwidth=\hsize
+       \leftskip\captionmargin
+       \rightskip\captionmargin
+       \advance\captionwidth by -2\captionmargin
+       \@ifempty{#4}{\vskip -\baselineskip}%
+           {\@mklcaption{#4}{\captionwidth}}
+     \else 
+        \caption{#4}\label{#3}
+    \fi
+   \end{figure#1}}
+\else
+ \def\@figur#1<>#2#3#4{%
+   \input #2 
+   \begin{figure#1}[!ht]
+   \vspace*{\figup}
+   \begin{center}
+      \csname set#2\endcsname\vspace{-4mm}
+   \end{center}
+   \ifnum #4 = 0
+      \captionwidth=\hsize
+      \leftskip\captionmargin
+      \rightskip\captionmargin
+      \advance\captionwidth by -2\captionmargin
+      \@ifempty{#3}{\vskip -\baselineskip}%
+           {\@mklcaption{#3}{\captionwidth}}
+    \else 
+          \caption{#3}\label{#2}
+   \fi
+   \end{figure#1}}
+\fi
+ 
+\def\fig{\@ifstar{\@fig{*}}{\@fig{}}}
+\def\@fig#1{\@an@arg{\@figa{#1}}}
+\def\@figa#1<#2>#3{\@ifnextchar[{\@figaa{#1}<#2>{#3}}{\@figab{#1}<#2>{#3}}}
+\def\@figab#1<#2>#3{\@ifnextchar({\@figaba{#1}<#2>{#3}}{\@figabb{#1}<#2>{#3}}}
+\def\@figaa#1<#2>#3[#4]{\@figur{#1}<#2>{#3}{#4}{1}}
+\def\@figaba#1<#2>#3(#4){\@figur{#1}<#2>{#3}{#4}{0}}
+\def\@figabb#1<#2>#3{\@figur{#1}<#2>{#3}{}{1}}
+ 
+%%%%%%%%%%%%%%%%%%%% 2 figures %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% #1 - pararametres, #2 - fig1, #3 -caption1,
+% #4 - width1, #5 -parametres2, #6 - fig2, #7 - caption2, #8 - width2
+
+\if@graphics
+ \def\@ffigur#1<#2>#3[#4][#5]<#6>#7[#8][#9]{%
+  \@ifempty{#5}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#3}}}
+     {\setlength{\fig@width@a}{#5}}
+  \@ifempty{#9}{\settowidth{\fig@width@b}{\includegraphics[draft,#6]{#7}}}
+     {\setlength{\fig@width@b}{#9}}
+  \begin{figure#1}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \divide\figsep by3
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#3" � "#7" � ����!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#2]{#3}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#6]{#7}}\\
+   \noalign{\vspace{0.5em}}
+   \@mkcaption{#4}{\fig@width@a}\label{#3}
+     &\@mkcaption{#8}{\fig@width@b}\label{#7}%
+   \end{tabular}}
+ \end{figure#1}}
+\else
+ \def\@ffigur#1<>#2[#3][#4]<>#5[#6][#7]{%
+  \input #2 \sbox{\figtemp}{\csname set#2\endcsname} 
+  \input #5 \sbox{\ffigtemp}{\csname set#5\endcsname}
+  \@ifempty{#4}{\settowidth{\fig@width@a}{\usebox{\figtemp}}}
+               {\setlength{\fig@width@a}{#4}}
+  \@ifempty{#7}{\settowidth{\fig@width@b}{\usebox{\ffigtemp}}}
+               {\setlength{\fig@width@b}{#7}}
+ \begin{figure#1}[!ht]
+   \vspace*{\figup}\figsep=\hsize
+   \advance\figsep by -\fig@width@a \advance\figsep by -\fig@width@b
+   \divide\figsep by3
+   \ifdim\figsep < \z@
+   \typeout{}
+     \@latex@error{�� �㦭� �⠢��� ���㭪� "#2" � "#5" � ����!\MessageBreak
+     ��� ᫨誮� ��ப��}{\@eha}
+   \fi
+   \centerline{\tabcolsep=\z@%
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}%
+   &\parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}\\
+   \noalign{\vspace{0.5em}}
+   \@mkcaption{#3}{\fig@width@a}\label{#2}&\@mkcaption{#6}{\fig@width@b}\label{#5}%
+   \end{tabular}}
+ \end{figure#1}}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\if@graphics
+ \def\@ffigurpo#1<#2>#3(#4)[#5]<#6>#7[#8][#9]{%
+  \@ifempty{#5}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#3}}}
+     {\setlength{\fig@width@a}{#5}}
+  \@ifempty{#9}{\settowidth{\fig@width@b}{\includegraphics[draft,#6]{#7}}}
+     {\setlength{\fig@width@b}{#9}}
+  \begin{figure#1}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \divide\figsep by3
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#3" � "#7" � ����!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#2]{#3}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#6]{#7}}\\
+   \noalign{\vspace{0.2em}}
+   \@mklcaption{#4}{\fig@width@a}\label{#3}
+     &\@mkcaption{#8}{\fig@width@b}\label{#7}%
+   \end{tabular}}
+ \end{figure#1}}
+\else
+ \def\@ffigurpo#1<>#2(#3)[#4]<>#5[#6][#7]{%
+  \input #2 \sbox{\figtemp}{\csname set#2\endcsname} 
+  \input #5 \sbox{\ffigtemp}{\csname set#5\endcsname}
+  \@ifempty{#4}{\settowidth{\fig@width@a}{\usebox{\figtemp}}}
+               {\setlength{\fig@width@a}{#4}}
+  \@ifempty{#7}{\settowidth{\fig@width@b}{\usebox{\ffigtemp}}}
+               {\setlength{\fig@width@b}{#7}}
+ \begin{figure#1}[!ht]
+   \vspace*{\figup}\figsep=\hsize
+   \advance\figsep by -\fig@width@a \advance\figsep by -\fig@width@b
+   \divide\figsep by3
+   \ifdim\figsep < \z@
+   \typeout{}
+     \@latex@error{�� �㦭� �⠢��� ���㭪� "#2" � "#5" � ����!\MessageBreak
+     ��� ᫨誮� ��ப��}{\@eha}
+   \fi
+   \centerline{\tabcolsep=\z@%
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}%
+   &\parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}\\
+   \noalign{\vspace{0.2em}}
+   \@mklcaption{#3}{\fig@width@a}\label{#2}&
+    \@mkcaption{#6}{\fig@width@b}\label{#5}%
+   \end{tabular}}
+ \end{figure#1}}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\if@graphics
+ \def\@ffigurop#1<#2>#3[#4][#5]<#6>#7(#8)[#9]{%
+  \@ifempty{#5}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#3}}}
+     {\setlength{\fig@width@a}{#5}}
+  \@ifempty{#9}{\settowidth{\fig@width@b}{\includegraphics[draft,#6]{#7}}}
+     {\setlength{\fig@width@b}{#9}}
+  \begin{figure#1}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \divide\figsep by3
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#3" � "#7" � ����!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#2]{#3}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#6]{#7}}\\
+   \noalign{\vspace{0.2em}}
+   \@mkcaption{#4}{\fig@width@a}\label{#3}
+     &\@mklcaption{#8}{\fig@width@b}\label{#7}%
+   \end{tabular}}
+ \end{figure#1}}
+\else
+ \def\@ffigurop#1<>#2[#3][#4]<>#5(#6)[#7]{%
+  \input #2 \sbox{\figtemp}{\csname set#2\endcsname} 
+  \input #5 \sbox{\ffigtemp}{\csname set#5\endcsname}
+  \@ifempty{#4}{\settowidth{\fig@width@a}{\usebox{\figtemp}}}
+               {\setlength{\fig@width@a}{#4}}
+  \@ifempty{#7}{\settowidth{\fig@width@b}{\usebox{\ffigtemp}}}
+               {\setlength{\fig@width@b}{#7}}
+ \begin{figure#1}[!ht]
+   \vspace*{\figup}\figsep=\hsize
+   \advance\figsep by -\fig@width@a \advance\figsep by -\fig@width@b
+   \divide\figsep by3
+   \ifdim\figsep < \z@
+   \typeout{}
+     \@latex@error{�� �㦭� �⠢��� ���㭪� "#2" � "#5" � ����!\MessageBreak
+     ��� ᫨誮� ��ப��}{\@eha}
+   \fi
+   \centerline{\tabcolsep=\z@%
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}%
+   &\parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}\\
+   \noalign{\vspace{0.2em}}
+   \@mkcaption{#3}{\fig@width@a}\label{#2}&\@mklcaption{#6}{\fig@width@b}\label{#5}%
+   \end{tabular}}
+ \end{figure#1}}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\if@graphics
+ \def\@ffigurpp#1<#2>#3(#4)[#5]<#6>#7(#8)[#9]{%
+  \@ifempty{#5}{\settowidth{\fig@width@a}{\includegraphics[draft,#2]{#3}}}
+     {\setlength{\fig@width@a}{#5}}
+  \@ifempty{#9}{\settowidth{\fig@width@b}{\includegraphics[draft,#6]{#7}}}
+     {\setlength{\fig@width@b}{#9}}
+  \begin{figure#1}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \divide\figsep by3
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#3" � "#7" � ����!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#2]{#3}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#6]{#7}}\\
+   \noalign{\vspace{0.5em}}
+   \@mklcaption{#4}{\fig@width@a}\label{#3}
+     &\@mklcaption{#8}{\fig@width@b}\label{#7}%
+   \end{tabular}}
+ \end{figure#1}}
+\else
+ \def\@ffigurpp#1<>#2(#3)[#4]<>#5(#6)[#7]{%
+  \input #2 \sbox{\figtemp}{\csname set#2\endcsname} 
+  \input #5 \sbox{\ffigtemp}{\csname set#5\endcsname}
+  \@ifempty{#4}{\settowidth{\fig@width@a}{\usebox{\figtemp}}}
+               {\setlength{\fig@width@a}{#4}}
+  \@ifempty{#7}{\settowidth{\fig@width@b}{\usebox{\ffigtemp}}}
+               {\setlength{\fig@width@b}{#7}}
+ \begin{figure#1}[!ht]
+   \vspace*{\figup}\figsep=\hsize
+   \advance\figsep by -\fig@width@a \advance\figsep by -\fig@width@b
+   \divide\figsep by3
+   \ifdim\figsep < \z@
+   \typeout{}
+     \@latex@error{�� �㦭� �⠢��� ���㭪� "#2" � "#5" � ����!\MessageBreak
+     ��� ᫨誮� ��ப��}{\@eha}
+   \fi
+   \centerline{\tabcolsep=\z@%
+   \begin{tabular}{c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}%
+   &\parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}\\
+   \noalign{\vspace{0.5em}}
+   \@mklcaption{#3}{\fig@width@a}\label{#2}&\@mklcaption{#6}{\fig@width@b}\label{#5}%
+   \end{tabular}}
+ \end{figure#1}}
+\fi
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\ffig{\@ifstar{\@ffigs{*}}{\@ffigs{}}}
+\def\@ffigs#1{\@an@arg{\@ffigss{#1}}}
+\def\@ffigss#1<#2>#3{\@ifnextchar({\@ffigp{#1}<#2>{#3}}{\@ffig{#1}<#2>{#3}}}
+\def\@ffigp#1<#2>#3(#4){\@bk@arg{\@ffigpa{#1}<#2>{#3}(#4)}}
+\def\@ffigpa#1<#2>#3(#4)[#5]{\@an@arg{\@ffigpb{#1}<#2>{#3}(#4)[#5]}}
+\def\@ffigpb#1<#2>#3(#4)[#5]<#6>#7{%
+  \@ifnextchar({\@ffigpp{#1}<#2>{#3}(#4)[#5]<#6>{#7}}
+               {\@ffigpc{#1}<#2>{#3}(#4)[#5]<#6>{#7}}}
+\def\@ffigpp#1<#2>#3(#4)[#5]<#6>#7(#8){\@bk@arg{\@ffigppa{#1}<#2>{#3}(#4)[#5]<#6>{#7}(#8)}}
+\def\@ffigppa#1<#2>#3(#4)[#5]<#6>#7(#8)[#9]{\@ffigurpp{#1}<#2>{#3}(#4)[#5]<#6>{#7}(#8)[#9]}
+
+\def\@ffigpc#1<#2>#3(#4)[#5]<#6>#7{\@bk@arg{\@ffigpd{#1}<#2>{#3}(#4)[#5]<#6>{#7}}}
+\def\@ffigpd#1<#2>#3(#4)[#5]<#6>#7[#8]{\@bk@arg{\@ffigpda{#1}<#2>{#3}(#4)[#5]<#6>{#7}[#8]}}
+\def\@ffigpda#1<#2>#3(#4)[#5]<#6>#7[#8][#9]{\@ffigurpo{#1}<#2>{#3}(#4)[#5]<#6>{#7}[#8][#9]}
+\def\@ffig#1<#2>#3{\@bk@arg{\@ffiga{#1}<#2>{#3}}}
+\def\@ffiga#1<#2>#3[#4]{\@bk@arg{\@ffigb{#1}<#2>{#3}[#4]}}
+\def\@ffigb#1<#2>#3[#4][#5]{\@an@arg{\@ffigc{#1}<#2>{#3}[#4][#5]}}
+\def\@ffigc#1<#2>#3[#4][#5]<#6>#7{%
+        \@ifnextchar({\@ffigdp{#1}<#2>{#3}[#4][#5]<#6>{#7}}
+                     {\@ffigcd{#1}<#2>{#3}[#4][#5]<#6>{#7}}}  
+\def\@ffigdp#1<#2>#3[#4][#5]<#6>#7(#8){%
+       \@bk@arg{\@ffigdpp{#1}<#2>{#3}[#4][#5]<#6>{#7}(#8)}}
+\def\@ffigdpp#1<#2>#3[#4][#5]<#6>#7(#8)[#9]{\@ffigurop{#1}<#2>{#3}[#4][#5]<#6>{#7}(#8)[#9]}
+\def\@ffigcd#1<#2>#3[#4][#5]<#6>#7{\@bk@arg{\@ffigd{#1}<#2>{#3}[#4][#5]<#6>{#7}}}
+\def\@ffigd#1<#2>#3[#4][#5]<#6>#7[#8]{\@bk@arg{\@ffigf{#1}<#2>{#3}[#4][#5]<#6>{#7}[#8]}}
+\def\@ffigf#1<#2>#3[#4][#5]<#6>#7[#8][#9]{\@ffigur{#1}<#2>{#3}[#4][#5]<#6>{#7}[#8][#9]}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%  3 ���㭪�  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% #1 - parametres1, #2 - fig1, #3 - caption1, 
+% #4 - parameters2, #5 - fig2, #6 - caption2,
+% #7 - parametres3, #8 - fig3, #9 - caption3 
+
+%%%%%%%%%  ooo
+
+\if@graphics
+ \def\@fffigurooo<#1>#2[#3]<#4>#5[#6]<#7>#8[#9]{%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+   \@mkcaption{#3}{\fig@width@a}\label{#2}
+     &\@mkcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mkcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffigurooo<>#1[#2]<>#3[#4]<>#5[#6]{%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mkcaption{#2}{\fig@width@a}\label{#1}&
+     \@mkcaption{#4}{\fig@width@b}\label{#3}&
+     \@mkcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%%%%%% ppo
+
+\if@graphics
+ \def\@fffigurppo<#1>#2(#3)<#4>#5(#6)<#7>#8[#9]{%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+   \@mklcaption{#3}{\fig@width@a}\label{#2}
+     &\@mklcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mkcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffigurppo<>#1(#2)<>#3(#4)<>#5[#6]{%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mklcaption{#2}{\fig@width@a}\label{#1}&
+     \@mklcaption{#4}{\fig@width@b}\label{#3}&
+     \@mkcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%%%%%%% oop
+
+\if@graphics
+ \def\@fffiguroop<#1>#2[#3]<#4>#5[#6]<#7>#8(#9){%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+      \@mkcaption{#3}{\fig@width@a}\label{#2}
+     &\@mkcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mklcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffiguroop<>#1[#2]<>#3[#4]<>#5(#6){%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mkcaption{#2}{\fig@width@a}\label{#1}&
+     \@mkcaption{#4}{\fig@width@b}\label{#3}&
+     \@mklcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%%%%%%%% opo
+
+\if@graphics
+ \def\@fffiguropo<#1>#2[#3]<#4>#5(#6)<#7>#8[#9]{%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+      \@mkcaption{#3}{\fig@width@a}\label{#2}
+     &\@mklcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mkcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffiguropo<>#1[#2]<>#3(#4)<>#5[#6]{%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mkcaption{#2}{\fig@width@a}\label{#1}&
+     \@mklcaption{#4}{\fig@width@b}\label{#3}&
+     \@mkcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%%%%%%%% poo
+
+\if@graphics
+ \def\@fffigurpoo<#1>#2(#3)<#4>#5[#6]<#7>#8[#9]{%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+      \@mklcaption{#3}{\fig@width@a}\label{#2}
+     &\@mkcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mkcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffigurpoo<>#1(#2)<>#3[#4]<>#5[#6]{%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mklcaption{#2}{\fig@width@a}\label{#1}&
+     \@mkcaption{#4}{\fig@width@b}\label{#3}&
+     \@mkcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%%  pop
+
+\if@graphics
+ \def\@fffigurpop<#1>#2(#3)<#4>#5[#6]<#7>#8(#9){%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+     \noalign{\vspace{0.5em}}
+      \@mklcaption{#3}{\fig@width@a}\label{#2}
+     &\@mkcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mklcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffigurpop<>#1(#2)<>#3[#4]<>#5(#6){%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mklcaption{#2}{\fig@width@a}\label{#1}&
+     \@mkcaption{#4}{\fig@width@b}\label{#3}&
+     \@mklcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%%% opp
+
+\if@graphics
+ \def\@fffiguropp<#1>#2[#3]<#4>#5(#6)<#7>#8(#9){%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" �冷�!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+   \@mkcaption{#3}{\fig@width@a}\label{#2}
+     &\@mklcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mklcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffiguropp<>#1[#2]<>#3(#4)<>#5(#6){%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mkcaption{#2}{\fig@width@a}\label{#1}&
+     \@mklcaption{#4}{\fig@width@b}\label{#3}&
+     \@mklcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+%%%%%%%%%%% ppp
+
+\if@graphics
+ \def\@fffigurppp<#1>#2(#3)<#4>#5(#6)<#7>#8(#9){%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#4]{#5}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \divide\figsep by4
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#5" � "#8" � �ன��!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+   \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#4]{#5}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#7]{#8}}\\
+   \noalign{\vspace{0.5em}}
+   \@mklcaption{#3}{\fig@width@a}\label{#2}
+     &\@mklcaption{#6}{\fig@width@b}\label{#5}%
+     &\@mklcaption{#9}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@fffigurppp<>#1(#2)<>#3(#4)<>#5(#6){%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #3 \sbox{\ffigtemp}{\csname set#3\endcsname}
+   \input #5 \sbox{\fffigtemp}{\csname set#5\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \divide\figsep by4
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#3" � "#5" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\fffigtemp}}\\
+     \noalign{\vspace{0.5em}}
+     \@mklcaption{#2}{\fig@width@a}\label{#1}&
+     \@mklcaption{#4}{\fig@width@b}\label{#3}&
+     \@mklcaption{#6}{\fig@width@c}\label{#5}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\fffig{\@an@arg{\@fffig}}
+\def\@fffig<#1>#2{\@ifnextchar({\@fffigp<#1>{#2}}{\@fffigo<#1>{#2}}}
+\def\@fffigp<#1>#2(#3){\@an@arg{\@fffigpa<#1>{#2}(#3)}}
+\def\@fffigpa<#1>#2(#3)<#4>#5{%
+  \@ifnextchar({\@fffigpp<#1>{#2}(#3)<#4>{#5}}{\@fffigpo<#1>{#2}(#3)<#4>{#5}}}
+\def\@fffigpp<#1>#2(#3)<#4>#5(#6){\@an@arg{\@fffigppa<#1>{#2}(#3)<#4>{#5}(#6)}}
+\def\@fffigpo<#1>#2(#3)<#4>#5{\@bk@arg{\@fffigpoa<#1>{#2}(#3)<#4>{#5}}}
+\def\@fffigpoa<#1>#2(#3)<#4>#5[#6]{\@an@arg{\@fffigpob<#1>{#2}(#3)<#4>{#5}[#6]}}
+\def\@fffigpob<#1>#2(#3)<#4>#5[#6]<#7>#8{%
+    \@ifnextchar({\@fffigpop<#1>{#2}(#3)<#4>{#5}[#6]<#7>{#8}}
+     {\@fffigpooa<#1>{#2}(#3)<#4>{#5}[#6]<#7>{#8}}}
+\def\@fffigpooa<#1>#2(#3)<#4>#5[#6]<#7>#8{\@bk@arg{\@fffigpoo<#1>{#2}(#3)<#4>{#5}[#6]<#7>{#8}}}
+\def\@fffigppa<#1>#2(#3)<#4>#5(#6)<#7>#8{%
+    \@ifnextchar({\@fffigppp<#1>{#2}(#3)<#4>{#5}(#6)<#7>{#8}}
+     {\@fffigppoa<#1>{#2}(#3)<#4>{#5}(#6)<#7>{#8}}}
+\def\@fffigppoa<#1>#2(#3)<#4>#5(#6)<#7>#8{\@bk@arg{\@fffigppo<#1>{#2}(#3)<#4>{#5}(#6)<#7>{#8}}}
+
+\def\@fffigo<#1>#2{\@bk@arg{\@fffigoa<#1>{#2}}}
+\def\@fffigoa<#1>#2[#3]{\@an@arg{\@fffigob<#1>{#2}[#3]}}
+\def\@fffigob<#1>#2[#3]<#4>#5{\@ifnextchar({\@fffigop<#1>{#2}[#3]<#4>{#5}}
+     {\@fffigooa<#1>{#2}[#3]<#4>{#5}}}
+\def\@fffigooa<#1>#2[#3]<#4>#5{\@bk@arg{\@fffigoob<#1>{#2}[#3]<#4>{#5}}}
+
+\def\@fffigop<#1>#2[#3]<#4>#5(#6){\@an@arg{\@fffigopa<#1>{#2}[#3]<#4>{#5}(#6)}}
+\def\@fffigopa<#1>#2[#3]<#4>#5(#6)<#7>#8{%
+     \@ifnextchar({\@fffigopp<#1>{#2}[#3]<#4>{#5}(#6)<#7>{#8}}
+     {\@fffigpopoa<#1>{#2}[#3]<#4>{#5}(#6)<#7>{#8}}}
+\def\@fffigopoa<#1>#2[#3]<#4>#5(#6)<#7>#8{\@bk@arg{\@fffigopo<#1>{#2}[#3]<#4>{#5}(#6)<#7>{#8}}}
+
+\def\@fffigoob<#1>#2[#3]<#4>#5[#6]{\@an@arg{\@fffigooc<#1>{#2}[#3]<#4>{#5}[#6]}}
+\def\@fffigooc<#1>#2[#3]<#4>#5[#6]<#7>#8{%
+     \@ifnextchar({\@fffigoop<#1>{#2}[#3]<#4>{#5}[#6]<#7>{#8}}
+     {\@fffigoooa<#1>{#2}[#3]<#4>{#5}[#6]<#7>{#8}}}
+\def\@fffigoooa<#1>#2[#3]<#4>#5[#6]<#7>#8{\@bk@arg{\@fffigooo<#1>{#2}[#3]<#4>{#5}[#6]<#7>{#8}}}
+
+\def\@fffigppp<#1>#2(#3)<#4>#5(#6)<#7>#8(#9){\@fffigurppp<#1>{#2}(#3)<#4>{#5}(#6)<#7>{#8}(#9)}
+\def\@fffigppo<#1>#2(#3)<#4>#5(#6)<#7>#8[#9]{\@fffigurppo<#1>{#2}(#3)<#4>{#5}(#6)<#7>{#8}[#9]}
+\def\@fffigpop<#1>#2(#3)<#4>#5[#6]<#7>#8(#9){\@fffigurpop<#1>{#2}(#3)<#4>{#5}[#6]<#7>{#8}(#9)}
+\def\@fffigpoo<#1>#2(#3)<#4>#5[#6]<#7>#8[#9]{\@fffigurpoo<#1>{#2}(#3)<#4>{#5}[#6]<#7>{#8}[#9]}
+\def\@fffigopo<#1>#2[#3]<#4>#5(#6)<#7>#8[#9]{\@fffiguropo<#1>{#2}[#3]<#4>{#5}(#6)<#7>{#8}[#9]}
+\def\@fffigoop<#1>#2[#3]<#4>#5[#6]<#7>#8(#9){\@fffiguroop<#1>{#2}[#3]<#4>{#5}[#6]<#7>{#8}(#9)}
+\def\@fffigopp<#1>#2[#3]<#4>#5(#6)<#7>#8(#9){\@fffiguropp<#1>{#2}[#3]<#4>{#5}(#6)<#7>{#8}(#9)}
+\def\@fffigooo<#1>#2[#3]<#4>#5[#6]<#7>#8[#9]{\@fffigurooo<#1>{#2}[#3]<#4>{#5}[#6]<#7>{#8}[#9]}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\if@graphics
+ \def\@ffffigur<#1>#2<#3>#4<#5>#6<#7>#8{%
+ \settowidth{\fig@width@a}{\includegraphics[draft,#1]{#2}}
+ \settowidth{\fig@width@b}{\includegraphics[draft,#3]{#4}}
+ \settowidth{\fig@width@c}{\includegraphics[draft,#5]{#6}}
+ \settowidth{\fig@width@d}{\includegraphics[draft,#7]{#8}}
+  \begin{figure}[!ht]
+    \vspace*{\figup}
+    \figsep=\hsize
+    \advance\figsep by -\fig@width@a
+    \advance\figsep by -\fig@width@b
+    \advance\figsep by -\fig@width@c
+    \advance\figsep by -\fig@width@d
+    \divide\figsep by5
+    \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#2", "#4" � "#6" � �ன��!\MessageBreak
+        ��� ᫨誮� ��ப��}{\@eha}
+    \fi
+  \centerline{\tabcolsep=\z@
+   \begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}%
+     \parbox[b]{\fig@width@a}{\centering\includegraphics[#1]{#2}}%
+    &\parbox[b]{\fig@width@b}{\centering\includegraphics[#3]{#4}}%
+    &\parbox[b]{\fig@width@c}{\centering\includegraphics[#5]{#6}}%
+    &\parbox[b]{\fig@width@d}{\centering\includegraphics[#7]{#8}}\\
+     \noalign{\vspace{1em}}
+      \@mkcaption{}{\fig@width@a}\label{#2}
+     &\@mkcaption{}{\fig@width@b}\label{#4}%
+     &\@mkcaption{}{\fig@width@c}\label{#6}%
+     &\@mkcaption{}{\fig@width@c}\label{#8}%
+   \end{tabular}}
+ \end{figure}}
+\else
+   \def\@ffffigur<>#1<>#2<>#3<>#4{%
+   \input #1 \sbox{\figtemp}{\csname set#1\endcsname}
+   \input #2 \sbox{\ffigtemp}{\csname set#2\endcsname}
+   \input #3 \sbox{\fffigtemp}{\csname set#3\endcsname}
+   \input #4 \sbox{\ffffigtemp}{\csname set#4\endcsname}
+   \settowidth{\fig@width@a}{\usebox{\figtemp}}
+   \settowidth{\fig@width@b}{\usebox{\ffigtemp}}
+   \settowidth{\fig@width@c}{\usebox{\fffigtemp}}
+   \settowidth{\fig@width@d}{\usebox{\ffffigtemp}}
+   \begin{figure}[!ht]
+     \vspace*{\figup} 
+     \figsep=\hsize 
+     \advance\figsep by -\fig@width@a 
+     \advance\figsep by -\fig@width@b 
+     \advance\figsep by -\fig@width@c
+     \advance\figsep by -\fig@width@d
+     \divide\figsep by5
+     \ifdim\figsep < \z@
+      \@latex@error{�� �㦭� �⠢��� ���㭪� "#1", "#2" � "#3" �冷�!\MessageBreak
+       ��� ᫨誮� ��ப��}{\@eha}
+     \fi
+     \tabcolsep=\z@
+     \centerline{\begin{tabular}{c@{\hspace{\figsep}}c@{\hspace{\figsep}}c@{\hspace{\figsep}}c}
+     \parbox[b]{\fig@width@a}{\centering\usebox{\figtemp}}&
+     \parbox[b]{\fig@width@b}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@c}{\centering\usebox{\ffigtemp}}&
+     \parbox[b]{\fig@width@d}{\centering\usebox{\ffffigtemp}}\\
+     \noalign{\vspace{1em}}
+     \@mkcaption{}{\fig@width@a}\label{#1}&
+     \@mkcaption{}{\fig@width@b}\label{#2}&
+     \@mkcaption{}{\fig@width@c}\label{#3}&
+     \@mkcaption{}{\fig@width@d}\label{#4}
+     \end{tabular}}
+   \end{figure}}
+\fi
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\ffffig{\@an@arg{\@ffffig}}
+\def\@ffffig<#1>#2{\@an@arg{\@ffffiga<#1>{#2}}}
+\def\@ffffiga<#1>#2<#3>#4{\@an@arg{\@ffffigb<#1>{#2}<#3>{#4}}}
+\def\@ffffigb<#1>#2<#3>#4<#5>#6{\@an@arg{\@ffffigc<#1>{#2}<#3>{#4}<#5>{#6}}}
+\def\@ffffigc<#1>#2<#3>#4<#5>#6<#7>#8{\@ffffigur<#1>{#2}<#3>{#4}<#5>{#6}<#7>{#8}}
+
+%%%%%%%%%%%%%%%%%%
+
+
+ \def\@rfigur<#1>#2#3#4{% ��������� ���㭮� � ������⮬
+    \begin{figure}[!hp]
+\begin{center}
+\rotatebox{90}{\parbox{0.98\textheight}{%
+    \begin{center}
+         \includegraphics[#1]{#2}\vspace{-2mm}
+    \end{center}
+    \ifnum #4 = 0
+       \captionwidth=\vsize
+       \leftskip\captionmargin
+       \rightskip\captionmargin
+       \advance\captionwidth by -2\captionmargin
+       \@ifempty{#3}{\vskip -\baselineskip}%
+           {\@mklcaption{#3}{\captionwidth}}
+     \else 
+        \caption{#3}\label{#2}
+    \fi
+}}
+\end{center}
+ \end{figure}}
+
+
+\def\rfig{\@an@arg{\@rfiga}}
+\def\@rfiga<#1>#2{\@ifnextchar[{\@rfigaa<#1>{#2}}{\@rfigab<#1>{#2}}}
+\def\@rfigab<#1>#2{\@ifnextchar({\@rfigaba<#1>{#2}}{\@rfigabb<#1>{#2}}}
+\def\@rfigaa<#1>#2[#3]{\@rfigur<#1>{#2}{#3}{1}}
+\def\@rfigaba<#1>#2(#3){\@rfigur<#1>{#2}{#3}{0}}
+\def\@rfigabb<#1>#2{\@rfigur<#1>{#2}{}{1}}
+
+
+\endinput
+%%
+%% End of file `rcdgraph.sty'
+%%

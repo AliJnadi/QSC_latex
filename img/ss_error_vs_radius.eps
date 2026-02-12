@@ -1,0 +1,1577 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Creator: (MATLAB, The Mathworks, Inc. Version 9.7.0.1190202 \(R2019b\). Operating System: Mac OS X)
+%%Title: ./ss_error_vs_radius.eps
+%%CreationDate: 2026-02-10T00:32:19
+%%Pages: (atend)
+%%BoundingBox:    38     6   550   394
+%%LanguageLevel: 2
+%%EndComments
+%%BeginProlog
+%%BeginResource: procset (Apache XML Graphics Std ProcSet) 1.2 0
+%%Version: 1.2 0
+%%Copyright: (Copyright 2001-2003,2010 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+/bd{bind def}bind def
+/ld{load def}bd
+/GR/grestore ld
+/GS/gsave ld
+/RM/rmoveto ld
+/C/curveto ld
+/t/show ld
+/L/lineto ld
+/ML/setmiterlimit ld
+/CT/concat ld
+/f/fill ld
+/N/newpath ld
+/S/stroke ld
+/CC/setcmykcolor ld
+/A/ashow ld
+/cp/closepath ld
+/RC/setrgbcolor ld
+/LJ/setlinejoin ld
+/GC/setgray ld
+/LW/setlinewidth ld
+/M/moveto ld
+/re {4 2 roll M
+1 index 0 rlineto
+0 exch rlineto
+neg 0 rlineto
+cp } bd
+/_ctm matrix def
+/_tm matrix def
+/BT { _ctm currentmatrix pop matrix _tm copy pop 0 0 moveto } bd
+/ET { _ctm setmatrix } bd
+/iTm { _ctm setmatrix _tm concat } bd
+/Tm { _tm astore pop iTm 0 0 moveto } bd
+/ux 0.0 def
+/uy 0.0 def
+/F {
+  /Tp exch def
+  /Tf exch def
+  Tf findfont Tp scalefont setfont
+  /cf Tf def  /cs Tp def
+} bd
+/ULS {currentpoint /uy exch def /ux exch def} bd
+/ULE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add moveto  Tcx uy To add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/OLE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs add moveto Tcx uy To add cs add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/SOE {
+  /Tcx currentpoint pop def
+  gsave
+  newpath
+  cf findfont cs scalefont dup
+  /FontMatrix get 0 get /Ts exch def /FontInfo get dup
+  /UnderlinePosition get Ts mul /To exch def
+  /UnderlineThickness get Ts mul /Tt exch def
+  ux uy To add cs 10 mul 26 idiv add moveto Tcx uy To add cs 10 mul 26 idiv add lineto
+  Tt setlinewidth stroke
+  grestore
+} bd
+/QT {
+/Y22 exch store
+/X22 exch store
+/Y21 exch store
+/X21 exch store
+currentpoint
+/Y21 load 2 mul add 3 div exch
+/X21 load 2 mul add 3 div exch
+/X21 load 2 mul /X22 load add 3 div
+/Y21 load 2 mul /Y22 load add 3 div
+/X22 load /Y22 load curveto
+} bd
+/SSPD {
+dup length /d exch dict def
+{
+/v exch def
+/k exch def
+currentpagedevice k known {
+/cpdv currentpagedevice k get def
+v cpdv ne {
+/upd false def
+/nullv v type /nulltype eq def
+/nullcpdv cpdv type /nulltype eq def
+nullv nullcpdv or
+{
+/upd true def
+} {
+/sametype v type cpdv type eq def
+sametype {
+v type /arraytype eq {
+/vlen v length def
+/cpdvlen cpdv length def
+vlen cpdvlen eq {
+0 1 vlen 1 sub {
+/i exch def
+/obj v i get def
+/cpdobj cpdv i get def
+obj cpdobj ne {
+/upd true def
+exit
+} if
+} for
+} {
+/upd true def
+} ifelse
+} {
+v type /dicttype eq {
+v {
+/dv exch def
+/dk exch def
+/cpddv cpdv dk get def
+dv cpddv ne {
+/upd true def
+exit
+} if
+} forall
+} {
+/upd true def
+} ifelse
+} ifelse
+} if
+} ifelse
+upd true eq {
+d k v put
+} if
+} if
+} if
+} forall
+d length 0 gt {
+d setpagedevice
+} if
+} bd
+/RE { % /NewFontName [NewEncodingArray] /FontName RE -
+  findfont dup length dict begin
+  {
+    1 index /FID ne
+    {def} {pop pop} ifelse
+  } forall
+  /Encoding exch def
+  /FontName 1 index def
+  currentdict definefont pop
+  end
+} bind def
+%%EndResource
+%%BeginResource: procset (Apache XML Graphics EPS ProcSet) 1.0 0
+%%Version: 1.0 0
+%%Copyright: (Copyright 2002-2003 The Apache Software Foundation. License terms: http://www.apache.org/licenses/LICENSE-2.0)
+/BeginEPSF { %def
+/b4_Inc_state save def         % Save state for cleanup
+/dict_count countdictstack def % Count objects on dict stack
+/op_count count 1 sub def      % Count objects on operand stack
+userdict begin                 % Push userdict on dict stack
+/showpage { } def              % Redefine showpage, { } = null proc
+0 setgray 0 setlinecap         % Prepare graphics state
+1 setlinewidth 0 setlinejoin
+10 setmiterlimit [ ] 0 setdash newpath
+/languagelevel where           % If level not equal to 1 then
+{pop languagelevel             % set strokeadjust and
+1 ne                           % overprint to their defaults.
+{false setstrokeadjust false setoverprint
+} if
+} if
+} bd
+/EndEPSF { %def
+count op_count sub {pop} repeat            % Clean up stacks
+countdictstack dict_count sub {end} repeat
+b4_Inc_state restore
+} bd
+%%EndResource
+%FOPBeginFontDict
+%%IncludeResource: font Courier-Oblique
+%%IncludeResource: font Courier-BoldOblique
+%%IncludeResource: font Courier-Bold
+%%IncludeResource: font ZapfDingbats
+%%IncludeResource: font Symbol
+%%IncludeResource: font Helvetica
+%%IncludeResource: font Helvetica-Oblique
+%%IncludeResource: font Helvetica-Bold
+%%IncludeResource: font Helvetica-BoldOblique
+%%IncludeResource: font Times-Roman
+%%IncludeResource: font Times-Italic
+%%IncludeResource: font Times-Bold
+%%IncludeResource: font Times-BoldItalic
+%%IncludeResource: font Courier
+%FOPEndFontDict
+%%BeginResource: encoding WinAnsiEncoding
+/WinAnsiEncoding [
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /.notdef /.notdef /.notdef
+/.notdef /.notdef /space /exclam /quotedbl
+/numbersign /dollar /percent /ampersand /quotesingle
+/parenleft /parenright /asterisk /plus /comma
+/hyphen /period /slash /zero /one
+/two /three /four /five /six
+/seven /eight /nine /colon /semicolon
+/less /equal /greater /question /at
+/A /B /C /D /E
+/F /G /H /I /J
+/K /L /M /N /O
+/P /Q /R /S /T
+/U /V /W /X /Y
+/Z /bracketleft /backslash /bracketright /asciicircum
+/underscore /quoteleft /a /b /c
+/d /e /f /g /h
+/i /j /k /l /m
+/n /o /p /q /r
+/s /t /u /v /w
+/x /y /z /braceleft /bar
+/braceright /asciitilde /bullet /Euro /bullet
+/quotesinglbase /florin /quotedblbase /ellipsis /dagger
+/daggerdbl /circumflex /perthousand /Scaron /guilsinglleft
+/OE /bullet /Zcaron /bullet /bullet
+/quoteleft /quoteright /quotedblleft /quotedblright /bullet
+/endash /emdash /asciitilde /trademark /scaron
+/guilsinglright /oe /bullet /zcaron /Ydieresis
+/space /exclamdown /cent /sterling /currency
+/yen /brokenbar /section /dieresis /copyright
+/ordfeminine /guillemotleft /logicalnot /sfthyphen /registered
+/macron /degree /plusminus /twosuperior /threesuperior
+/acute /mu /paragraph /middot /cedilla
+/onesuperior /ordmasculine /guillemotright /onequarter /onehalf
+/threequarters /questiondown /Agrave /Aacute /Acircumflex
+/Atilde /Adieresis /Aring /AE /Ccedilla
+/Egrave /Eacute /Ecircumflex /Edieresis /Igrave
+/Iacute /Icircumflex /Idieresis /Eth /Ntilde
+/Ograve /Oacute /Ocircumflex /Otilde /Odieresis
+/multiply /Oslash /Ugrave /Uacute /Ucircumflex
+/Udieresis /Yacute /Thorn /germandbls /agrave
+/aacute /acircumflex /atilde /adieresis /aring
+/ae /ccedilla /egrave /eacute /ecircumflex
+/edieresis /igrave /iacute /icircumflex /idieresis
+/eth /ntilde /ograve /oacute /ocircumflex
+/otilde /odieresis /divide /oslash /ugrave
+/uacute /ucircumflex /udieresis /yacute /thorn
+/ydieresis
+] def
+%%EndResource
+%FOPBeginFontReencode
+/Courier-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Oblique exch definefont pop
+/Courier-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-BoldOblique exch definefont pop
+/Courier-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier-Bold exch definefont pop
+/Helvetica findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica exch definefont pop
+/Helvetica-Oblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Oblique exch definefont pop
+/Helvetica-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-Bold exch definefont pop
+/Helvetica-BoldOblique findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Helvetica-BoldOblique exch definefont pop
+/Times-Roman findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Roman exch definefont pop
+/Times-Italic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Italic exch definefont pop
+/Times-Bold findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-Bold exch definefont pop
+/Times-BoldItalic findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Times-BoldItalic exch definefont pop
+/Courier findfont
+dup length dict begin
+  {1 index /FID ne {def} {pop pop} ifelse} forall
+  /Encoding WinAnsiEncoding def
+  currentdict
+end
+/Courier exch definefont pop
+%FOPEndFontReencode
+%%EndProlog
+%%Page: 1 1
+%%PageBoundingBox: 0 0 600 420
+%%BeginPageSetup
+[1 0 0 -1 0 420] CT
+%%EndPageSetup
+GS
+1 GC
+N
+0 0 600 420 re
+f
+GR
+GS
+1 GC
+N
+0 0 600 420 re
+f
+GR
+GS
+1 GC
+N
+78 380 M
+543 380 L
+543 84 L
+78 84 L
+cp
+f
+GR
+GS
+0.873 GC
+1 LJ
+N
+78 380 M
+78 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+136.125 380 M
+136.125 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+194.25 380 M
+194.25 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+252.375 380 M
+252.375 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+310.5 380 M
+310.5 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+368.625 380 M
+368.625 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+426.75 380 M
+426.75 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+484.875 380 M
+484.875 84 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 380 M
+543 84 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 362.284 M
+78 362.284 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 350.084 M
+78 350.084 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 338.238 M
+78 338.238 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 315.528 M
+78 315.528 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 304.63 M
+78 304.63 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 294.014 M
+78 294.014 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 273.576 M
+78 273.576 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 263.729 M
+78 263.729 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 254.112 M
+78 254.112 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 235.533 M
+78 235.533 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 226.551 M
+78 226.551 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 217.762 M
+78 217.762 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 200.732 M
+78 200.732 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 192.476 M
+78 192.476 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 184.383 M
+78 184.383 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 168.663 M
+78 168.663 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 161.024 M
+78 161.024 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 153.525 M
+78 153.525 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 138.928 M
+78 138.928 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 131.821 M
+78 131.821 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 124.835 M
+78 124.835 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 111.211 M
+78 111.211 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 104.566 M
+78 104.566 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 98.027 M
+78 98.027 L
+S
+GR
+GS
+0.775 GC
+[1 3] 0 setdash
+2 LJ
+N
+543 85.256 M
+78 85.256 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 374.859 M
+78 374.859 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 326.725 M
+78 326.725 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 283.668 M
+78 283.668 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 244.717 M
+78 244.717 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 209.158 M
+78 209.158 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 176.447 M
+78 176.447 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 146.162 M
+78 146.162 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 117.966 M
+78 117.966 L
+S
+GR
+GS
+0.873 GC
+1 LJ
+N
+543 91.592 M
+78 91.592 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 380 M
+543 380 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 380 M
+78 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+136.125 380 M
+136.125 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+194.25 380 M
+194.25 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+252.375 380 M
+252.375 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+310.5 380 M
+310.5 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+368.625 380 M
+368.625 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+426.75 380 M
+426.75 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+484.875 380 M
+484.875 375.35 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+543 380 M
+543 375.35 L
+S
+GR
+GS
+[1 0 0 1 78 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.02) t 
+GR
+GR
+GS
+[1 0 0 1 136.125 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.03) t 
+GR
+GR
+GS
+[1 0 0 1 194.25 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.04) t 
+GR
+GR
+GS
+[1 0 0 1 252.375 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.05) t 
+GR
+GR
+GS
+[1 0 0 1 310.5 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.06) t 
+GR
+GR
+GS
+[1 0 0 1 368.625 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.07) t 
+GR
+GR
+GS
+[1 0 0 1 426.75 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.08) t 
+GR
+GR
+GS
+[1 0 0 1 484.875 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-10.5 11 moveto 
+1 -1 scale
+(0.09) t 
+GR
+GR
+GS
+[1 0 0 1 543 384.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-7.5 11 moveto 
+1 -1 scale
+(0.1) t 
+GR
+GR
+GS
+[1 0 0 1 310.50021 399.39999] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-57 11 moveto 
+1 -1 scale
+(Sampling Radius R [m]) t 
+GR
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 380 M
+78 84 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 374.859 M
+82.65 374.859 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 326.725 M
+82.65 326.725 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 283.668 M
+82.65 283.668 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 244.717 M
+82.65 244.717 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 209.158 M
+82.65 209.158 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 176.447 M
+82.65 176.447 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 146.162 M
+82.65 146.162 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 117.966 M
+82.65 117.966 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 91.592 M
+82.65 91.592 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 362.284 M
+80.325 362.284 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 350.084 M
+80.325 350.084 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 338.238 M
+80.325 338.238 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 315.528 M
+80.325 315.528 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 304.63 M
+80.325 304.63 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 294.014 M
+80.325 294.014 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 273.576 M
+80.325 273.576 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 263.729 M
+80.325 263.729 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 254.112 M
+80.325 254.112 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 235.533 M
+80.325 235.533 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 226.551 M
+80.325 226.551 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 217.762 M
+80.325 217.762 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 200.732 M
+80.325 200.732 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 192.476 M
+80.325 192.476 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 184.383 M
+80.325 184.383 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 168.663 M
+80.325 168.663 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 161.024 M
+80.325 161.024 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 153.525 M
+80.325 153.525 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 138.928 M
+80.325 138.928 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 131.821 M
+80.325 131.821 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 124.835 M
+80.325 124.835 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 111.211 M
+80.325 111.211 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 104.566 M
+80.325 104.566 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 98.027 M
+80.325 98.027 L
+S
+GR
+GS
+0.149 GC
+2 setlinecap
+1 LJ
+N
+78 85.256 M
+80.325 85.256 L
+S
+GR
+GS
+[1 0 0 1 73.6 374.85944] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.16) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 326.72516] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.18) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 283.66757] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-15 4 moveto 
+1 -1 scale
+(0.2) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 244.71724] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.22) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 209.15839] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.24) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 176.44739] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.26) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 146.16176] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.28) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 117.9665] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-15 4 moveto 
+1 -1 scale
+(0.3) t 
+GR
+GR
+GS
+[1 0 0 1 73.6 91.5916] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-21 4 moveto 
+1 -1 scale
+(0.32) t 
+GR
+GR
+GS
+[0 -1 1 0 49.6 231.99986] CT
+0.149 GC
+/Times-Roman 12 F
+GS
+[1 0 0 1 0 0] CT
+-99.5 -3 moveto 
+1 -1 scale
+(Steady-state error [m] \(logarithmic scale\)) t 
+GR
+GR
+GS
+0 0.447 0.741 RC
+1 LJ
+2 LW
+N
+107.063 84 M
+252.375 84 L
+397.688 84 L
+543 84 L
+S
+GR
+GS
+[1 0 0 1 107.0625 84] CT
+0 0.447 0.741 RC
+N
+0 -2 M
+1.105 -2 2 -1.105 2 0 C
+2 0 L
+2 1.105 1.105 2 0 2 C
+-1.105 2 -2 1.105 -2 0 C
+-2 -1.105 -1.105 -2 0 -2 C
+cp
+0 -4 M
+-2.209 -4 -4 -2.209 -4 0 C
+-4 2.209 -2.209 4 0 4 C
+2.209 4 4 2.209 4 0 C
+4 0 L
+4 -2.209 2.209 -4 0 -4 C
+cp
+f
+GR
+GS
+[1 0 0 1 252.375 84] CT
+0 0.447 0.741 RC
+N
+/f-421279856{0 -2 M
+1.105 -2 2 -1.105 2 0 C
+2 0 L
+2 1.105 1.105 2 0 2 C
+-1.105 2 -2 1.105 -2 0 C
+-2 -1.105 -1.105 -2 0 -2 C
+cp
+0 -4 M
+-2.209 -4 -4 -2.209 -4 0 C
+-4 2.209 -2.209 4 0 4 C
+2.209 4 4 2.209 4 0 C
+4 0 L
+4 -2.209 2.209 -4 0 -4 C
+cp}def
+f-421279856
+f
+GR
+GS
+[1 0 0 1 397.6875 84] CT
+0 0.447 0.741 RC
+N
+f-421279856
+f
+GR
+GS
+[1 0 0 1 543 84] CT
+0 0.447 0.741 RC
+N
+f-421279856
+f
+GR
+GS
+0.851 0.325 0.098 RC
+1 LJ
+2 LW
+N
+107.063 380 M
+252.375 380 L
+397.688 380 L
+543 377.422 L
+S
+GR
+GS
+[1 0 0 1 107.0625 380] CT
+0.851 0.325 0.098 RC
+N
+f-421279856
+f
+GR
+GS
+[1 0 0 1 252.375 380] CT
+0.851 0.325 0.098 RC
+N
+f-421279856
+f
+GR
+GS
+[1 0 0 1 397.6875 380] CT
+0.851 0.325 0.098 RC
+N
+f-421279856
+f
+GR
+GS
+[1 0 0 1 543 377.42163] CT
+0.851 0.325 0.098 RC
+N
+f-421279856
+f
+GR
+GS
+1 GC
+N
+436 76 M
+436 27 L
+185 27 L
+185 76 L
+cp
+f
+GR
+GS
+[1 0 0 1 248.5 53.7732] CT
+/Times-Roman 10.8 F
+GS
+[1 0 0 1 0 0] CT
+0 3.5 moveto 
+1 -1 scale
+(Nominal point LQR \(random\)) t 
+GR
+GR
+GS
+0 0.447 0.741 RC
+1 LJ
+2 LW
+N
+215.5 53.773 M
+245.5 53.773 L
+S
+GR
+GS
+[1 0 0 1 230.5 53.7732] CT
+0 0.447 0.741 RC
+N
+f-421279856
+f
+GR
+GS
+[1 0 0 1 248.5 67.41237] CT
+/Times-Roman 10.8 F
+GS
+[1 0 0 1 0 0] CT
+0 3.5 moveto 
+1 -1 scale
+(Quadratic stability control \(random\)) t 
+GR
+GR
+GS
+0.851 0.325 0.098 RC
+1 LJ
+2 LW
+N
+215.5 67.412 M
+245.5 67.412 L
+S
+GR
+GS
+[1 0 0 1 230.5 67.41237] CT
+0.851 0.325 0.098 RC
+N
+f-421279856
+f
+GR
+GS
+[1 0 0 1 310.5 36.09278] CT
+/Times-Bold 12 F
+GS
+[1 0 0 1 0 0] CT
+-121.5 4 moveto 
+1 -1 scale
+(Steady-State Error under Random Uncertainty) t 
+GR
+GR
+GS
+0.149 GC
+10.0 ML
+N
+185 76 M
+185 27 L
+436 27 L
+436 76 L
+cp
+S
+GR
+GS
+0.149 GC
+1 LJ
+N
+185 45.186 M
+436 45.186 L
+S
+GR
+%%Trailer
+%%Pages: 1
+%%EOF

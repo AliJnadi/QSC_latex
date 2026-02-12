@@ -1,0 +1,182 @@
+\RequirePackage{latexrelease}[2015/01/01]
+
+\documentclass[11pt,%
+final,%
+tightenlines,%
+notitlepage,%
+oneside,%
+onecolumn,%
+nobibnotes,%
+nofootinbib,%
+superscriptaddress,
+floatfix,
+%tipa
+]%
+{rcd-nd-eng}
+
+
+\usepackage{epsfig}
+\usepackage{graphicx}
+\DeclareGraphicsExtensions{.pdf,.eps}
+
+\usepackage{wrapfig}
+%\usepackage{epsfig}
+%\usepackage{psfrag}
+\usepackage{substr}
+\usepackage[tight]{minitoc}
+\usepackage{subfigure}
+\usepackage{longtable}
+%\usepackage{slashbox}
+%\usepackage{multline}
+\usepackage[all]{xy}
+\usepackage{xcite}
+\usepackage{xr}
+
+\usepackage{natbib}
+\setcitestyle{numbers}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{framed}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% here you can insert your own commands, for example
+\newcommand{\tht}{\theta}
+
+\algnewcommand{\Inputs}[1]{%
+  \State \textbf{Inputs:}
+  \Statex \hspace*{\algorithmicindent}\parbox[t]{.8\linewidth}{\raggedright #1}
+}
+\algnewcommand{\Initialize}[1]{%
+  \State \textbf{Initialize:}
+  \Statex \hspace*{\algorithmicindent}\parbox[t]{.8\linewidth}{\raggedright #1}
+}
+\algdef{SE}[DOWHILE]{Do}{doWhile}{\algorithmicdo}[1]{\algorithmicwhile\ #1}
+
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%   Theorems etc
+%%   Do not change please
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand\proofname{Proof}
+
+\rcdthmsep=\medskipamount
+\newrcdthm{teo}{Theorem}
+\newrcdthm{lem}{Lemma}
+\newrcdthm{pro}{Proposition}
+\newrcdthm{ass}{Assertion}
+\newrcdthm{assum}{Assumption}
+\newrcdthm{stat}{Statement}
+\newrcdthm{cor}{Corollary}
+\newrcdthm{hyp}{Hypothesis}
+\newrcdthm{con}{Conjecture}
+\newrcdthm{fed}{Definition}
+\newrcdthm{concl}{Conclusion}
+\newrcdthm{problem}{Problem}
+\newrcdthm{notat}{Notation}
+\newrcdthm{quest}{Question}
+\newrcdthm{note}{Note}
+
+%\theorembodyfont{\rm}
+\newrcdthm[remark]{rem}{Remark}
+\newrcdthm[remark]{remarks}{Remarks}
+\newrcdthm[example]{exl}{Example}
+\newrcdthm{cas}{Case}
+\newrcdthm{claim}{Claim}
+\newrcdthm[example]{com}{Comment}
+
+\begin{document}
+
+\input nd.tex
+
+\beginpaper
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\amsmsc{MSC2010}%msc2010 codes
+\doi{10.20537/nd180000} % will be inserted by editors
+
+%Title for header
+\titlerunning{Quadratic Stability for Nonlinear Systems}
+
+%Title
+\title{Quadratic Stability for Nonlinear Systems}
+\toctitleeng{Quadratic Stability for Nonlinear Systems}
+
+%Authors for header
+\authorrunning{A.\,Jnadi, S.\, Savin}
+
+\author{A.\,Jnadi, S.\,Savin}
+\tocauthoreng{A.\,Jnadi, S.\,Savin}
+\info{Ali\,Jnadi}{a.jnadi@innopolis.university}% full name
+{Sergei\,Savin\\
+{\tt s.savin@innopolis.university}\\
+Innopolis University\\ %% name of the University/Institute
+ul. Universitetskaya 1, Innopolis, 420500 Russia}
+
+% \author{}
+% \tocauthoreng{}
+% \info{}{}%
+% {Moscow State University\\%% name of the University/Institute
+% ul. Universitetskaya 1, Moscow, 426034 Russia}%% full address of University
+
+\received XX.01.20XX.% will be inserted by editors
+\accepted XX.01.20XX.% will be inserted by editors
+
+\grants{}
+
+%Abstract
+\begin{abstract}% about 100 words
+\input{tex_files/abstract} 
+\end{abstract}
+
+\keywords{Nonelinear systems, Quadratic Stability, Lyaponov Stability, LQR, LMI}
+
+\maketitle 
+\label{article_begin}
+{
+
+\extrarowheight=-2pt
+
+%\newpage
+
+\section{Introduction}
+\input{tex_files/introduction}
+
+\section{Preliminaries and Problem Formulation}
+\label{Sec:Pre}
+\input{tex_files/preliminary}
+
+\section{Simulation Setup and Results}
+\label{Sec:Sim}
+\input{tex_files/simulation}
+\subsection{Results}
+\input{tex_files/results}
+
+
+\section{Conclusions and Future Works}
+\label{Sec:Conc}
+\input{tex_files/conclusion}
+
+\bigskip
+% %% if you have acknowledgments to somebody (except for grants and foundations), please indicate this here
+% The author thanks Prof. Professor for useful discussions.
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+}
+
+\label{article_end}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\endpaper
+
+\end{document}

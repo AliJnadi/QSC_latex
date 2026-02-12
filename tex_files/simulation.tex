@@ -1,0 +1,124 @@
+We consider a $k \times l$ lattice of identical point masses, each of mass $m$, arranged in a planar grid and surrounded by rigid walls. Each mass is connected to its nearest neighbors and to the surrounding boundaries via linear springs and viscous dampers. The interconnections include both axial and diagonal elements, resulting in nonlinear coupling due to geometric effects.
+
+Figure~\ref{fig:msd} depicts the mass--spring--damper lattice model.
+The interconnections are split across two subfigures solely for visualization purposes, in order to clearly illustrate the axial and diagonal spring--damper couplings without altering the underlying system structure.
+
+\begin{figure}[!htpb]
+    \centering
+    \includegraphics[width=0.01\textwidth]{img/MSD1}
+    \includegraphics[width=0.01\textwidth]{img/MSD2}
+    \caption{Mass--spring--damper lattice model. Springs and dampers connect neighboring masses and surrounding walls, including axial and diagonal couplings.}
+    \label{fig:msd}
+\end{figure}
+
+\subsection{Equations of Motion}
+
+The dynamics of each mass are derived using Newton's second law. Let
+\[
+q_{ij} = \begin{bmatrix} q_{ij}^x & q_{ij}^y \end{bmatrix}^\top
+\]
+denote the planar position of the mass located at grid position $(i,j)$, with $i = 1,\dots,k$ and $j = 1,\dots,l$. Figure~\ref{fig:mass_forces} illustrates all forces acting on a single mass.
+
+\begin{figure}[!htpb]
+    \centering
+    \includegraphics[width=0.5\columnwidth]{img/m_forces}
+    \caption{Forces acting on a single mass, including spring and damper forces from neighboring masses and surrounding walls.}
+    \label{fig:mass_forces}
+\end{figure}
+
+Each spring is characterized by a stiffness coefficient $k_s$ and a nonzero resting length $l_0$, while each damper has a damping coefficient $c$. Although the springs are linear in elongation, diagonal connections introduce nonlinearities due to trigonometric projections of the forces onto the Cartesian axes.
+
+Consider two neighboring masses located at grid positions $(i,j)$ and $(r,t)$. The force exerted on mass $(i,j)$ by the spring--damper element connecting it to $(r,t)$ is given by
+\begin{equation}
+f_{ij,st} =
+k_s\,\frac{q_{st} - q_{ij}}{\|q_{st} - q_{ij}\|}
+\big(\|q_{st} - q_{ij}\| - l_0\big)
++ c\,(\dot q_{st} - \dot q_{ij}),
+\label{eq:pairwise_force}
+\end{equation}
+where $k_s$ and $c$ denote the spring stiffness and damping coefficient, respectively, and $l_0$ is the resting length.
+For simplicity, damping forces are modeled as acting along the relative velocity vector.
+
+The nonlinear dependence arises from the normalization by the relative displacement vector, which introduces trigonometric projection effects, particularly for diagonal connections.
+
+The equations of motion for each mass take the form
+\begin{equation}
+m \ddot{q}_{ij} = f_{ij}(q,\dot q,u,\rho),
+\label{eq:mass_dynamics}
+\end{equation}
+where $f_{ij}(\cdot)$ collects all spring, damper, boundary, and control forces acting on mass $(i,j)$, $u$ represents the input, and $\rho$ denotes the vector of physical parameters.
+
+\subsection{State-Space Representation}
+
+To obtain a first-order state-space model, the global state vector is defined as
+\begin{equation}
+z =
+\begin{bmatrix}
+q \\
+\dot q
+\end{bmatrix}
+\in \mathbb{R}^{4kl},
+\end{equation}
+where $q \in \mathbb{R}^{2kl}$ stacks the positions of all masses and $\dot q \in \mathbb{R}^{2kl}$ stacks their velocities.
+
+Using \eqref{eq:mass_dynamics}, the overall system dynamics can be written as
+\begin{equation}
+\dot z =
+\begin{bmatrix}
+\dot q \\
+M^{-1} F(q,\dot q,u,\rho)
+\end{bmatrix}
+= f(z,u,\rho),
+\label{eq:state_space}
+\end{equation}
+where $M = m I_{2kl}$ is the mass matrix and $F(\cdot)$ collects all internal and external forces.
+
+The nonlinear state-space model \eqref{eq:state_space} forms the basis for the local linearization and sampling-based controller synthesis described in the subsequent sections.
+
+\subsection{Sampling Region and Jacobian Structure}
+
+A spherical neighborhood around the operating point is defined as
+\begin{equation}
+\mathcal{B}_R := \left\{ \xi \in \mathbb{R}^{4kl} \;\middle|\; \|\xi\| \le R \right\},
+\end{equation}
+and a finite set of deviation points $\{\xi_s\}_{s=1}^{N_\xi} \subset \mathcal{B}_R$ is sampled.
+
+In addition, a set of parameter samples $\{\rho_p\}_{p=1}^{N_\rho}$ is drawn from the known bounds of the physical parameters $\rho$. For each combination $(\xi_s, \rho_p)$, the Jacobian matrices
+\begin{equation}
+A_{s,p} = \left.\frac{\partial f}{\partial z}\right|_{z^\star+\xi_s, u^\star, \rho_p}, \quad
+B_{s,p} = \left.\frac{\partial f}{\partial u}\right|_{z^\star+\xi_s, u^\star, \rho_p}
+\end{equation}
+are evaluated numerically. This two-fold sampling produces a set of linearized models that captures variations in both the state and the system parameters.
+
+Owing to the local nature of the spring--damper interconnections, each mass interacts only with its immediate neighbors. Consequently, the Jacobian matrices exhibit a sparse block structure that is preserved across all sampled points, significantly reducing the computational cost of evaluating the Jacobians and solving the associated linear matrix inequalities.
+
+Depending on the application and on the availability of explicit model expressions, the Jacobian matrices required for local linearization may be computed either analytically or via numerical differentiation at each sampled point. This choice is purely implementation-related and does not affect the structure of the resulting linearized models, nor the Lyapunov or LMI-based stability conditions derived from them. In particular, the stability guarantees depend only on the collection of linear models used in the analysis and not on the specific method employed to evaluate their Jacobians, beyond the approximation inherently introduced by the sampling of the state and parameter space.
+
+\subsection{Operating Point Generation and Desired Control Computation}
+The mass--spring--damper lattice under consideration is naturally stable at its nominal equilibrium in the absence of external inputs. However, the objective of this work is not limited to stabilization at the natural equilibrium, but rather to regulate the system around a prescribed \emph{operating point} of interest. This operating point is specified by a desired state $x_{\mathrm{des}}$ and a nominal parameter value $\rho^\ast$, and does not necessarily correspond to an equilibrium of the uncontrolled nonlinear dynamics.
+
+Given a desired state $x_{\mathrm{des}}$ and a nominal parameter value $\rho^\ast$, an associated reference input $u_{\mathrm{des}}$ is computed in order to define a consistent local expansion point for subsequent analysis. Since the nonlinear system~\eqref{eq:nonlinear_system} is generally underactuated, an exact equilibrium at the prescribed state $x_{\mathrm{des}}$ does not necessarily exist.\\
+To construct a locally consistent operating point, the nonlinear dynamics are approximated in a neighborhood of $(x_{\mathrm{des}},\rho^\ast)$ by an affine model obtained from a first-order Taylor expansion with respect to the state and input,
+\begin{equation}
+\dot{x} \approx A^\ast x + B^\ast u + c^\ast,
+\label{eq:affine_model_op}
+\end{equation}
+where the matrices $A^\ast$, $B^\ast$, and $c^\ast$ are evaluated at $(x_{\mathrm{des}},\rho^\ast)$. This affine representation is introduced solely to define a local operating point and does not constitute a global approximation of the nonlinear dynamics.
+
+Because the input matrix $B^\ast \in \mathbb{R}^{n \times m}$ is generally rectangular, the steady-state condition
+\begin{equation}
+A^\ast x_{\mathrm{des}} + B^\ast u + c^\ast = 0
+\label{eq:affine_equilibrium}
+\end{equation}
+cannot, in general, be satisfied exactly. The reference input $u_{\mathrm{des}}$ is therefore computed by minimizing the residual of~\eqref{eq:affine_equilibrium} in a regularized least-squares sense,
+\begin{equation}
+\min_{u} \ \| A^\ast x_{\mathrm{des}} + B^\ast u + c^\ast \|_2^2 + \gamma \|u\|_2^2,
+\label{eq:ls_operating_point}
+\end{equation}
+where $\gamma > 0$ is a regularization parameter.
+
+The resulting reference triple $(x^\ast,u^\ast,\rho^\ast) := (x_{\mathrm{des}},u_{\mathrm{des}},\rho^\ast)$ defines the center of the neighborhood used for sampling, linearization, and subsequent controller synthesis.
+
+In addition, for each sampled state--parameter pair 
+\((x_s, \rho_s) \in \mathcal{B}_r(x^\ast) \times \mathcal{B}_\delta(\rho^\ast)\),
+an associated input \(u_s\) is computed. These triplets \((x_s, u_s, \rho_s)\) are then used to evaluate the Jacobian matrices and form the collection of linearized models for LMI-based controller synthesis.

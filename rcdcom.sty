@@ -1,0 +1,439 @@
+%%
+%%  This is file `rcdcom.sty',
+%%  generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% ltthm.dtx  (with options: `2ekernel')
+%%
+%% This is a generated file.
+%%
+%% Copyright 1993 1994 1995 1996 1997
+%% The LaTeX3 Project and any individual authors listed elsewhere
+%% in this file.
+%%
+%% For further copyright information, and conditions for modification
+%% and distribution, see the file legal.txt, and any other copyright
+%% notices in this file.
+%%
+%% This file is part of the LaTeX2e system.
+%% ----------------------------------------
+%%   This system is distributed in the hope that it will be useful,
+%%   but WITHOUT ANY WARRANTY; without even the implied warranty of
+%%   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+%%
+%%   For error reports concerning UNCHANGED versions of this file no
+%%   more than one year old, see bugs.txt.
+%%
+%%   Please do not request updates from us directly.  Primary
+%%   distribution is through the CTAN archives.
+%%
+%%
+%% IMPORTANT COPYRIGHT NOTICE:
+%%
+%% You are NOT ALLOWED to distribute this file alone.
+%%
+%% You are allowed to distribute this file under the condition that it
+%% is distributed together with all the files listed in manifest.txt.
+%%
+%% If you receive only some of these files from someone, complain!
+%%
+%%
+%% Permission is granted to copy this file to another file with a
+%% clearly different name and to customize the declarations in that
+%% copy to serve the needs of your installation, provided that you
+%% comply with the conditions in the file legal.txt.
+%%
+%% However, NO PERMISSION is granted to generate or to distribute a
+%% modified version of this file under its original name.
+%%
+%% You are NOT ALLOWED to change this file.
+%%
+%%
+%% MODIFICATION ADVICE:
+%%
+%% If you want to customize this file, it is best to make a copy of
+%% the source file(s) from which it was produced.  Use a different
+%% name for your copy(ies) and modify the copy(ies); this will ensure
+%% that your modifications do not get overwritten when you install a
+%% new release of the standard system.  You should also ensure that
+%% your modified source file does not generate any modified file with
+%% the same name as a standard file.
+%%
+%% You can then easily distribute your modifications by distributing
+%% the modified and renamed copy of the source file, taking care to
+%% observe the conditions in legal.txt; this will ensure that other
+%% users can safely use your modifications.
+%%
+%% You will also need to produce your own, suitably named, .ins file to
+%% control the generation of files from your source file; this file
+%% should contain your own preambles for the files it generates, not
+%% those in the standard .ins files.
+%%
+%% The names of the source files used are shown above.
+%%
+%% Copyright (C) 2001 A.V.Shirobokov
+%%
+%%
+\NeedsTeXFormat{LaTeX2e}[1995/06/01]
+\ProvidesPackage{rcdcom}[2001/11/09 command package (AS)]
+\RequirePackage{mathrsfs}
+%\RequirePackage[normalem]{ulem}
+
+
+
+%% make automatic hyphenation in formulas
+
+ \begingroup
+ \catcode`\+\active\gdef+{\mathchar8235\nobreak\discretionary{}%
+  {\usefont{OT1}{cmr}{m}{n}\char43}{}}
+ \catcode`\-\active\gdef-{\mathchar8704\nobreak\discretionary{}%
+  {\usefont{OMS}{cmsy}{m}{n}\char0}{}}
+ \catcode`\=\active\gdef={\mathchar12349\nobreak\discretionary{}%
+  {\usefont{OT1}{cmr}{m}{n}\char61}{}}
+ \endgroup
+\AtBeginDocument{%
+ \mathcode`\+=32768%
+ \mathcode`\==32768%
+ \mathcode`\-=32768}
+
+%%%% íîìåð óðàâíåíèÿ â ìàò ìîäå
+
+\def\maketag@@@#1{\hbox{\m@th\normalfont$#1$}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\avt#1#2{\nopagebreak\par\noindent\parbox{\textwidth}
+            {\vspace{1.5ex plus0.1ex minus0.1ex}
+             \noindent\parbox[t]{0.5\textwidth}{\raggedright #1}\hfill
+             \parbox[t]{0.5\textwidth}{\raggedleft #2}}}
+\ifx\undefined\abstract
+   \newenvironment{abstract}{\small
+              \begin{flushright}\tabcolsep=0pt
+                  \begin{tabular}{p{0.5\textwidth}}}
+              {\end{tabular}\end{flushright}}
+\fi
+
+\newcommand{\suml}{\sum\limits}  %% sum with limits
+\newcommand{\intl}{\int\limits}  %%
+\def\dots{{\,.\kern0.2em.\kern0.2em.\,}}
+\def\clap#1{\hb@xt@0pt{\hss#1\hss}} 
+\newcommand*{\mdots}[2][0.44em]{\hbox to #2{\leaders\hbox to #1{\hss.\hss}\hfil}}
+\newcommand{\dts}{,\,\ldots,\,}
+\newcommand{\const}{{\rm const}}
+%\newcommand{\lambdabar}{\ol{\raisebox{0pt}[0.8ex][0pt]{$\lambda$}}}
+\renewcommand{\le}{\leqslant}   
+\renewcommand{\ge}{\geqslant}   
+\def\<{\ifmmode\langle  \else\relax\fi}
+\def\>{\ifmmode\rangle \else\relax\fi}
+\def\cut{\linebreak\pagebreak\par\noindent}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newlength{\upq}
+\newlength{\upw}
+\newlength{\downq}
+\newlength{\downw}
+
+\let\@ld@frac\frac
+\let\oldfrac\frac
+
+\def\@mk@rcd@frac#1#2{{\textstyle\@ld@frac%
+ {\settoheight{\upq}{$\textstyle#1$}\settodepth{\downq}{$\textstyle#1$}
+  \advance\upq by 0.35ex \advance\downq by 0.35ex \advance\upq by \downq
+  \rule[-\downq]{0pt}{\upq}\textstyle #1}%
+ {\settoheight{\upw}{$\textstyle#2$}\settodepth{\downw}{$\textstyle#2$}
+  \advance\upw by 0.35ex\advance\downw by 0.35ex\advance\upw by \downw
+  \rule[-\downw]{0pt}{\upw}\textstyle #2}}}
+
+\def\@mk@rcd@sfrac#1#2{{\textstyle\@ld@frac%
+ {\settoheight{\upq}{$\scriptstyle#1$}\settodepth{\downq}{$\scriptstyle#1$}
+  \advance\upq by 0.3ex\advance\downq by 0.3ex\advance\upq by \downq
+  \rule[-\downq]{0pt}{\upq}\scriptstyle #1}%
+ {\settoheight{\upw}{$\scriptstyle#2$}\settodepth{\downw}{$\scriptstyle#2$}
+  \advance\upw by 0.3ex\advance\downw by 0.3ex\advance\upw by \downw
+  \rule[-\downw]{0pt}{\upw}\scriptstyle #2}}}
+
+\def\frac#1#2{{\mathchoice%
+  {\protect\@mk@rcd@frac{#1}{#2}}                      %      display
+  {\hbox{\small$\m@th\protect\@mk@rcd@frac{#1}{#2}$}}  %      text
+  {\protect\@mk@rcd@sfrac{#1}{#2}}                     %      scriptstyle
+  {{\scriptstyle\@ld@frac{#1}{#2}}}}}                   %      scriptscriptstyle
+
+\def\cfr#1#2{\protect\@mk@rcd@frac{#1}{#2}}
+\def\fracs#1#2{{}^{#1}\hspace{-0.25em}/%
+      \hspace{-0.15em}_{#2}^{\vphantom{1}}}
+\def\pt#1#2{\frac{\partial #1}{\partial #2}} % fraction with \partial
+
+\DeclareRobustCommand{\,}{%
+   \relax\ifmmode\mskip\thinmuskip\else\thinspace\nobreak\hspace{0pt}\fi
+}
+
+\def\xlr#1#2{\setbox\tw@\vbox{\m@th   % \leftrightarrows with limits
+      \hbox{$\scriptstyle\mkern5mu{#1}\mkern9mu$}%
+      \hbox{$\scriptstyle\mkern9mu{#2}\mkern5mu$}%
+    }%
+    \mathrel{%
+        \hbox to\wd\tw@ {\raise 1.2pt%
+        \rlap{$\scriptsize\xrightarrow[\phantom{#1}]{#2}$}%
+        \lower 1.2pt\rlap{$\scriptsize\xleftarrow[#1]{\phantom{#2}}$}}%
+         }}
+
+\newcommand{\oiint}{\mathop{\displaystyle\int\kern-0.45em%
+      {\hbox to 0pt{\hss$\subset\!\!\supset$\hss}}\kern-0.45em\int}}
+\newcommand{\oiiint}{\mathop{\displaystyle\int\kern-0.3em%
+      {\hbox to 0pt{\hss${\subset}\kern-0.08em%
+      \hbox to 0pt{\hss$\ds\int$\hss}\kern-0.08em%
+      {\supset}$\hss}}\kern-0.3em\int}}
+\let\intdots=\idotsint
+\newcommand*{\uns}[2]{\underset{#2}{#1}}  %% 2-© á¨¬¢®« ­ ¤ ¯¥à¢ë¬
+\newcommand*{\ovs}[2]{\overset{#2}{#1}}   %% 2-© á¨¬¢®« ¯®¤ ¯¥à¢ë¬
+\def\smat{%            %%%%%%% ¬ âà¨æë ¢ â¥ªáâ¥ %%%%%%%
+    \@ifnextchar[{\@smata}{\@smatb}}
+ \def\@smata[#1]#2{{\arraycolsep=2pt\hskip-\arraycolsep\begin{array}{#1}%
+           #2 \end{array}\hskip-\arraycolsep}}
+ \def\@smatb#1{\smallmatrix\rule[-2pt]{0pt}{2pt} #1%
+           \rule{0pt}{0.5ex}\endsmallmatrix}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\eq{\@ifnextchar*{\@eqq}{\@eqw}}
+  \def\@eqq*#1{$$ #1 $$}
+  \def\@eqw{\@ifnextchar[{\@eqe}{\@eqr}}
+  \def\@eqe[#1]#2{\begin{equation} \label{#1} #2 \end{equation}}
+  \def\@eqr#1{\begin{equation} #1 \end{equation}}
+\def\eqa{\@ifnextchar*{\@eqaq}{\@eqaw}}
+  \def\@eqaq*#1{\begin{align*} #1 \end{align*}}
+  \def\@eqaw{\@ifnextchar[{\@eqae}{\@eqar}}
+  \def\@eqae[#1]#2{\begin{equation} \begin{aligned}
+     \label{#1} #2 \end{aligned} \end{equation}}
+  \def\@eqar#1{\begin{equation} \begin{aligned}
+      #1 \end{aligned} \end{equation}}
+\def\eqc{\@ifnextchar*{\@eqcq}{\@eqcw}}
+  \def\@eqcw{\@ifnextchar[{\@eqce}{\@eqcr}}
+  \def\@eqcq*#1{\begin{gather*} #1 \end{gather*}}
+  \def\@eqce[#1]#2{\begin{equation} \begin{gathered} \label{#1}
+    #2 \end{gathered} \end{equation}}
+  \def\@eqcr#1{\begin{equation} \begin{gathered}
+    #1 \end{gathered} \end{equation}}
+\def\eqna#1{\begin{align} #1 \end{align}}
+\def\eqnc#1{\begin{gather} #1 \end{gather}}
+\def\arr{\@ifnextchar[{\@arra}{\@arrb}}
+       \def\@arra[#1]#2{\hskip-\arraycolsep
+             \begin{array}{#1} #2 \end{array}\hskip-\arraycolsep}
+       \def\@arrb#1{\begin{gathered} #1 \end{gathered}}
+\def\alig#1{\begin{aligned} #1 \end{aligned}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%  Diagrams %%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\picname}{pic}
+\newcommand{\openpic}[1]{\opengraphsfile{#1}}
+\newcommand{\closepic}{\closegraphsfile}
+\def\diagram[#1]#2#3#4#5#6{\vcenter{\hbox{%
+    \mfpic[#1]{#2}{#3}{#4}{#5} #6  \endmfpic}}}
+
+\def\waveline(#1,#2)(#3,#4)#5{%  ¢®«­¨áâ ï «¨­¨ï
+  \parafcn{0,1,.01}{(#1+(#3-(#1))*t+sind(t*#5*180)*(#4-(#2))/(2*#5),%
+                      #2+(#4-(#2))*t-sind(t*#5*180)*(#3-(#1))/(2*#5))}}
+
+%%%%%%%%%%%%%%%%%%%%%%% Mathoperators %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\tg}{\mathop{\rm tg}\nolimits}
+\newcommand{\ctg}{\mathop{\rm ctg}\nolimits}
+\newcommand{\arctg}{\mathop{\rm arctg}\nolimits}
+\newcommand{\arcctg}{\mathop{\rm arcctg}\nolimits}
+\newcommand{\sh}{\mathop{\rm sh}\nolimits}
+\newcommand{\ch}{\mathop{\rm ch}\nolimits}
+\renewcommand{\th}{\mathop{\rm th}\nolimits}
+\newcommand{\cth}{\mathop{\rm cth}\nolimits}
+\newcommand{\arcth}{\mathop{\rm arcth}\nolimits}
+\newcommand{\arccth}{\mathop{\rm arccth}\nolimits}
+\newcommand{\sn}{\mathop{\rm sn}\nolimits}
+\newcommand{\cn}{\mathop{\rm cn}\nolimits}
+\newcommand{\dn}{\mathop{\rm dn}\nolimits}
+\newcommand{\am}{\mathop{\rm am}\nolimits}
+\newcommand{\rot}{\mathop{\rm rot}\nolimits}
+\let\dv=\div
+\renewcommand{\div}{\mathop{\rm div}\nolimits}
+\newcommand{\grad}{\mathop{\rm grad}\nolimits}
+\newcommand{\Sp}{\mathop{\rm Sp}\nolimits}
+\newcommand{\Tr}{\mathop{\rm Tr}\nolimits}
+\newcommand{\tr}{\mathop{\rm tr}\nolimits}
+\newcommand{\ad}{\mathop{\rm ad}\nolimits}
+\newcommand{\Ad}{\mathop{\rm Ad}\nolimits}
+\newcommand{\diag}{\mathop{\rm diag}\nolimits}
+\newcommand{\sign}{\mathop{\rm sign}\nolimits}
+\newcommand{\rank}{\mathop{\rm rank}\nolimits}
+\newcommand{\id}{\mathop{\rm id}\nolimits}
+\newcommand{\ind}{\mathop{\rm ind}\nolimits}
+\newcommand{\res}{\mathop{\rm res}\nolimits}
+\newcommand{\Ker}{\mathop{\rm Ker}\nolimits}
+\renewcommand{\Re}{\mathop{\rm Re}\nolimits}
+\renewcommand{\Im}{\mathop{\rm Im}\nolimits}
+\newcommand{\ord}{\mathop{\rm ord}\nolimits}
+\newcommand\1{\protect\nobreakdash-\hspace{\z@}}
+\newcommand\2{\protect\nobreakdash--\hspace{\z@}}
+
+\newcommand{\promille}{%
+    \relax\ifmmode\promillezeichen
+          \else\leavevmode\(\mathsurround=0pt\promillezeichen\)\fi}
+  \newcommand{\promillezeichen}{%
+    \kern-.05em%
+    \raise.5ex\hbox{\the\scriptfont0 0}%
+    \kern-.15em/\kern-.15em%
+    \lower.25ex\hbox{\the\scriptfont0 00}}
+
+
+\let\ra=\longrightarrow         \let\la=\longleftarrow
+\let\Ra=\Rightarrow             \let\La=\Leftarrow
+\let\Lr=\Leftrightarrow         
+\let\Lra=\Longrightarrow        \let\Lla=\Longleftarrow
+\let\lra=\leftrightarrow        \let\Llra=\Longleftrightarrow
+\let\llra=\longleftrightarrow   \let\ora=\overrightarrow 
+\let\ua=\uparrow                \let\da=\downarrow
+\let\xr=\xrightarrow            \let\xl=\xleftarrow 
+
+\let\ud=\d               \let\t=\text              \let\ob=\overbrace
+\let\ub=\underbrace      \let\ol=\overline         \AtBeginDocument{\let\d=\partial}
+\let\ds=\displaystyle    \let\ts=\textstyle        \let\scs=\scriptstyle
+\let\ctl=\centerline     \let\nn=\noindent         
+\let\q=\quad             \let\qq=\qquad            \let\lt=\limits
+\let\bs=\boldsymbol      \let\x=\times
+\let\de=\doteq           \let\wt=\widetilde        \let\sps=\supset
+\let\wh=\widehat         \let\sbs=\subset          \let\sbq=\subseteq
+\let\fy=\infty           \let\vnth=\varnothing     \let\spq=\supseteq
+
+\let\al=\alpha           \let\bt=\beta             \let\gam=\gamma
+\let\dl=\delta           \let\vth=\vartheta        \let\vk=\varkappa
+\let\lm=\lambda          \let\sg=\sigma            \let\vfi=\varphi
+\let\om=\omega           \let\ta=\theta            \let\vr=\varrho
+\let\eps=\varepsilon     \let\zt=\zeta             \let\vsg=\varsigma
+\let\nb=\nabla
+
+\let\Gam=\Gamma          \let\Dl=\Delta            \let\Tt=\Theta
+\let\Lm=\Lambda          \let\Sg=\Sigma            \let\Om=\Omega
+\let\vFi=\varPhi         \let\vTt=\varTheta        \let\vSg=\varSigma
+\let\vOm=\varOmega       \let\vP=\varPsi           \let\vLm=\varLambda
+\let\vPi=\varPi          \let\vUp=\varUpsilon      \let\vGm=\varGamma
+\let\vDl=\varDelta       \let\vXi=\varXi           \let\Gm=\Gamma
+\let\Up=\Upsilon         \let\Fi=\Phi
+
+%% definition font
+\def\Cal#1{\mathscr{#1}}
+\DeclareMathAlphabet{\bfit}{OT1}{cmr}{bx}{it}
+\def\goth#1{\mathfrak{#1}}
+\def\rbb#1{{\mathbb #1\mkern0.2mu}}
+
+\def\mA{\rbb A}         \def\mB{\rbb B}        \def\mC{\rbb C}
+\def\mM{\rbb M}         \def\mP{\rbb P}        \def\mU{\rbb U}
+\def\mH{\rbb H}         \def\mI{\rbb I}        \def\mK{\rbb K}
+\def\mL{\rbb L}         \def\mN{\rbb N}        \def\mZ{\rbb Z}
+\def\mO{\rbb O}         \def\mQ{\rbb Q}        \def\mR{\rbb R}
+\def\mT{\rbb T}         \def\mD{\rbb D}        \def\mE{\rbb E}
+\def\mF{\rbb F}         \def\mG{\rbb G}        \def\mJ{\rbb J}
+\def\mS{\rbb S}         \def\mV{\rbb V}        \def\mW{\rbb W}
+\def\mX{\rbb X}         \def\mY{\rbb Y}
+
+\def\cA{{\mathscr A}}       \def\cB{{\mathscr B}}      \def\cC{{\mathscr C}}
+\def\cD{{\mathscr D}}       \def\cE{{\mathscr E}}      \def\cF{{\mathscr F}}
+\def\cG{{\mathscr G}}       \def\cH{{\mathscr H}}      \def\cI{{\mathscr I}}
+\def\cK{{\mathscr K}}       \def\cL{{\mathscr L}}      \def\cM{{\mathscr M}}
+\def\cN{{\mathscr N}}       \def\cO{{\mathscr O}}      \def\cP{{\mathscr P}}
+\def\cR{{\mathscr R}}       \def\cS{{\mathscr S}}      \def\cT{{\mathscr T}}
+\def\cU{{\mathscr U}}       \def\cV{{\mathscr V}}      \def\cW{{\mathscr W}}
+\def\cJ{{\mathscr J}}       \def\cQ{{\mathscr Q}}      \def\cX{{\mathscr X}}
+\def\cY{{\mathscr Y}}       \def\cZ{{\mathscr Z}}
+
+\def\bA{{\bfit A}}       \def\bB{{\bfit B}}     \def\bC{{\bfit C}}
+\def\bD{{\bfit D}}       \def\bF{{\bfit F}}     \def\bI{{\bfit I}}
+\def\bJ{{\bfit J}}       \def\bK{{\bfit K}}     \def\bL{{\bfit L}}
+\def\bM{{\bfit M}}       \def\bN{{\bfit N}}     \def\bP{{\bfit P}}
+\def\bT{{\bfit T}}       \def\bU{{\bfit U}}     \def\bX{{\bfit X}}
+\def\bY{{\bfit Y}}       \def\bZ{{\bfit Z}}     \def\ba{\bfit a}
+\def\bb{{\bfit b}}       \def\bc{{\bfit c}}     \def\bd{{\bfit d}}
+\def\bk{{\bfit k}}       \def\bl{{\bfit l}}     \def\bm{{\bfit m}}
+\def\bn{{\bfit n}}       \def\bq{{\bfit q}}     \def\br{{\bfit r}}
+\def\bfs{{\bfit s}}      \def\bx{{\bfit x}}     \def\by{{\bfit y}}
+\def\bE{{\bfit E}}       \def\bO{{\bfit O}}     \def\bS{{\bfit S}}
+\def\bG{{\bfit G}}       \def\bQ{{\bfit Q}}     \def\bV{{\bfit V}}
+\def\bH{{\bfit H}}       \def\bR{{\bfit R}}     \def\bW{{\bfit W}}
+\def\be{{\bfit e}}       \def\bj{{\bfit j}}     \def\bu{{\bfit u}}
+\def\bff{{\bfit f}}      \def\bo{{\bfit o}}     \def\bv{{\bfit v}}
+\def\bg{{\bfit g}}       \def\bp{{\bfit p}}     \def\bw{{\bfit w}}
+\def\bh{{\bfit h}}       \def\bft{{\bfit t}}    \def\bz{{\bfit z}}
+\def\bi{{\bfit i}}
+
+\def\gA{{\mathfrak A}}  \def\gB{{\mathfrak B}}  \def\gC{{\mathfrak C}}
+\def\gD{{\mathfrak D}}  \def\gF{{\mathfrak F}}  \def\gI{{\mathfrak I}}
+\def\gJ{{\mathfrak J}}  \def\gK{{\mathfrak K}}  \def\gL{{\mathfrak L}}
+\def\gM{{\mathfrak M}}  \def\gN{{\mathfrak N}}  \def\gP{{\mathfrak P}}
+\def\gT{{\mathfrak T}}  \def\gU{{\mathfrak U}}  \def\gX{{\mathfrak X}}
+\def\gY{{\mathfrak Y}}  \def\gZ{{\mathfrak Z}}  \def\ga{{\mathfrak a}}
+\def\gb{{\mathfrak b}}  \def\gc{{\mathfrak c}}  \def\gd{{\mathfrak d}}
+\def\gk{{\mathfrak k}}  \def\gl{{\mathfrak l}}  \def\gm{{\mathfrak m}}
+\def\gn{{\mathfrak n}}  \def\gq{{\mathfrak q}}  \def\gr{{\mathfrak r}}
+\def\gs{{\mathfrak s}}  \def\gx{{\mathfrak x}}  \def\gy{{\mathfrak y}}
+\def\gE{{\mathfrak E}}  \def\gO{{\mathfrak O}}  \def\gS{{\mathfrak S}}
+\def\gG{{\mathfrak G}}  \def\gQ{{\mathfrak Q}}  \def\gV{{\mathfrak V}}
+\def\gH{{\mathfrak H}}  \def\gR{{\mathfrak R}}  \def\gW{{\mathfrak W}}
+\def\gte{{\mathfrak e}} \def\gj{{\mathfrak j}}  \def\gu{{\mathfrak u}}
+\def\gf{{\mathfrak f}}  \def\go{{\mathfrak o}}  \def\gv{{\mathfrak v}}
+\def\gtg{{\mathfrak g}} \def\gp{{\mathfrak p}}  \def\gw{{\mathfrak w}}
+\def\gh{{\mathfrak h}}  \def\gt{{\mathfrak t}}  \def\gz{{\mathfrak z}}
+\def\gi{{\mathfrak i}}
+
+% ¢â®¬ â ¯¥à¥­®á ä®à¬ã«ë ¯® ­ã¦­®¬ã á¨¬¢®«ã
+\def\hm#1{#1\nobreak\discretionary{}{\hbox{\m@th$#1$}}{}}
+%ª®¬ ­¤ë ¤«ï âà¥ª¨­£ 
+\input letterspacing.tex
+\def\trk#1#2{\mbox{}\letterspace to #1\naturalwidth{#2}}
+% á¯à ¢«¥­¨¥ ®á®¡ëå á¨¬¢®«®¢ ¢ pscyr
+\AtBeginDocument{
+\let\oldss\ss
+\def\ss{{\fontencoding{OT1}\fontfamily{cmr}\selectfont\oldss}}
+\let\oldae\ae
+\def\ae{{\fontencoding{OT1}\fontfamily{cmr}\selectfont\oldae}}
+\let\oldoe\oe
+\def\oe{{\fontencoding{OT1}\fontfamily{cmr}\selectfont\oldoe}}
+\let\oldOE\OE
+\def\OE{{\fontencoding{OT1}\fontfamily{cmr}\selectfont\oldOE}}
+\let\oldl\l
+\def\l{{\fontencoding{OT1}\fontfamily{cmr}\selectfont\oldl}}}
+
+%­ ª¨ £à ¤ãá®¢
+\newcommand\grdC{\;\hbox{$^\circ$\kern-.5\p@\fontshape{n}\selectfont C}}
+\newcommand\grdK{\;\hbox{$^\circ$\kern-.5\p@\fontshape{n}\selectfont K}}
+
+%Äëÿ ïàðáîêñîâ â òàáëèöàõ
+\newlength{\@tempstrut}
+\def\@pbstrut#1{\advance\baselineskip by -1pt%
+	\@tempstrut\f@size\p@\rule{0pt}{\@tempstrut}%
+	\divide\@tempstrut by 2%
+	\hspace{0pt}\ignorespaces#1\nobreak\hspace{0pt}%
+	\rule[-\@tempstrut]{0pt}{\@tempstrut}}
+%
+\def\pb#1#2{\parbox{#1}{\centering \@pbstrut{#2}}}
+\def\pbt#1#2{\parbox[t]{#1}{\centering \@pbstrut{#2}}}
+\def\pbb#1#2{\parbox[b]{#1}{\centering \@pbstrut{#2}}}
+\def\pl#1#2{\parbox{#1}{\raggedright \@pbstrut{#2}}}
+\def\plt#1#2{\parbox[t]{#1}{\raggedright \@pbstrut{#2}}}
+%
+\def\rb#1#2{\raisebox{#1}[0pt][0pt]{#2}}
+
+\newcommand{\nbr}[1]{\nobreakdash{#1}\nobreak\hspace{0pt}}
+
+%®¬ ­¤  ¤«ï á¤¢¨£  ¯ã­ªâ®¢ ¢ itemize ¨ enumerate
+\def\itemshift#1{\advance\linewidth \leftmargin%
+    \leftmargin=#1\advance\linewidth -\leftmargin%
+    \parshape 1 \leftmargin \linewidth}
+
+% ¢áâ ¢«ï¥â ¯ãáâãî áâà ­¨æã
+\newcommand{\nulpage}{%
+        \newpage
+        \thispagestyle{empty}
+        \mbox{}\setcounter{page}{0}}
+\endinput
+%%
+%% End of file `rcdcom.sty'.
+%%

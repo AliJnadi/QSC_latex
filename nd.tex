@@ -1,0 +1,51 @@
+\def\mtctitle{Contents}%
+\def\mtcSfont{\small\rmfamily\upshape\mdseries}   % font for the minitoc (sections)
+\makeatletter
+\let\mtc@rule=\relax
+\makeatother
+%%%%%%%%%%%%%%%%%%
+\allowdisplaybreaks
+
+\widowpenalty =10000
+\clubpenalty = 10000
+
+\setcounter{minitocdepth}{2}
+%\setlength{\mtcskip}{\bigskipamount}
+
+
+
+
+
+
+\renewcommand{\hm}[1]{#1\nobreak\discretionary{}%
+{\hbox{$\mathsurround=0pt #1$}}{}}
+
+\input letterspacing.tex
+\def\trk#1#2{\mbox{}\letterspace to #1\naturalwidth{#2}}
+
+
+%\begin{document}
+
+\renewcommand\refname{References}
+\renewcommand{\figurename}{Fig.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\JournalName{Russian Journal of Nonlinear Dynamics}% ������ �������� �������
+\JournalNameEng{Rus. J. Nonlin. Dyn.}
+\OrigYearOfIssue{2018}% => ���
+\OrigVolumeNo{14}% ���
+\OrigIssueNo{2}% �����
+\NDcite{http://nd.ics.org.ru}%  ���-���� ��
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\setcounter{page}{1}
+
+
+\Rubrika{\relax}
+\CRubrika{\relax}
+\SubRubrika{\relax}

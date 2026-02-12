@@ -1,0 +1,380 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/Homebrew) (preloaded format=pdflatex 2025.11.7)  12 FEB 2026 19:34
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**template.tex
+(./template.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/revtex/revt
+ex4-2.cls
+Document Class: revtex4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for
+ documentation)
+ Copyright (c) 2019 American Physical Society.
+ mailto:revtex@aps.org
+ Licensed under the LPPL:
+http://www.ctan.org/tex-archive/macros/latex/base/lppl.txt
+ Arthur Ogawa <arthur_ogawa at sbcglobal dot net>
+ Based on work by David Carlisle <david at dcarlisle.demon.co.uk>
+ Version (4.2d--4.2f): Modified by Mark Doyle and Phelype Oleinik
+ .
+ltxutil[2022/06/05 4.2f utilities package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+LaTeX Info: Redefining \@centercr on input line 356.
+Class revtex4-2 Info: Repairing broken LaTeX eqnarray on input line 417.
+\eqncolsep=\skip49
+Class revtex4-2 Info: Repairing hyperref-unfriendly LaTeX definition of \mpfoot
+note on input line 492.
+Class revtex4-2 Info: Repairing broken LateX \@sect on input line 814.
+\intertabularlinepenalty=\count196
+\@tbpen=\count197
+\@arstrutbox@hline=\box52
+Class revtex4-2 Info: Repairing broken LaTeX \@xbitor on input line 1845.
+Class revtex4-2 Info: Making \typeout \long on input line 2110.
+ltxfront[2022/06/05 4.2f frontmatter package (AO,DPC,MD)]
+\c@affil=\count198
+\c@collab=\count199
+\absbox=\box53
+ltxgrid[2022/06/05 4.2f page grid package (portions licensed from W. E. Baxter 
+web at superscript.com)]
+\c@linecount=\count266
+\output@latex=\toks17
+\box@size@1=\box54
+\box@size@2=\box55
+\@protection@box=\box56
+\@topmark@saved=\toks18
+\footins@saved=\box57
+\footins@recovered=\box58
+\column@recovered=\box59
+\pagesofar=\box60
+\footsofar=\box61
+\pagegrid@col=\count267
+Class revtex4-2 Info: Overriding \@vspace, \@vspacer, \@no@pgbk, \@newline, and
+ \\  on input line 5676.
+\c@part=\count268
+\c@section=\count269
+\c@subsection=\count270
+\c@subsubsection=\count271
+\c@paragraph=\count272
+\c@subparagraph=\count273
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\c@figure=\count274
+\fbox@1=\box62
+\c@table=\count275
+\fbox@2=\box63
+\c@video=\count276
+\fbox@4=\box64
+\@bibdataout=\write3
+\widetext@top=\box65
+\widetext@bot=\box66
+Class revtex4-2 Info: Selecting society aps on input line 7669.
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/revtex/aps4
+-2.rtx
+File: aps4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for documentatio
+n)
+Class revtex4-2 Info: RevTeX society APS selected on input line 40.
+)
+
+Class revtex4-2 Warning: No journal specified, using default pra.
+
+Class revtex4-2 Info: APS journal PRA selected on input line 7672.
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/revtex/aps1
+1pt4-2.rtx
+File: aps11pt4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for document
+ation)
+Class revtex4-2 Info: RevTeX pointsize 11pt selected on input line 39.
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/textcase/te
+xtcase.sty
+Package: textcase 2025/02/16 v1.05 Text only upper/lower case changing (DPC)
+Package textcase Info: Defining Legacy names on input line 20.
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/natbib/natb
+ib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip52
+\bibsep=\skip53
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count277
+)
+Class revtex4-2 Info: Repairing natbib's \BibitemShut on input line 7676.
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/revtex/revs
+ymb4-2.sty
+Package: revsymb4-2 2022/06/05 4.2f (https://journals.aps.org/revtex/ for docum
+entation)
+LaTeX Info: Redefining \REV@mathfrak on input line 128.
+))
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/amscls/amst
+hm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks19
+\thm@bodyfont=\toks20
+\thm@headfont=\toks21
+\thm@notefont=\toks22
+\thm@headpunct=\toks23
+\thm@preskip=\skip54
+\thm@postskip=\skip55
+\thm@headsep=\skip56
+\dth@everypar=\toks24
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics/ep
+sfig.sty
+Package: epsfig 2024/01/14 v1.7b (e)psfig emulation (SPQR)
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics/gr
+aphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics/ke
+yval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks25
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics/gr
+aphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics/tr
+ig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics-cf
+g/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/graphics-de
+f/pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen141
+\Gin@req@width=\dimen142
+)
+\epsfxsize=\dimen143
+\epsfysize=\dimen144
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/wrapfig/wra
+pfig.sty
+\wrapoverhang=\dimen145
+\WF@size=\dimen146
+\c@WF@wrappedlines=\count278
+\WF@box=\box67
+\WF@everypar=\toks26
+Package: wrapfig 2003/01/31  v 3.6
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/substr/subs
+tr.sty
+Package: substr 2009/10/20 v1.2 Handle substrings
+\c@su@anzahl=\count279
+) (./minitoc.sty
+Package: minitoc 2004/12/20 v40 Package minitoc, compatible with hyperref
+
+*** minitoc package, version 40 ***
+*** compatible with hyperref ***
+\mtcindent=\skip57
+\mtcskipamount=\skip58
+*** part level macros available ***
+*** section level macros available ***
+\tf@mtc=\write4
+*** Autoconfiguration of extensions ***
+\openout4 = `template.mtc1'.
+
+\openout4 = `template.mtc'.
+
+(./template.mtc1)
+\openout4 = `template.mtc'.
+
+\openout4 = `template.mtc1'.
+
+
+*** Long extensions (Unix-like) will be used ***
+==> this version is configured for UNIX-like (long extensions) file names.
+\mtc@toks=\toks27
+\mtc@strutbox=\box68
+\c@ptc=\count280
+\c@parttocdepth=\count281
+\ptcindent=\skip59
+\c@stc=\count282
+\c@secttocdepth=\count283
+\stcindent=\skip60
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/minitoc/eng
+lish.mld
+File: english.mld 2006/01/13
+))
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/subfigure/s
+ubfigure.sty
+Package: subfigure 2002/03/15 v2.1.5 subfigure package
+\subfigtopskip=\skip61
+\subfigcapskip=\skip62
+\subfigcaptopadj=\dimen147
+\subfigbottomskip=\skip63
+\subfigcapmargin=\dimen148
+\subfiglabelskip=\skip64
+\c@subfigure=\count284
+\c@lofdepth=\count285
+\c@subtable=\count286
+\c@lotdepth=\count287
+
+****************************************
+* Local config file subfigure.cfg used *
+****************************************
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/subfigure/s
+ubfigure.cfg)
+\subfig@top=\skip65
+\subfig@bottom=\skip66
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/tools/longt
+able.sty
+Package: longtable 2024-10-27 v4.22 Multi-page Table package (DPC)
+\LTleft=\skip67
+\LTright=\skip68
+\LTpre=\skip69
+\LTpost=\skip70
+\LTchunksize=\count288
+\LTcapwidth=\dimen149
+\LT@head=\box69
+\LT@firsthead=\box70
+\LT@foot=\box71
+\LT@lastfoot=\box72
+\LT@gbox=\box73
+\LT@cols=\count289
+\LT@rows=\count290
+\c@LT@tables=\count291
+\c@LT@chunks=\count292
+\LT@p@ftn=\toks28
+)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xy.
+sty
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xy.
+tex Bootstrap'ing: catcodes, docmode,
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyr
+ecat.tex)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyi
+dioms.tex)
+
+ Xy-pic version 3.8.9 <2013/10/06>
+ Copyright (c) 1991-2013 by Kristoffer H. Rose <krisrose@tug.org> and others
+ Xy-pic is free software: see the User's Guide for details.
+
+Loading kernel: messages; fonts; allocations: state,
+\X@c=\dimen150
+\Y@c=\dimen151
+\U@c=\dimen152
+\D@c=\dimen153
+\L@c=\dimen154
+\R@c=\dimen155
+\Edge@c=\toks29
+\X@p=\dimen156
+\Y@p=\dimen157
+\U@p=\dimen158
+\D@p=\dimen159
+\L@p=\dimen160
+\R@p=\dimen161
+\Edge@p=\toks30
+\X@origin=\dimen162
+\Y@origin=\dimen163
+\X@xbase=\dimen164
+\Y@xbase=\dimen165
+\X@ybase=\dimen166
+\Y@ybase=\dimen167
+\X@min=\dimen168
+\Y@min=\dimen169
+\X@max=\dimen170
+\Y@max=\dimen171
+\lastobjectbox@=\box74
+\zerodotbox@=\box75
+\almostz@=\dimen172
+ direction,
+\d@X=\dimen173
+\d@Y=\dimen174
+\K@=\count293
+\KK@=\count294
+\Direction=\count295
+\K@dXdY=\dimen175
+\K@dYdX=\dimen176
+\xyread@=\read2
+\xywrite@=\write5
+\csp@=\count296
+\quotPTK@=\dimen177
+
+utility macros; pictures: \xy, positions,
+\swaptoks@@=\toks31
+\connectobjectbox@@=\box76
+ objects,
+\styletoks@=\toks32
+ decorations;
+kernel objects: directionals, circles, text; options; algorithms: directions,
+edges, connections;  Xy-pic loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/iftex/ifp
+df.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/iftex/ift
+ex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+Package: xy 2013/10/06 Xy-pic version 3.8.9
+
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xya
+ll.tex  Xy-pic option: All features v.3.8
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyc
+urve.tex  Xy-pic option: Curve and Spline extension v.3.12 curve,
+\crv@cnt@=\count297
+\crvpts@=\toks33
+\splinebox@=\box77
+\splineval@=\dimen178
+\splinedepth@=\dimen179
+\splinetol@=\dimen180
+\splinelength@=\dimen181
+ circles,
+\L@=\dimen182
+
+loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyf
+rame.tex  Xy-pic option: Frame and Bracket extension v.3.14 loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyc
+mtip.tex  Xy-pic option: Computer Modern tip extension v.3.7
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyt
+ips.tex  Xy-pic option: More Tips extension v.3.11 loaded) loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyl
+ine.tex  Xy-pic option: Line styles extension v.3.10
+\xylinethick@=\dimen183
+ loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyr
+otate.tex  Xy-pic option: Rotate and Scale extension v.3.8 loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyc
+olor.tex  Xy-pic option: Colour extension v.3.11 loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xym
+atrix.tex  Xy-pic option: Matrix feature v.3.14
+\Row=\count298
+\Col=\count299
+\queue@=\toks34
+\queue@@=\toks35
+\qcount@=\count300
+\qcount@@=\count301
+\matrixsize@=\count302
+ loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xya
+rrow.tex  Xy-pic option: Arrow and Path feature v.3.9 path, \ar, loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyg
+raph.tex  Xy-pic option: Graph feature v.3.11 loaded) loaded)
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyp
+df.tex  Xy-pic option: PDF driver v.1.7
+Xy-pic pdf driver: `color' extension support
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyp
+df-co.tex loaded) Xy-pic pdf driver: `curve' extension support
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/xypic/xyp
+df-cu.tex loaded) Xy-pic pdf driver: `frame' extension support
+(/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/te

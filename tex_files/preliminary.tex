@@ -1,0 +1,129 @@
+Consider the nonlinear dynamical system
+\begin{equation}
+\dot{x}(t) = f\big(x(t),u(t),\rho\big),
+\label{eq:nonlinear_system}
+\end{equation}
+where $x \in \mathbb{R}^n$ denotes the state of the system, $u \in \mathbb{R}^m$ is the control input, and $\rho \in \mathcal{P} \subset \mathbb{R}^p$ represents a vector of uncertain but bounded parameters. The function $f(\cdot)$ is assumed to be continuously differentiable with respect to its arguments.
+
+Let $(x^\ast,u^\ast,\rho^\ast)$ be a point of interest corresponding to an operating point of Eq.~\eqref{eq:nonlinear_system}.
+
+The objective of this work is to design a state-feedback control law that locally stabilizes the nonlinear system in a neighborhood of ($x^\ast$, $\rho^\ast$), while accounting for variations in both the state and the uncertain parameters.
+
+\subsection{Local Linearization}
+
+Defining the state and input deviations as $e = x - x^\ast$ and $v = u - u^\ast$, the nonlinear system~Eq.~\eqref{eq:nonlinear_system} can be locally approximated around $(x^\ast,u^\ast,\rho^\ast)$ by its first-order Taylor expansion
+\begin{equation}
+\dot{e} = A^\ast e + B^\ast v + r^\ast + \mathcal{O}(\|e\|^2),
+\label{eq:taylor_expansion}
+\end{equation}
+where
+\begin{equation}
+A^\ast = \left.\frac{\partial f}{\partial x}\right|_{(x^\ast,u^\ast,\rho^\ast)}, \qquad
+B^\ast = \left.\frac{\partial f}{\partial u}\right|_{(x^\ast,u^\ast,\rho^\ast)},
+\label{eq:taylor_A_B}
+\end{equation}
+and the constant term
+\begin{equation}
+r^\ast := f(x^\ast,u^\ast,\rho^\ast)
+\end{equation}
+represents the residual drift at the operating point.
+
+If $(x^\ast,u^\ast, \rho^\ast)$ were an exact equilibrium, this term would vanish. However, due to underactuation and the rectangular structure of the input matrix, $r^\ast$ is generally nonzero in the present setting. The reference input $u^\ast$ to minimize the magnitude of this residual in a least-squares sense.
+
+In the subsequent analysis, the higher-order terms $\mathcal{O}(\|e\|^2)$ are neglected, yielding a local affine approximation that is valid within a sufficiently small neighborhood of the operating point.
+
+\subsection{Sampling in a Neighborhood of the Operating Point}
+
+To account for nonlinear effects away from the exact linearization point, a neighborhood of interest around the operating state $x^\ast$ is defined as the closed ball
+\begin{equation}
+\mathcal{B}_r(x^\ast) := \left\{ x \in \mathbb{R}^n \mid \|x - x^\ast\| \le r \right\},
+\end{equation}
+where $r > 0$ is a design parameter specifying the radius of admissible state deviations.
+
+Similarly, uncertainty in the physical parameters is described by a bounded set
+\begin{equation}
+\mathcal{B}_{\delta}(\rho^\ast) := \left\{ \rho \in \mathbb{R}^p \mid \|\rho - \rho^\ast\| \le \delta \right\},
+\end{equation}
+centered at the nominal parameter vector $\rho^\ast$, where $\delta > 0$ characterizes the level of parametric uncertainty.
+
+Linearization points are then sampled from the combined admissible set
+\begin{equation}
+\mathcal{S} := \mathcal{B}_r(x^\ast) \times \mathcal{B}_{\delta}(\rho^\ast),
+\end{equation}
+by drawing a finite number of samples
+\[
+(x_s,\rho_s) \sim \mathcal{U}(\mathcal{S}), \quad s = 1,\dots,N,
+\]
+where $\mathcal{U}(\cdot)$ denotes the uniform distribution over the corresponding set. For each sampled pair $(x_s,\rho_s)$, the associated Jacobian matrices are evaluated numerically and used in the subsequent controller synthesis.
+
+For each sampled pair $(x_s,\rho_s)$, an associated input $u_s$ is computed by solving a least-squares consistency problem for the nonlinear dynamics at that point. Specifically, $u_s$ is chosen to minimize the residual of the affine approximation obtained from the first-order Taylor expansion of the nonlinear system, thereby defining a locally consistent operating triple $(x_s,u_s,\rho_s)$.
+
+For each operating triple $(x_s,u_s,\rho_s)$, the nonlinear system is linearized around the operating point $(x_s,u_s,\rho_s)$, resulting in a collection of linear time-invariant models of the form
+\begin{equation}
+\dot{e} = A_s\, e + B_s\, v,
+\label{eq:sampled_linear_models}
+\end{equation}
+where $e := x - x_s$ and $v := u - u_s$ denote the state and input deviations, respectively. The corresponding Jacobian matrices are given by
+\begin{equation}
+A_s = \left.\frac{\partial f}{\partial x}\right|_{(x_s,u_s,\rho_s)}, \qquad
+B_s = \left.\frac{\partial f}{\partial u}\right|_{(x_s,u_s,\rho_s)},
+\end{equation}
+for $s = 1,\dots,N$.
+
+\subsection{Quadratic Stability and Control Objective}
+
+A single state-feedback control law of the form
+\begin{equation}
+\begin{split}
+v &= Ke \\
+u &= u^\ast + K(x - x^\ast)
+\end{split}
+\label{eq:state_feedback}
+\end{equation}
+is sought, where $K \in \mathbb{R}^{m \times n}$ is constant. The closed-loop dynamics associated with Eq.~\eqref{eq:sampled_linear_models} are given by
+\begin{equation}
+\dot{e} = (A_{ij} + B_{ij}K)\,e.
+\end{equation}
+
+To guarantee local stability uniformly across all sampled models, a common quadratic Lyapunov function
+\begin{equation}
+V(e) = e^\top P e, \quad P \succ 0,
+\end{equation}
+is employed. Stability is ensured if there exists a matrix $P$ and a gain $K$ such that
+\begin{equation}
+(A_{ij} + B_{ij}K)^\top P + P(A_{ij} + B_{ij}K) \prec 0
+\label{eq:lyapunov_inequality}
+\end{equation}
+holds for all sampled indices $(i,j)$. These conditions can be formulated as a finite set of linear matrix inequalities and solved using semidefinite programming.
+
+The matrix inequality Eq.~\eqref{eq:lyapunov_inequality} is bilinear in the decision variables $P$ and $K$ and therefore not directly convex. To obtain a tractable formulation, a congruence transformation is applied by pre- and post-multiplying Eq.~\eqref{eq:lyapunov_inequality} by $P^{-1}$. Defining the new variable
+\begin{equation}
+X := P^{-1},
+\end{equation}
+and introducing the change of variables
+\begin{equation}
+Y := KX,
+\end{equation}
+the condition Eq.~\eqref{eq:lyapunov_inequality} can be equivalently rewritten as the linear matrix inequality
+\begin{equation}
+XA_{ij}^\top + A_{ij}X + B_{ij}Y + Y^\top B_{ij}^\top \prec 0,
+\label{eq:lmi_convex}
+\end{equation}
+which is linear in the decision variables $X$ and $Y$ and can be efficiently solved using semidefinite programming. Once a feasible solution $(X,Y)$ is obtained, the state-feedback gain is recovered as
+\begin{equation}
+K = YX^{-1}.
+\end{equation}
+
+
+The radius $r$ of the neighborhood $\mathcal{B}_r(x^\ast)$ can be progressively increased until the feasibility of Eq.~\eqref{eq:lyapunov_inequality} is lost, yielding an estimate of the region in which local stability is guaranteed. The proposed approach is inherently conservative due to finite sampling and the use of a common Lyapunov function; however, it provides a systematic and computationally tractable framework for robust local stabilization of nonlinear systems with parametric uncertainty.
+
+\subsection{Problem Statement}
+
+\begin{problem}
+\label{prob:main}
+Given the nonlinear system Eq.~\eqref{eq:nonlinear_system}, an operating point $(x^\ast,u^\ast,\rho^\ast)$, a bounded parameter set $\mathcal{P}$, and a neighborhood radius $r > 0$, determine a state-feedback gain $K$ and a symmetric matrix $P \succ 0$ such that the closed-loop system is quadratically stable for all linearized models obtained by sampling $(x,\rho) \in \mathcal{B}_r(x^\ast) \times \mathcal{P}$.
+\end{problem}
+
+\begin{note}
+The computational complexity of the proposed approach scales linearly with the number of sampled linearization points, as each sample contributes one linear matrix inequality constraint. While increasing the sampling density or the neighborhood radius $r$ improves the coverage of the nonlinear dynamics, it also increases the size of the resulting semidefinite program. In practice, a trade-off must be made between computational tractability and conservatism of the obtained stability guarantees.
+\end{note}

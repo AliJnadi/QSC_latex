@@ -1,0 +1,361 @@
+This subsection compares the performance of LQR and QSC approach.
+For QSC, the controller gain is obtained by enforcing quadratic stability over a finite set of sampled system parameters.
+In contrast, the LQR controller is synthesized once using the nominal parameter vector $\rho_{\mathrm{nom}}$ and remains unchanged across all experiments.
+The parameters used in this study are described in Table~\ref{tab:parameters}. 
+
+\input{tex_files/table_parameter}
+
+Both controllers are evaluated using $N_t = 1000$ test trajectories under nominal parameters $\rho_{\mathrm{nom}}$ and randomly perturbed parameters $\rho_{\mathrm{ran}}$, drawn from a prescribed uncertainty set.
+The trajectory mean-squared error (MSE) is defined as the mean squared deviation of all trajectory points from the final steady-state value and is used to assess transient behavior and overshoot.
+
+\paragraph{Effect of the number of samples}
+
+The impact of the number of samples used in the QSC synthesis is studied for
+\[
+N \in \{50, 75, 100, 125, 150, 200\}.
+\]
+Quantitative results are reported in Table~\ref{tab:performance_N}.
+\input{tex_files/table_parameter}
+
+As $N$ increases, QSC exhibits a consistent reduction in both trajectory MSE Fig~.\ref{fig:N_trajectory_mse} and steady-state error Fig~.\ref{fig:N_ss_error} under random parameter perturbations, indicating improved robustness and reduced overshoot.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/trajectory_mse_vs_samples.png}
+    \caption{Trajectory mean-squared error (MSE) versus the number of samples $N$ used in the QSC synthesis.
+    The trajectory MSE is defined as the mean squared deviation of all trajectory points from the final steady-state value and reflects transient behavior and overshoot.
+    Results are shown for QSC and nominal LQR controllers under randomly perturbed parameters $\rho_{\mathrm{ran}}$, using $N_t = 1000$ test trajectories.
+    Lower values indicate improved transient robustness.
+    QSC achieves progressively lower MSE as $N$ increases, while LQR performance remains nearly constant since it is designed using only the nominal model.}
+
+    \label{fig:N_trajectory_mse}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/ss_error_vs_samples.png}
+    \caption{Steady-state error versus the number of samples $N$ used in the QSC synthesis.
+    The steady-state error is computed as the final state deviation under randomly perturbed parameters $\rho_{\mathrm{ran}}$, averaged over $N_t = 1000$ test trajectories.
+    QSC consistently yields smaller steady-state errors as $N$ increases, demonstrating improved robustness due to richer sampling of the uncertainty set.
+    In contrast, the LQR controller shows nearly unchanged performance since its gain is fixed and does not account for uncertainty.}
+
+    \label{fig:N_ss_error}
+\end{figure}
+
+This improvement is a direct consequence of a richer sampling of the uncertainty set during controller synthesis.
+In contrast, the performance of the LQR controller remains nearly constant across all values of $N$, since its gain is computed using only the nominal model and does not account for uncertainty.
+
+The solver time for QSC increases with $N$, as shown in Figure~\ref{fig:N_solver_time}, due to the growing size and complexity of the optimization problem.
+The LQR controller remains computationally inexpensive, highlighting a robustness–complexity trade-off.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/time_vs_samples.png}
+    \caption{Solver time required for controller synthesis versus the number of samples $N$.
+    For QSC, increasing $N$ enlarges the underlying optimization problem, resulting in higher computational cost.
+    The LQR controller exhibits significantly lower and nearly constant solver time, as it is synthesized once using the nominal system.
+    This figure highlights the trade-off between robustness and computational complexity.}
+
+    \label{fig:N_solver_time}
+\end{figure}
+
+\paragraph{Effect of the sampling radius}
+
+The influence of the sampling radius $r$ on controller performance is summarized in Table~\ref{tab:sampling_radius_comparison}.
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{graphicx}
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Performance comparison between QSC and LQR controllers for differ-
+ent sampling radius. Bold values indicate better (smaller) performance.}
+\label{tab:sampling_radius_comparison}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cclcclcclc}
+\hline
+\multirow{2}{*}{SamplingRadius {[}m{]}} &
+  \multirow{2}{*}{Method} &
+   &
+  \multicolumn{2}{c}{MSE {[}$m^2${]} trajectory} &
+   &
+  \multicolumn{2}{c}{SSE {[}m{]}} &
+   &
+  \multirow{2}{*}{Solver time {[}sec{]}} \\ \cline{4-5} \cline{7-8}
+                       &     &  & Nominal           & Random            &  & Nominal      & Random       &  &                \\ \hline
+\multirow{2}{*}{0.025} & QSC &  & 1.34e-04          & \textbf{2.25e-02} &  & 1.33e-08 ± 7.16e-10          & \textbf{1.58e-01 ± 9.52e-02} &  & 2.420          \\
+                       & LQR &  & \textbf{9.93e-05} & 1.38e-01          &  & \textbf{9.69e-09 ± 1.42e-09} & 3.26e-01 ± 1.99e-01          &  & \textbf{0.299} \\ \hline
+\multirow{2}{*}{0.05}  & QSC &  & 5.33e-04          & \textbf{2.29e-02} &  & 1.34e-08 ± 6.55e-10          & \textbf{1.58e-01 ± 9.53e-02} &  & 2.511          \\
+                       & LQR &  & \textbf{3.94e-04} & 1.39e-01          &  & \textbf{9.83e-09 ± 1.44e-09} & 3.26e-01 ± 1.99e-01          &  & \textbf{0.310} \\ \hline
+\multirow{2}{*}{0.075} & QSC &  & 1.19e-03          & \textbf{2.37e-02} &  & 1.34e-08 ± 6.42e-10          & \textbf{1.58e-01 ± 9.56e-02} &  & 2.358          \\
+                       & LQR &  & \textbf{8.79e-04} & 1.39e-01          &  & \textbf{9.99e-09 ± 1.63e-09} & 3.26e-01 ± 1.99e-01          &  & \textbf{0.289} \\ \hline
+\multirow{2}{*}{0.1}   & QSC &  & 2.10e-03          & \textbf{2.49e-02} &  & 1.35e-08 ± 6.38e-10          & \textbf{1.59e-01 ± 9.62e-02} &  & 2.439          \\
+                       & LQR &  & \textbf{1.55e-03} & 1.39e-01          &  & \textbf{9.60e-09 ± 1.59e-09} & 3.26e-01 ± 1.99e-01          &  & \textbf{0.296} \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+% \begin{table}[H]
+% \centering
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{5pt}
+% \caption{Performance comparison between QSC and LQR controllers for different sampling radius. Bold values indicate better (smaller) performance.}
+% \label{tab:sampling_radius_comparison}
+% \resizebox{\linewidth}{!}{
+% \begin{tabular}{c c c c c c c}
+% \toprule
+% Sampling Radius &
+% Method &
+% MSE$_{\text{traj}}^{\text{nom}}$ &
+% MSE$_{\text{traj}}^{\text{ran}}$ &
+% SS$_{\text{nom}}$ &
+% SS$_{\text{ran}}$ &
+% Time [s] \\
+% \midrule
+
+% \multirow{2}{*}{0.0075}
+% & QSC & 1.60e-03 & \textbf{3.65e-02} & \textbf{7.18e-09} $\pm$ 1.88e-09 & \textbf{1.61e-01} $\pm$ 1.16e-01 & 2.548 \\
+% & LQR & \textbf{8.83e-04} & 1.22e-01 & 1.00e-08 $\pm$ 1.49e-09 & 2.89e-01 $\pm$ 2.19e-01 & \textbf{0.357} \\
+% \midrule
+
+% \multirow{2}{*}{0.01}
+% & QSC & 2.78e-03 & \textbf{3.63e-02} & \textbf{6.36e-09} $\pm$ 1.83e-09 & \textbf{1.56e-01} $\pm$ 1.13e-01 & 2.471 \\
+% & LQR & \textbf{1.56e-03} & 1.23e-01 & 9.39e-09 $\pm$ 1.65e-09 & 2.89e-01 $\pm$ 2.19e-01 & \textbf{0.357} \\
+% \midrule
+
+% \multirow{2}{*}{0.0125}
+% & QSC & 4.23e-03 & \textbf{3.63e-02} & \textbf{6.48e-09} $\pm$ 1.68e-09 & \textbf{1.51e-01} $\pm$ 1.09e-01 & 2.496 \\
+% & LQR & \textbf{2.41e-03} & 1.24e-01 & 9.70e-09 $\pm$ 1.71e-09 & 2.89e-01 $\pm$ 2.19e-01 & \textbf{0.322} \\
+% \midrule
+
+% \multirow{2}{*}{0.02}
+% & QSC & 9.41e-03 & \textbf{3.69e-02} & \textbf{5.23e-09} $\pm$ 1.27e-09 & \textbf{1.36e-01} $\pm$ 9.86e-02 & 2.768 \\
+% & LQR & \textbf{6.04e-03} & 1.26e-01 & 1.01e-08 $\pm$ 1.37e-09 & 2.89e-01 $\pm$ 2.19e-01 & \textbf{0.372} \\
+
+% \bottomrule
+% \end{tabular}
+% }
+% \end{table}
+
+Increasing the sampling radius enlarges the uncertainty set considered during synthesis, but it also lower the dense of the sampling because the number of samples used for solving the optimization problem is fixed.
+
+As shown in Figures~\ref{fig:R_trajectory_mse}, the performance at random configuration is steady, with better performance for QSC, while under nomial configuration as shown in Figure~\ref{fig:R_ss_error}, for larger values of $R$, both method performance decrease.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/trajectory_mse_vs_radius.png}
+    \caption{Trajectory mean-squared error (MSE) versus the sampling radius $r$ used to define the uncertainty set during QSC synthesis.
+    The MSE measures transient deviation from the final steady-state value under randomly perturbed parameters.
+    As the sampling radius increases, the uncertainty set becomes larger.
+    QSC maintains lower trajectory MSE than LQR, indicating enhanced robustness to increased parametric uncertainty, while LQR performance degrades under random conditions.}
+
+    \label{fig:R_trajectory_mse}
+\end{figure}
+
+While nominal performance remains comparable between the two controllers, the LQR controller exhibits significantly degraded behavior under random conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/ss_error_vs_radius.png}
+    \caption{Steady-state error versus the sampling radius $R$ for QSC and LQR controllers under random parameter perturbations.
+    Results are averaged over $N_t = 1000$ test trajectories.
+    The performance is stable for both methods but the SSE achieved by QSC is lower that LQR.}
+
+    \label{fig:R_ss_error}
+\end{figure}
+
+\paragraph{Effect of uncertainty level}
+
+Finally, robustness is evaluated by varying the uncertainty level directly while keeping all other parameters fixed. The numerical results are shown in 
+Table~\ref{tab:uncertainty_comparison}.
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{graphicx}
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Performance comparison between QSC and LQR controllers for different uncertainty levels.
+Bold values indicate better (smaller) performance.}
+\label{tab:uncertainty_comparison}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{cclcclcclc}
+\hline
+\multirow{2}{*}{Uncertain [\%]} &
+  \multirow{2}{*}{Method} &
+   &
+  \multicolumn{2}{c}{MSE trajectory {[}$m^2${]}} &
+   &
+  \multicolumn{2}{c}{SSE {[}m{]}} &
+   &
+  \multirow{2}{*}{Solver time {[}sec{]}} \\ \cline{4-5} \cline{7-8}
+                      &     &  & Nominal           & Random            &  & Nominal                      & Random                       &  &                \\ \hline
+\multirow{2}{*}{0.05} & QSC &  & 5.18e-04          & \textbf{1.22e-02} &  & 1.32e-08 ± 6.78e-10          & \textbf{1.15e-01 ± 7.01e-02} &  & 2.384          \\
+                      & LQR &  & \textbf{3.94e-04} & 3.45e-02          &  & \textbf{9.83e-09 ± 1.44e-09} & 1.63e-01 ± 9.93e-02          &  & \textbf{0.310} \\ \hline
+\multirow{2}{*}{0.1}  & QSC &  & 5.33e-04          & \textbf{2.29e-02} &  & 1.34e-08 ± 6.55e-10          & \textbf{1.58e-01 ± 9.53e-02} &  & 2.365          \\
+                      & LQR &  & \textbf{3.94e-04} & 1.39e-01          &  & \textbf{9.83e-09 ± 1.44e-09} & 3.26e-01 ± 1.99e-01          &  & \textbf{0.308} \\ \hline
+\multirow{2}{*}{0.15} & QSC &  & 5.42e-04          & \textbf{5.34e-02} &  & 1.34e-08 ± 6.02e-10          & \textbf{2.43e-01 ± 1.46e-01} &  & 2.493          \\
+                      & LQR &  & \textbf{3.94e-04} & 3.15e-01          &  & \textbf{9.83e-09 ± 1.44e-09} & 4.91e-01 ± 3.01e-01          &  & \textbf{0.310} \\ \hline
+\multirow{2}{*}{0.2}  & QSC &  & 5.48e-04          & \textbf{9.29e-02} &  & 1.35e-08 ± 6.61e-10          & \textbf{3.19e-01 ± 1.92e-01} &  & 2.555          \\
+                      & LQR &  & \textbf{3.94e-04} & 1.01e+00          &  & \textbf{9.83e-09 ± 1.44e-09} & 7.85e-01 ± 8.65e-01          &  & \textbf{0.304} \\ \hline
+\end{tabular}%
+}
+\end{table}
+% \begin{table}[H]
+% \centering
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{5pt}
+% \caption{Performance comparison between QSC and LQR controllers for different uncertainty levels.
+% Bold values indicate better (smaller) performance.}
+% \label{tab:uncertainty_comparison}
+% \resizebox{\linewidth}{!}{
+% \begin{tabular}{c c c c c c c}
+% \toprule
+% Uncertainty &
+% Method &
+% MSE$_{\text{traj}}^{\text{nom}}$ &
+% MSE$_{\text{traj}}^{\text{ran}}$ &
+% SS$_{\text{nom}}$ &
+% SS$_{\text{ran}}$ &
+% Time [s] \\
+% \midrule
+
+% \multirow{2}{*}{0.02}
+% & QSC & 5.07e-04 & \textbf{2.40e-03} & 1.61e-08 $\pm$ 1.35e-09 & \textbf{3.88e-02} $\pm$ 2.89e-02 & 2.377 \\
+% & LQR & \textbf{3.96e-04} & 5.02e-03 & \textbf{1.00e-08} $\pm$ 1.19e-09 & 5.71e-02 $\pm$ 4.28e-02 &\textbf{0.363} \\
+% \midrule
+
+% \multirow{2}{*}{0.05}
+% & QSC & 7.04e-04 & \textbf{2.01e-02} & 1.02e-08 $\pm$ 3.37e-09 & \textbf{1.25e-01} $\pm$ 9.16e-02 & 2.330 \\
+% & LQR & \textbf{3.96e-04} & 3.01e-02 & \textbf{1.00e-08} $\pm$ 1.19e-09 & 1.43e-01 $\pm$ 1.08e-01 &\textbf{0.353} \\
+% \midrule
+
+% \multirow{2}{*}{0.08}
+% & QSC & 8.76e-04 & \textbf{4.73e-02} & 1.07e-08 $\pm$ 2.06e-09 & \textbf{1.92e-01} $\pm$ 1.39e-01 & 2.581 \\
+% & LQR & \textbf{3.96e-04} & 7.74e-02 & \textbf{1.00e-08} $\pm$ 1.19e-09 & 2.30e-01 $\pm$ 1.74e-01 & \textbf{0.328} \\
+% \midrule
+
+% \multirow{2}{*}{0.10}
+% & QSC & 7.22e-04 & \textbf{3.70e-02} & \textbf{7.09e-09} $\pm$ 1.63e-09 & \textbf{1.65e-01} $\pm$ 1.19e-01 & 4.276 \\
+% & LQR & \textbf{3.96e-04} & 1.22e-01 & 1.00e-08 $\pm$ 1.19e-09 & 2.89e-01 $\pm$ 2.19e-01 & \textbf{0.772} \\
+
+% \bottomrule
+% \end{tabular}
+% }
+% \end{table}
+
+As the uncertainty level increases, the performance of both controllers degrades; however, QSC consistently yields lower trajectory MSE (Figure~\ref{fig:U_trajectory_mse}) and steady-state error (Figure~\ref{fig:U_ss_error}) under random parameter perturbations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/trajectory_mse_vs_uncertinity.png}
+    \caption{Trajectory mean-squared error (MSE) versus the uncertainty level $U$ for QSC and LQR controllers.
+    The uncertainty level directly scales the magnitude of random parameter perturbations applied during testing.
+    The MSE captures transient behavior and overshoot by measuring deviation from the final steady-state value.
+    QSC consistently achieves lower MSE across all uncertainty levels, while the LQR controller exhibits a rapid degradation in performance as uncertainty increases.}
+
+    \label{fig:U_trajectory_mse}
+\end{figure}
+
+This confirms that explicitly enforcing quadratic stability constraints during synthesis significantly improves robustness.
+In contrast, the nominal LQR controller exhibits a more pronounced degradation, reflecting its sensitivity to parameter variations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/ss_error_vs_uncertinity.png}
+    \caption{Steady-state error versus the uncertainty level $U$ under random parameter perturbations.
+    Errors are averaged over $N_t = 1000$ test trajectories.
+    QSC maintains smaller steady-state errors across all uncertainty levels due to the explicit enforcement of quadratic stability constraints.
+    In contrast, the nominal LQR controller shows a pronounced sensitivity to increasing uncertainty.}
+
+    \label{fig:U_ss_error}
+\end{figure}
+
+The improved robustness of QSC is achieved at the expense of increased computational time than LQR. Nevertheless, this trade-off is acceptable in applications where controller synthesis is performed offline and robust closed-loop performance is a primary requirement.
+
+\subsection{Effect of Actuator Configuration on Control Performance}
+\label{subsec:actuator_config_results}
+
+In this subsection, we analyze the influence of actuator configuration on the closed-loop performance of the system under parametric uncertainty.
+All feasible actuator selections with up to four active actuators were considered, where each configuration is encoded as a binary force-selection vector.
+For each configuration, both the proposed QSC and a LQR were designed and evaluated using simulations with randomly sampled uncertain parameters.
+
+To facilitate a meaningful comparison, performance metrics were aggregated according to the number of active actuators.
+We focus on two key measures: the trajectory mean squared error (MSE) and the steady-state (SS) error, both computed under random uncertainty realizations. Numerical results are shown in Table~\ref{tab:actuator_performance}.
+
+% Please add the following required packages to your document preamble:
+% \usepackage{multirow}
+% \usepackage{graphicx}
+\begin{table}[]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Performance comparison averaged over actuator configurations under random parametric uncertainty.
+Lower values indicate better performance.}
+\label{tab:actuator_performance}
+\resizebox{!}{!}{%
+\begin{tabular}{ccccccc}
+\hline
+\multirow{2}{*}{\# Actuators} &  & \multicolumn{2}{c}{MSE {[}$m^2${]}} &  & \multicolumn{2}{c}{SSE {[}m{]}} \\ \cline{3-4} \cline{6-7} 
+  &  & LQR   & QSC            & \multicolumn{1}{c}{} & LQR   & QSC            \\ \hline
+1 &  & 0.071 & \textbf{0.035} &                       & 0.253 & \textbf{0.199} \\
+2 &  & 0.089 & \textbf{0.030} &                       & 0.273 & \textbf{0.185} \\
+3 &  & 0.102 & \textbf{0.028} &                       & 0.290 & \textbf{0.174} \\
+4 &  & 0.139 & \textbf{0.023} &                       & 0.326 & \textbf{0.158} \\ \hline
+\end{tabular}%
+}
+\end{table}
+% \begin{table}[ht]
+% \centering
+% \caption{Performance comparison averaged over actuator configurations under random parametric uncertainty.
+% Lower values indicate better performance.}
+% \label{tab:actuator_performance}
+% \renewcommand{\arraystretch}{1.2}
+% \begin{tabular}{c|cc|cc}
+% \toprule
+% \multirow{2}{*}{\textbf{\# Actuators}} &
+% \multicolumn{2}{c|}{\textbf{MSE [m$^2$]}} &
+% \multicolumn{2}{c}{\textbf{SS Error [m]}} \\
+% & LQR & QSC & LQR & QSC \\
+% \midrule
+% \textbf{1} & 0.0714 & \textbf{0.0352} & 0.2530 & \textbf{0.1990} \\
+% \textbf{2} & 0.0889 & \textbf{0.0307} & 0.2728 & \textbf{0.1850} \\
+% \textbf{3} & 0.1020 & \textbf{0.0275} & 0.2905 & \textbf{0.1735} \\
+% \textbf{4} & 0.1390 & \textbf{0.0229} & 0.3260 & \textbf{0.1580} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}            
+
+\paragraph{Trajectory tracking performance.}
+Figure~\ref{fig:mse_vs_actuators} presents the average trajectory MSE as a function of the number of active actuators.
+Although increasing actuation authority generally improves tracking performance, QSC consistently achieves lower MSE than the nominal LQR across all actuator counts.
+Moreover, the improvement offered by QSC becomes more pronounced as the number of actuators increases, indicating that QSC is able to effectively exploit additional actuation while maintaining robustness.
+In contrast, the nominal LQR exhibits a slight degradation in MSE as more actuators are introduced, reflecting its sensitivity to model uncertainty.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/trajectory_MSE_vs_actuator_count.eps}
+    \caption{Steady-state error under random parametric uncertainty versus number of active actuators.
+    QSC exhibits a monotonic reduction in steady-state error, while nominal LQR performance degrades as more actuators are activated.}
+    \label{fig:ss_vs_actuators}
+\end{figure}
+
+\paragraph{Steady-state accuracy.}
+A similar trend is observed in the steady-state error, as illustrated in Figure~\ref{fig:ss_vs_actuators}.
+The QSC controller yields systematically smaller steady-state errors than LQR for all actuator configurations.
+Notably, the steady-state error under QSC decreases monotonically with the number of active actuators, whereas the nominal LQR shows an increasing error trend.
+This behavior highlights the benefit of enforcing quadratic stability constraints, which ensure robust closed-loop behavior despite uncertainty.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.25\textheight]{img/trajectory_MSE_vs_actuator_count.png}
+    \caption{Trajectory mean squared error (MSE) under random parametric uncertainty as a function of the number of active actuators.
+    Quadratic Stability Control (QSC) consistently outperforms nominal LQR, with MSE decreasing as actuation authority increases.}
+    \label{fig:mse_vs_actuators}
+\end{figure}
+
+\paragraph{Discussion.}
+The results demonstrate that actuator configuration plays a crucial role in robust control performance.
+While nominal LQR designs may perform adequately for limited actuation and small uncertainties, their performance does not reliably improve with increased actuation authority.
+In contrast, the proposed QSC framework consistently delivers superior transient and steady-state performance as the number of actuators increases, validating its effectiveness for uncertain, high-dimensional systems.

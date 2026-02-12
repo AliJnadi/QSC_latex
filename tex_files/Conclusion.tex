@@ -1,0 +1,8 @@
+The main robustness and computational trends observed throughout the numerical study are summarized in Table~\ref{tab:conclusion_summary}.
+This compact overview highlights the consistent robustness advantage of QSC under random parameter perturbations, as well as the associated increase in offline computational complexity. Arrows indicate the effect of increasing each parameter. Improvements refer to QSC relative to nominal LQR under random perturbations. Here, $\downarrow$ and $\uparrow$ denote decreasing and increasing trends, respectively, while $\approx$ indicates negligible change.
+
+\input{tex_files/summary_table}
+
+The results demonstrate that QSC consistently achieves lower trajectory mean-squared error and reduced steady-state error under parameter perturbations, yielding significantly improved robustness compared to the nominal LQR. This improvement becomes more pronounced as the uncertainty set enlarges, whether through increased sampling radius or higher uncertainty levels. The enhanced robustness of QSC comes at the expense of increased offline computational time, reflecting a favorable robustness–complexity trade-off for applications where controller synthesis is performed offline.
+
+Future work will extend the method to higher-dimensional systems and include experimental validation on real hardware platforms.

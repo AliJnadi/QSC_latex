@@ -1,0 +1,1869 @@
+%%
+\NeedsTeXFormat{LaTeX2e}[1996/06/01]
+\ProvidesFile{rcd4n.rtx}
+          [2006/09/08 v1.2]%FileInfo
+\ifx\undefined\substyle@ext
+ \def\@tempa{%
+  \endinput
+  \GenericWarning{I must be read in by REVTeX! (Bailing out)}%
+ }%
+ \expandafter\else
+  \def\@tempa{}%
+ \expandafter\fi\@tempa
+\@booleanfalse\ArticleinEnglish@sw \edef\@OrigLanguage{Russian}
+%%%%%%%%%%%%%%%
+\let\@authors@jou\@empty
+\def\@authors@jou@temp@def#1{\def\@authors@jou@temp{{#1}}}
+\let\@authors@jou@temp\@empty
+\let\@author@step\@empty
+\newif\if@journalcontents
+\@journalcontentsfalse
+\def\nop#1{\if@journalcontents\protect#1\else\relax\fi}
+\def\tocont#1{\if@journalcontents\relax\else#1\fi}
+\def\ignore@authors#1{}
+\newcount\c@inputfile \global\c@inputfile=0
+
+\def\journalcontents{%
+	\pagestyle{myheadings}%
+	\markboth{}{}
+	\chapter*{\vspace*{-1cm}\protect\\[5pt]
+		\bfseries\Huge\MakeUppercase\@JournalName\protect\\[5pt]
+		\hrule\vskip\aboveContentsHeadLineSkip
+		\Large\@OrigYearOfIssue\ Том \@OrigVolumeNo\ Номер \@OrigIssueNo\vskip\belowContentsHeadLineSkip
+		\hrule\vskip\aboveContentsHeadLineSkip
+		\LARGE\bfseries\contentsname\vspace{-20pt}
+}
+\@journalcontentstrue
+\begingroup
+%\def\\{\unskip\ \ignorespaces}
+\@starttoc{jou}%
+\endgroup
+\@journalcontentsfalse
+%\pagestyle{empty}
+}%
+
+\def\journalcontentseng{%
+	\newpage
+	\pagestyle{myheadings}%
+	\markboth{}{}
+	\chapter*{\vspace*{-1cm}\centering\cfig<width=2cm>{embl-nd.eps}\protect\\[5pt]
+		\bfseries\Huge Russian Journal of\\
+		NONLINEAR DYNAMICS\protect\\[10pt]
+		\hrule\vskip\aboveContentsHeadLineSkip
+		\Large\@OrigYearOfIssue\ Volume \@OrigVolumeNo\ Issue \@OrigIssueNo\vskip\belowContentsHeadLineSkip
+		\hrule\vskip\aboveContentsHeadLineSkip
+		\LARGE\bfseries Contents\vspace{-20pt}
+}
+\@journalcontentstrue
+\begingroup
+%\def\\{\unskip\ \ignorespaces}
+\@starttoc{jen}%
+\endgroup
+\@journalcontentsfalse
+}%
+
+\def\@fulljobname{}  \def\fulljobname#1{\gdef\@fulljobname{#1}}
+\let\fulljobname\jobname
+\typeout{jobname: \jobname}
+\typeout{fulljobname: \fulljobname}
+%%
+%%
+\def\maketitle{%
+ \@author@finish
+  \global\advance\c@inputfile\@ne
+  \settoheight{\ArticleHeadDepth}{X}
+  \addtolength{\ArticleHeadDepth}{-\headsep}
+  \addtolength{\ArticleHeadDepth}{32.4pt}
+	\settowidth{\@rubwidth}{\@RubrikaAndSubRubrika}%
+	\ifdim\@rubwidth=0pt%
+	\else
+	\addtolength{\ArticleHeadDepth}{50pt}
+	\fi%
+  \addtolength{\ArticleHeadDepth}{\addArticleHeadDepthSkip}
+  \mbox{}\vskip\ArticleHeadDepth
+\nomaketitle@sw{%
+\notitlepage@sw{}{\afterpage{\thispagestyle{titlepage}}}%
+\label{FirstPage:\@nameincfi}%
+}{%
+  \title@column
+  \titleblock@produce
+}%
+\@booleanfalse\nomaketitle@sw
+\@booleanfalse\notitlepage@sw
+  \suppressfloats[t]%
+  \typeout{Article: \@nameincfi}
+  \typeout{Article: \@shorttitle}
+
+\chapter[\protect\begin{verbatim}\@nameincfi:\protect\end{verbatim}~\@shorttitle]{\@title}
+
+\if!\@CRubrika!\relax%
+\else
+    \ifnum\c@inputfile>2\relax
+    \addtocontents{jou}{{\protect\vskip \protect \aboveCRubrikasruleskip%
+	    \protect\parbox{\contwidth}{\protect\hrule height0pt width\contwidth}\protect\endgraf
+	    \protect\vskip \protect\aboveCRubrikaskip \protect\centering
+    \protect\leftskip=0mm\protect\bfseries\startCRubrika\@@CRubrika\endCRubrika\protect\endgraf\protect\vskip \protect\belowCRubrikaskip}}%
+    \edef\@@CRubrika{}%
+    \else
+    \addtocontents{jou}{{\jouCRubrika\protect\centering
+    \protect\leftskip=0mm\protect\bfseries\startCRubrika\@@CRubrika\endCRubrika\protect\endgraf\protect\vskip \protect\belowCRubrikaskip}}%
+    \edef\@@CRubrika{}%
+    \fi
+\fi
+\if!\@ERubrika!\relax%
+\else
+    \ifnum\c@inputfile>2\relax
+    \addtocontents{jen}{{\protect\vskip \protect \aboveCRubrikasruleskip%
+    \protect\parbox{\contwidth}{\protect\hrule height0pt width\contwidth}\protect\endgraf
+    \protect\vskip \protect\aboveCRubrikaskip \protect\centering
+    \protect\leftskip=0mm\protect\bfseries\startCRubrika\@@ERubrika\endCRubrika\protect\endgraf\protect\vskip \protect\belowCRubrikaskip}}%
+    \edef\@@ERubrika{}%
+    \else
+    \addtocontents{jen}{{\jouCRubrika\protect\centering
+    \protect\leftskip=0mm\protect\bfseries\startCRubrika\@@ERubrika\endCRubrika\protect\endgraf\protect\vskip \protect\belowCRubrikaskip}}%
+    \edef\@@ERubrika{}%
+    \fi
+\fi
+\if!\@CSubRubrika!\relax%
+\else
+\addtocontents{jou}{\jouCSubRubrika{\protect\vskip \protect\aboveCSubRubrikaskip%
+	\protect\raggedright\protect\leftskip=5mm%
+	\protect\normalfont\protect\bfseries\startCSubRubrika\@CSubRubrika\endCSubRubrika%
+	\protect\hss\protect\endgraf%
+	\protect\vskip \protect\belowCSubRubrikaskip}}%
+	\edef\@CSubRubrika{}%
+\fi
+\if!\@tocauthor!\@authors@jou@temp@def{\@authors@jou}\else%
+	\prepdef \@tocauthor{\starttocauthor}%
+	\appdef \@tocauthor{\endtocauthor}%
+	\@authors@jou@temp@def{{\@authors@jou}}
+	\prepdef \@authors@jou@temp{\protect\ignore@authors}%
+	\prepdef \@authors@jou@temp{\@tocauthor}%
+\fi
+    \def\@uthortocstuff{\hfill\mbox{}\endgraf{\protect\raggedright
+%	 \addvspace{\aboveauthorskip}
+%    \protect\leftskip15\p@
+%    \protect\rightskip\@tocrmarg
+%    \protect\advance\protect\rightskip\@flushglue
+    \protect\itshape\startauthorsjou\@authors@jou@temp%
+	\endauthorsjou\protect\endgraf}}%\protect\vspace{0pt}}
+%%
+\if!\@firstcollaboration!
+	\def\@collaborationstuff{\relax}
+\else
+    \def\@collaborationstuff{\hfill\mbox{}\endgraf{\protect\raggedright
+%	 \addvspace{\abovecollaborationskip}
+%    \protect\vspace{-0.2\baselineskip}
+%    \protect\leftskip15\p@
+%    \protect\rightskip\@tocrmarg
+%    \protect\advance\protect\rightskip\@flushglue
+    \protect\itshape\startfirstcollaboration\@firstcollaboration\endfirstcollaboration\protect\endgraf}%
+%	\protect\vspace{-\baselineskip}
+}
+\fi
+\if!\@toctitle!\addcontentsline{jou}{title}{%
+%	\protect\raggedright\rightskip\@tocrmarg\protect\hyphenpenalty10000%
+	\protect\exhyphenpenalty10000\starttoctitle\@toctitle\endtoctitle%
+	\@uthortocstuff\@collaborationstuff}
+\else
+	\addcontentsline{jou}{title}{%
+%	\protect\raggedright
+%	\protect\rightskip\@tocrmarg\protect\hyphenpenalty10000%
+%	\protect\exhyphenpenalty10000%
+	\@uthortocstuff\@collaborationstuff%
+	\starttoctitle\@toctitle\endtoctitle%
+	}\fi
+%% англ. содержание
+  \addcontentsline{jen}{title}{\endgraf{\protect\raggedright
+	\ifx\@tocauthoreng\@empty
+		\else {\it\@tocauthoreng}\protect\hfill\protect\\\fi
+	\@toctitleeng}}
+	\afterpage{\gdef\footnoterule{\kern-3\p@
+	  \hrule \@width 2.5in \kern 2.6\p@} % the \hrule is .4pt high
+	}
+\setcounter{firstpaperpage}{\value{page}}
+\addtocounter{pspage}{1}
+\setcounter{psfirstpaperpage}{\value{pspage}}
+\setcounter{pslastpaperpage}{\value{pspage}}
+%%
+\let\@AAC@list\@empty
+\let\@AFF@list\@empty
+\let\@AFG@list\@empty
+\let\@AF@join\@AF@join@error
+\let\@address\@empty
+\let\@keywords\@empty
+\let\@AFF@list\@empty
+\let\@FMN@list\@empty
+\let\@FMNS@list\@empty
+\let\@authors\@empty
+\let\@authors@jou\@empty
+\let\@author@step\@empty
+\let\@keywords\@empty
+\let\@after@authors\@empty
+}%
+
+\def\endpaper{%
+\let\@authors\@empty
+\let\@authors@jou\@empty
+\def\@title{\class@warn{No title}}%
+\def\@titleeng{}%
+\def\@shorttitle{}%
+\def\@author{}%
+\def\@tocauthoreng{}%
+\def\@authoreng{}%
+\def\@grants{}%
+\def\@abstracteng{}%
+\def\@affiliationeng{}%
+\def\@firstname{}%
+\def\@surname{}%
+\def\@keywords{}
+\def\@keywordseng{}
+\def\@date{}%
+\def\@received{}%
+\def\@receivedaccepted{}%
+\def\@revised{}%
+\def\@accepted{}%
+\def\@printed{}%
+\def\@published{}%
+\def\@amsmsc{}%
+\def\@doi{}%
+\def\@ydk{}%
+\let\@preprint\@empty
+\def\@volumeyear{}%
+\def\@volumenumber{}%
+\def\@issuenumber{}%
+\def\@eid{}%
+% Обязательно возвращаемся в одну колонку
+\onecolumngrid
+\addtocontents{jou}{%
+\protect\joufirstendengpaperpage{\thefirstpaperpage-\theendinputpaperpage}%
+}%
+% Сбрасываем плавающие объекты
+\clearpage
+% Определяем номер последней страницы после сброса плавающих объектов
+\setcounter{endinputpaperpage}{\value{page}}
+\clearpage
+%\lastpage@putlabel
+%\deadcycles\z@
+\@makechapterheadtrue
+\widetextruletrue
+}%
+
+\newif\if@makechapterhead \@makechapterheadtrue
+
+\def\beginpaper{%
+\cleardoublepage
+\normalfont
+\normalsize
+\ps@headings
+\@makechapterheadfalse
+\stepcounter{chapter}
+\setcounter{affil}{0}
+\global\c@footnote\z@ % FIXME: for the title had a footnote?
+\setcounter{starfootnote}\z@
+  \setcounter{part}\z@
+  \setcounter{section}\z@
+  \setcounter{subsection}\z@
+  \setcounter{subsubsection}\z@
+  \setcounter{paragraph}\z@
+  \setcounter{subparagraph}\z@
+  \setcounter{equation}\z@
+  \setcounter{figure}\z@
+  \setcounter{table}\z@
+  \setcounter{footnote}\z@
+  \setcounter{enumi}\z@
+  \setcounter{enumii}\z@
+  \setcounter{enumiii}\z@
+  \setcounter{enumiv}\z@
+%  
+	\setcounter{teo}{0}
+\setcounter{pro}{0}
+\setcounter{lem}{0}
+\setcounter{cor}{0}
+\setcounter{rem}{0}
+\setcounter{fed}{0}
+\setcounter{com}{0}
+\setcounter{exl}{0}
+%  
+  \n@author=\z@
+  \edef\@firstauthor{}%
+  \def\thesection{\arabic{section}}
+  \def\theequation{\thesection.\arabic{equation}}
+\@addtoreset{equation}{section}
+\let\@author@step\@empty
+\let\@author@next\@empty
+\let\@authors@jou\@empty
+\let\@authors@jou@temp\@empty
+\let\@toctitle\@empty
+\edef\@firstaffiliation{}%
+\edef\@lastaffiliation{}%
+\edef\@firstcollaboration{}%
+\@author@init%
+\def\@currentlabel{}
+}%
+
+\def\@nameincfi{}  \def\nameincfi#1{\gdef\@nameincfi{#1}}
+\def\addnameincfi#1{#1:\@nameincfi}
+
+\def\@includem#1 {%
+  \if@filesw
+    \immediate\write\@mainaux{\string\@input{#1.aux}}%
+\immediate\closeout\@partaux
+  \fi
+  \@tempswatrue
+  \if@partsw
+    \@tempswafalse
+    \edef\reserved@b{#1}%
+    \@for\reserved@a:=\@partlist\do
+      {\ifx\reserved@a\reserved@b\@tempswatrue\fi}%
+  \fi
+  \if@tempswa
+    \let\@auxout\@partaux
+    \if@filesw
+      \immediate\openout\@partaux #1.aux
+      \immediate\write\@partaux{\relax}%
+    \fi
+\cbunit \xdef\@currentipfile{#1}
+    \@input@{#1.tex}%
+\global\let\@currentipfile\@savedjobname\endcbunit
+    \@writeckpt{#1}%
+  \else
+    \deadcycles\z@
+    \@nameuse{cp@#1}%
+  \fi
+  \let\@auxout\@mainaux}
+
+%! 06.12.2006
+\def\bibliographystyle#1{%
+  \ifx\@begindocumenthook\@undefined\else
+    \expandafter\AtBeginDocument
+  \fi
+    {\if@filesw
+       \immediate\write\@partaux{\string\bibstyle{#1}}%
+     \fi}}
+%!!
+\def\includepaper#1{%
+	\saythe{\count0}
+	\lastpage@putlabel
+	\nameincfi{#1}
+	\typeout{includepaper: \@nameincfi}
+	\beginpaper
+	\@includem{#1}
+	\endpaper
+}%
+
+\def\part{\par
+   \addvspace{4ex}
+   \@afterindentfalse
+   \secdef\@part\@spart}
+\def\@part[#1]#2{%
+ \@ifnum{\c@secnumdepth >\m@ne}{%
+        \refstepcounter{part}
+        \tentsline{toc}{part}{\thepart\hspace{1em}#1}%
+ }{%
+      \addcontentsline{toc}{part}{#1}%
+ }%
+}
+\def\@spart#1{
+\relax
+    }
+
+\setcounter{secnumdepth}{2}
+\newcommand*\chaptermark[1]{}
+\newcounter {chapter}
+\@addtoreset{section}{chapter}
+\renewcommand\thechapter{\@arabic\c@chapter}
+
+\newif\if@mainmatter \@mainmattertrue
+\newcommand\frontmatter{\cleardoublepage
+            \@mainmatterfalse\pagenumbering{Roman}}
+\newcommand\mainmatter{\cleardoublepage
+       \@mainmattertrue\pagenumbering{arabic}}
+\newcommand\backmatter{\if@openright\cleardoublepage\else\clearpage\fi
+      \@mainmatterfalse}
+%! from book.cls
+\newif\if@mainmatter \@mainmattertrue
+%\newcommand\chaptername{Chapter}
+\newcommand\@chapapp{\chaptername}
+\newcommand\chapter{
+%\if@openright\cleardoublepage\else\clearpage\fi
+                    %\thispagestyle{plain}%
+                    \global\@topnum\z@
+                    %\@afterindentfalse
+                    \secdef\@chapter\@schapter}
+\def\@chapter[#1]#2{\ifnum \c@secnumdepth >\m@ne
+                       \if@mainmatter
+                         \refstepcounter{chapter}%
+                         \typeout{\@chapapp\space\thechapter.}%
+                         \addcontentsline{toc}{chapter}%
+                                   {\protect\numberline{\thechapter}#1}%
+                       \else
+                         \addcontentsline{toc}{chapter}{#1}%
+                       \fi
+                    \else
+                      \addcontentsline{toc}{chapter}{#1}%
+                    \fi
+                    \chaptermark{#1}%
+                    \addtocontents{lof}{\protect\addvspace{10\p@}}%
+                    \addtocontents{lot}{\protect\addvspace{10\p@}}%
+                   \if@makechapterhead
+                     \if@twocolumn
+                       \@topnewpage[\@makechapterhead{#2}]%
+                     \else
+                       \@makechapterhead{#2}%
+                       \@afterheading
+                     \fi
+                   \fi
+}%
+\def\@makechapterhead#1{%
+%  \vspace*{50\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+      \if@mainmatter
+        \huge\bfseries \@chapapp\space \thechapter
+        \par\nobreak
+        \vskip 20\p@
+      \fi
+    \fi
+    \interlinepenalty\@M
+    \Huge \bfseries #1\par\nobreak
+    \vskip 40\p@
+  }}
+\def\@schapter#1{
+               \if@makechapterhead
+                 \if@twocolumn
+                   \@topnewpage[\@makeschapterhead{#1}]%
+                 \else
+                   \@makeschapterhead{#1}%
+                   \@afterheading
+                 \fi
+               \fi
+}%
+\def\@makeschapterhead#1{%
+%  \vspace*{50\p@}%
+  {\parindent \z@ \raggedright
+    \normalfont
+    \interlinepenalty\@M
+    \Huge \bfseries  #1\par\nobreak
+    \vskip 40\p@
+  }}
+%!!
+%%
+%%
+\def\tableofcontents{%
+\chapter*{\parbox{\textwidth}{\LARGE\centering\contentsname\\%
+\raggedright\normalsize\normalfont\mbox{}\dblrulefillC\vskip12.2pt
+{\large\bfseries\@ContentsHeadLineA}\\[2pt]
+\scriptsize\@ContentsHeadLineB\\
+\scriptsize\@ContentsHeadLineC\vskip11.2pt
+\dblrulefillC\vspace{\baselineskip}\vspace{-40pt}}\@mkboth{{\contentsname}}{{\contentsname}}}
+ \def\authcount##1{\setcounter{auco}{##1}\setcounter{@auth}{1}}
+ \def\lastand{\ifnum\value{auco}=2\relax
+                 \unskip{} \andname\
+              \else
+                 \unskip \lastandname\
+              \fi}%
+ \def\and{\stepcounter{@auth}\relax
+          \ifnum\value{@auth}=\value{auco}%
+	     \lastand
+          \else
+             \unskip,
+          \fi}%
+ \@starttoc{toc}\if@restonecol\twocolumn\fi
+ \noindent\dblrulefillC
+ \clearpage\pagestyle{empty}}
+
+\def\l@part#1#2{\addpenalty{\@secpenalty}%
+   \addvspace{2em plus\p@}%  % space above part line
+   \begingroup
+     \parindent \z@
+     \rightskip \z@ plus 5em
+     \hrule\vskip5pt
+     \bfseries\boldmath   % set line in boldface
+     \leavevmode          % TeX command to enter horizontal mode.
+     #1\par
+     \vskip5pt
+     \hrule
+     \vskip1pt
+     \nobreak             % Never break after part entry
+   \endgroup}
+
+\def\@dotsep{2}
+
+\def\addnumcontentsmark#1#2#3{%
+\addtocontents{#1}{\protect\contentsline{#2}{\protect\numberline
+                                    {\thechapter}#3}{\thepage}}}
+\def\addcontentsmark#1#2#3{%
+\addtocontents{#1}{\protect\contentsline{#2}{#3}{\thepage}}}
+\def\addcontentsmarkwop#1#2#3{%
+\addtocontents{#1}{\protect\contentsline{#2}{#3}{0}}}
+
+\def\@adcmk[#1]{\ifcase #1 \or
+\def\@gtempa{\addnumcontentsmark}%
+  \or    \def\@gtempa{\addcontentsmark}%
+  \or    \def\@gtempa{\addcontentsmarkwop}%
+  \fi\@gtempa{toc}{chapter}}
+\def\addtocmark{\@ifnextchar[{\@adcmk}{\@adcmk[3]}}
+
+\def\l@chapter#1#2{\addpenalty{-\@highpenalty}
+ \vskip 1.0em plus 1pt \@tempdima 1.5em \begingroup
+ \parindent \z@ \rightskip \@pnumwidth
+ \parfillskip -\@pnumwidth
+ \leavevmode \advance\leftskip\@tempdima \hskip -\leftskip
+ {\large\bfseries\boldmath#1}\ifx0#2\hfil\null
+ \else
+      \nobreak
+      \leaders\hbox{$\m@th \mkern \@dotsep mu.\mkern
+      \@dotsep mu$}\hfill
+      \nobreak\hbox to\@pnumwidth{\hss #2}%
+ \fi\par
+ \penalty\@highpenalty \endgroup}
+
+\newlength{\aboveCRubrikaskip}
+\setlength{\aboveCRubrikaskip}{13.2pt}
+\newlength{\belowCRubrikaskip}
+\setlength{\belowCRubrikaskip}{2.2pt}
+\newlength{\aboveCSubRubrikaskip}
+\setlength{\aboveCSubRubrikaskip}{2pt}
+\newlength{\belowCSubRubrikaskip}
+\setlength{\belowCSubRubrikaskip}{2pt}
+\newlength{\aboveCRubrikasruleskip}
+\setlength{\aboveCRubrikasruleskip}{2pt}
+\newlength{\aboveCSubRubrikasruleskip}
+\setlength{\aboveCSubRubrikasruleskip}{2pt}
+%!!
+\newlength{\abovetoctitleskip}
+\setlength{\abovetoctitleskip}{-9pt plus 1pt}%{-5pt plus 1pt}
+\newlength{\belowtoctitleskip}
+\setlength{\belowtoctitleskip}{0pt plus 1pt}
+\newlength{\aboveauthorskip}
+\setlength{\aboveauthorskip}{1pt plus 1pt}
+\newlength{\abovecollaborationskip}
+\setlength{\abovecollaborationskip}{2pt plus 1pt}
+\newlength{\aboveContentsHeadLineSkip}
+\setlength{\aboveContentsHeadLineSkip}{9pt}%{12.2pt}
+\newlength{\belowContentsHeadLineSkip}
+\setlength{\belowContentsHeadLineSkip}{8pt}%{11.2pt}
+\newlength{\addArticleHeadDepthSkip}
+\setlength{\addArticleHeadDepthSkip}{0pt}
+%
+\def\l@title#1#2{\addpenalty{-\@highpenalty}
+ \addvspace{\abovetoctitleskip}
+ \@tempdima \z@
+ \begingroup
+%	 \hyphenpenalty10000\exhyphenpenalty10000
+	 \parindent \z@ \rightskip \@tocrmarg
+	 \parfillskip -\@tocrmarg\footnotesize
+	 \leavevmode
+		 #1\nobreak\leaders\hb@xt@0.8em{\hss.\hss}\hfil
+		 \nobreak\hb@xt@\@pnumwidth{\hss #2}\par%
+ 	\penalty\@highpenalty
+ \endgroup%
+\addvspace{\belowtoctitleskip}
+}%
+\def\@pnumwidth{1.55em}
+\def\@tocrmarg {1.55em}
+\def\@dotsep{4.5}
+\twocolumn@sw{%
+	\def\@nummarg{2.25em}
+}{%
+	\def\@nummarg{-0.8em}
+}%
+\setcounter{tocdepth}{0}
+%
+\def\@nameincfi{}  \def\nameincfi#1{\gdef\@nameincfi{#1}}
+\def\addnameincfi#1{#1:\@nameincfi}
+
+\def\@seccntformat#1{\csname the#1\endcsname.~}
+
+\newlength{\ArticleHeadDepth}
+\setlength{\ArticleHeadDepth}{1.5cm}
+\newlength{\FirstHeadDepth}
+\setlength{\FirstHeadDepth}{\ArticleHeadDepth}
+\newlength{\dblrulegap}
+\setlength{\dblrulegap}{0.3pt}
+\newcommand{\dblrulefill}[1]{\vbox{\hrule height1pt width#1}}
+%\newcommand{\dblrulefill}[1]{\vbox{\hrule height0.3pt width#1\vskip%
+%	\dblrulegap\hrule height0.3pt width#1}}
+\newlength{\dblruleheight}
+\settoheight{\dblruleheight}{\dblrulefill{\textwidth}}
+\newlength{\dblrulegapC}
+\setlength{\dblrulegapC}{2pt}
+% 16.03.2001
+\newlength\contwidth
+\addtolength{\contwidth}{165mm}
+\newcommand\dblrulefillC{\vbox{\hrule height1pt width\contwidth\vskip%
+  \dblrulegap\hrule height1pt width\contwidth}}
+%!!
+\newlength{\dblruleheightC}
+\settoheight{\dblruleheightC}{\dblrulefillC}
+\newlength{\@fhd}
+\newlength{\@rubwidth}
+\newlength{\@restrub}
+
+\def\titleeng#1{\gdef\@titleeng{#1}}\edef\@titleeng{}%
+\def\toctitleeng#1{\gdef\@toctitleeng{#1}}\edef\@toctitleeng{}%
+\def\authoreng#1{\gdef\@authoreng{#1}}\edef\@authoreng{}%
+\def\abstracteng#1{\gdef\@abstracteng{#1}}\edef\@abstracteng{}%
+\def\keywordseng#1{\gdef\@keywordseng{#1}}\edef\@keywordseng{}%
+\def\grants#1{\gdef\@grants{#1}}\edef\@grants{}%
+\def\titlerunning#1{\gdef\@titlerunning{#1}}\edef\@titlerunning{}%
+\def\authorrunning#1{\gdef\@authorrunning{#1}}\edef\@authorrunning{}%
+\def\toctitle#1{\gdef\@toctitle{#1}}\edef\@toctitle{}%
+\gdef\tocauthor#1{\gdef\@tocauthor{#1}}\edef\@tocauthor{}
+\gdef\tocauthoreng#1{\gdef\@tocauthoreng{#1}}\edef\@tocauthoreng{}
+\def\NDcite#1{\gdef\@NDcite{#1}}\edef\@NDcite{???}
+\def\JournalName#1{\gdef\@JournalName{#1}}\edef\@JournalName{???}%
+\def\JournalNameEng#1{\gdef\@JournalNameEng{#1}}\edef\@JournalNameEng{???}%
+\def\ContentsHeadLineRusA#1{\gdef\@ContentsHeadLineRusA{#1}}\edef\@ContentsHeadLineRusA{???}%
+\def\ContentsHeadLineA#1{\gdef\@ContentsHeadLineA{#1}}\edef\@ContentsHeadLineA{???}%
+\def\ContentsHeadLineB#1{\gdef\@ContentsHeadLineB{#1}}\edef\@ContentsHeadLineB{???}
+\def\ContentsHeadLineC#1{\gdef\@ContentsHeadLineC{#1}}\edef\@ContentsHeadLineC{???}
+%
+\def\SHORTjournalPREFIX#1{\gdef\@SHORTjournalPREFIX{#1}}\edef\@SHORTjournalPREFIX{!!!!}%
+\def\LONGjournalPREFIX#1{\gdef\@LONGjournalPREFIX{#1}}\edef\@LONGjournalPREFIX{!!!!}%
+%
+\def\OrigVolumeNo#1{\gdef\@OrigVolumeNo{#1}}\edef\@OrigVolumeNo{4?}%
+\def\OrigIssueNo#1{\gdef\@OrigIssueNo{#1}}\edef\@OrigIssueNo{5?}%
+\def\TransPartNo#1{\gdef\@TransPartNo{#1}}\edef\@TransPartNo{0?}%
+\def\OrigYearOfIssue#1{\gdef\@OrigYearOfIssue{#1}}\edef\@OrigYearOfIssue{555?}%
+\def\OrigCopyrightYear#1{\gdef\@OrigCopyrightYear{#1}}\edef\@OrigCopyrightYear{666?}%
+\def\OrigVolumeNo#1{\gdef\@OrigVolumeNo{#1}}\edef\@OrigVolumeNo{7?}%
+\def\OrigIssueNo#1{\gdef\@OrigIssueNo{#1}}\edef\@OrigIssueNo{8?}%
+\def\OrigPages#1{\gdef\@OrigPages{#1}}\edef\@OrigPages{00?--99?}%
+\def\OrigCopyrightedAuthors#1{\gdef\@OrigCopyrightedAuthors{#1}}%
+\edef\@OrigCopyrightedAuthors{Ivanoff, Petroff, Sidoroff ???}%
+\def\OrigLanguage#1{\gdef\@OrigLanguage{#1}}%
+\edef\@OrigLanguage{Russian}
+%
+\def\receivedaccepted#1.#2.#3.{%
+        \def\@receivedaccepte@day{#1}%
+        \def\@receivedaccepte@month{#2}\def\@receivedaccepte@year{#3}%
+        \gdef\@receivedaccepted{%
+                Получено и принято к печати \@receivedaccepte@day\
+                \ifcase\@receivedaccepte@month\or
+                января\or февраля\or марта\or апреля\or мая\or июня\or
+                июля\or августа\or сентября\or октября\or ноября\or декабря\fi\
+                \@receivedaccepte@year\ года}%
+        \gdef\@receivedacceptedeng{%
+				Received and accepted 
+                \ifcase\@receivedaccepte@month\or
+                January\or February\or March\or April\or May\or June\or
+                July\or August\or September\or October\or November\or December\fi\
+				\@receivedaccepte@day, \
+                \@receivedaccepte@year}%
+        }
+\def\received#1.#2.#3.{%
+        \def\@receive@day{#1}%
+        \def\@receive@month{#2}\def\@receive@year{#3}%
+        \gdef\@received{%
+				Received
+                \ifcase\@receive@month\or
+                January\or February\or March\or April\or May\or June\or
+                July\or August\or September\or October\or November\or December\fi\
+				\@receive@day, \
+                \@receive@year}%
+        \gdef\@receivedeng{%
+				Received
+                \ifcase\@receive@month\or
+                January\or February\or March\or April\or May\or June\or
+                July\or August\or September\or October\or November\or December\fi\
+				\@receive@day, \
+                \@receive@year}%
+        }
+\def\accepted#1.#2.#3.{%
+        \def\@accepted@day{#1}%
+        \def\@accepted@month{#2}\def\@accepted@year{#3}%
+        \gdef\@accepted{%
+                Accepted
+                \ifcase\@accepted@month\or
+                January\or February\or March\or April\or May\or June\or
+                July\or August\or September\or October\or November\or December\fi\
+				\@accepted@day, \
+                \@accepted@year}%
+        \gdef\@acceptedeng{%
+                Accepted
+                \ifcase\@accepted@month\or
+                January\or February\or March\or April\or May\or June\or
+                July\or August\or September\or October\or November\or December\fi\
+				\@accepted@day, \
+                \@accepted@year}%
+        }
+\def\printed#1.#2.#3.{%
+        \def\@printed@day{#1}%
+        \def\@printed@month{#2}\def\@printed@year{#3}%
+        \gdef\@printed{%
+                Принято к печати \@printed@day\
+                \ifcase\@printed@month\or
+                января\or февраля\or марта\or апреля\or мая\or июня\or
+                июля\or августа\or сентября\or октября\or ноября\or декабря\fi\
+                \@printed@year\ года}%
+        \gdef\@printedeng{%
+                accepted
+                \ifcase\@printed@month\or
+                January\or February\or March\or April\or May\or June\or
+                July\or August\or September\or October\or November\or December\fi\
+				\@printed@day, \
+                \@printed@year}%
+        }
+\def\ArticleEngHead{\vspace{30pt}\par
+	\noindent{\bf\large \@titleeng}\\[7pt]
+	\ifx\@authoreng\@empty \else \@authoreng\\[5pt]\fi
+	\ifx\@affiliationeng\@empty \else {\small\@affiliationeng}\\[5pt]\fi
+	\ifx\@abstracteng\@empty \else \@abstracteng\\[5pt]\fi
+	\ifx\@amsmsc\@empty \else MSC 2010: \@amsmsc\\\fi
+	\ifx\@keywordseng\@empty \else Keywords: \@keywordseng\\[5pt]\fi
+	\ifx\@receivedaccepted\@empty{\ifx\@received\@empty \else{\small\@receivedeng\ifx\@accepted\@empty {\ifx\@printed\@empty \else, \@printedeng\fi}\else, \@acceptedeng\fi}\\\fi} \else \small\@receivedacceptedeng\\\fi
+	{\small Citation: {\em \@JournalNameEng},\ \@OrigYearOfIssue,
+	vol.~\@OrigVolumeNo, no.~\@OrigIssueNo,~%
+		\engonepagearticle@sw%
+		{p.~\thepage.}% Случай одной страницы
+		{pp.~\pageref{FirstPage:\@nameincfi}--\pageref{LastPage:\@nameincfi}} %
+	(Russian)\par}}
+%
+\def\ArticleDataHeadA#1{\gdef\@ArticleDataHeadAB{#1}}
+\edef\@ArticleDataHeadA{\noexpand\hspace*{13mm}\ \ {\noexpand\color[cmyk]{0.25,1,1,0.25}\noexpand\rule[-6mm]{4pt}{14mm}}\ \
+	\noexpand\parbox{\textwidth}{\noexpand\it Submitted to \noexpand\rm\noexpand\@JournalName%, \noexpand\@OrigYearOfIssue,
+	%vol.~\noexpand\@OrigVolumeNo, no.~\noexpand\@OrigIssueNo,~%
+	%	\noexpand\engonepagearticle@sw%
+	%	{p.~\noexpand\thepage.}% Случай одной страницы
+	%	{pp.~\noexpand\thepage--\noexpand\pageref{LastPage:\noexpand\@nameincfi}.
+\noexpand\\[1pt]
+	Full-texts are available at {\noexpand\sffamily\noexpand\@NDcite}\noexpand\\[1.5pt]%
+    DOI: {10.20537/nd180000}}%
+}%
+\def\ArticleDataHeadB#1{\gdef\@ArticleDataHeadB{#1}}\edef\@ArticleDataHeadB{}%
+\def\ArticleDataHeadC#1{\gdef\@ArticleDataHeadC{#1}}\edef\@ArticleDataHeadC{}%
+%!!
+\def\ArticleDataFoot#1{\gdef\@ArticleDataFoot{#1}}%
+\def\Rubrika#1{\gdef\@@Rubrika{#1}%
+\gdef\@Rubrika{\raisebox{.5\dblruleheight}%
+{\raisebox{-.5\height}{\normalfont\textbf{\small\addspaceskip{1.5}{1.5}\shortstack{#1}}}}}%
+}%
+\edef\@Rubrika{}\edef\@@Rubrika{}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\CRubrika#1{\gdef\@@CRubrika{#1}%
+\gdef\@CRubrika{\raisebox{.5\dblruleheight}%
+{\raisebox{-.5\height}{\normalfont\textbf{\small\addspaceskip{1.5}{1.5}\shortstack{#1}}}}}
+}%
+\edef\@CRubrika{}\edef\@@CRubrika{}%
+%%%%%
+\def\ERubrika#1{\gdef\@@ERubrika{#1}%
+\gdef\@ERubrika{\raisebox{.5\dblruleheight}%
+{\raisebox{-.5\height}{\normalfont\textbf{\small\addspaceskip{1.5}{1.5}\shortstack{#1}}}}}
+}%
+\edef\@ERubrika{}\edef\@@ERubrika{}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 04.04.2001 Для английской версии
+\def\SubRubrika#1{\gdef\@@SubRubrika{#1}%
+\gdef\@SubRubrika{#1}%
+\gdef\@RubrikaAndSubRubrika{\raisebox{.5\dblruleheight}%
+{\raisebox{-.5\height}{\normalfont\textbf{\small\addspaceskip{1.5}{1.5}\shortstack{\@Rubrika\\#1}}}}}
+}%
+\edef\@SubRubrika{}\edef\@@SubRubrika{}%
+% 04.04.2001 Для английской версии
+\edef\@RubrikaAndSubRubrika{}%
+%
+\def\CSubRubrika#1{\gdef\@CSubRubrika{#1}}
+\edef\@CSubRubrika{}%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\f@urdigit#1{%
+\begingroup\count0=#1%
+\count1=\count0\divide\count1by10\multiply\count1by-10\advance\count1by\count0%
+\xdef\one@mydate{\the\count1}%
+\divide\count0by10%
+\count1=\count0\divide\count1by10\multiply\count1by-10\advance\count1by\count0%
+\xdef\two@mydate{\the\count1}%
+\divide\count0by10%
+\count1=\count0\divide\count1by10\multiply\count1by-10\advance\count1by\count0%
+\xdef\three@mydate{\the\count1}%
+\divide\count0by10%
+\count1=\count0\divide\count1by10\multiply\count1by-10\advance\count1by\count0%
+\xdef\four@mydate{\the\count1}%
+\endgroup%
+\four@mydate\three@mydate\two@mydate\one@mydate}
+
+\def\tw@digit#1{%
+\begingroup\count0=#1%
+\count1=\count0\divide\count1by10\multiply\count1by-10\advance\count1by\count0%
+\xdef\one@mydate{\the\count1}%
+\divide\count0by10%
+\count1=\count0\divide\count1by10\multiply\count1by-10\advance\count1by\count0%
+\xdef\two@mydate{\the\count1}%
+\endgroup%
+\two@mydate\one@mydate}
+
+\edef\@ArticleDataFootRus{\noexpand\MakeTextUppercase{\noexpand\@JournalNameRus}\noexpand\quad%
+~\noexpand\@nameVolumeRus~\noexpand\@OrigVolumeNo\noexpand\quad~\noexpand\@nameIssueRus~%
+\noexpand\@OrigIssueNo\noexpand\quad~\noexpand\@OrigYearOfIssue}%
+
+\edef\@ArticleDataFoot{\noexpand\small\noexpand\thepage}%
+
+\def\clearheadinfo{\gdef\@author{No Author Given}%
+                   \gdef\@title{No Title Given}%
+                   \gdef\@subtitle{}%
+                   \gdef\@institute{No Institute Given}%
+                   \gdef\@thanks{}%
+                   \gdef\@titlerunning{}
+                   \gdef\@authorrunning{}%
+                   \gdef\@toctitle{}
+                   \gdef\@tocauthor{}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcount\cntone
+\newcount\cnttwo
+\newcount\nullpage       % последняя страница предыдущего номера
+\nullpage=0
+
+\def\leftauth{\cntone=\c@page
+	\advance\cntone by -1 \advance\cntone by -\nullpage
+	\cnttwo=\cntone \divide\cnttwo by 16\multiply\cnttwo by 16
+	\ifnum\cntone=\cnttwo\divide\cnttwo by 16\advance\cnttwo by 1
+	\hbox to 2em{\ifnum\cnttwo>1\bfseries\number\cnttwo\fi\hfil}
+	\else\hbox to 2em{\hfil}\fi}
+
+\def\rightauth{\cntone=\c@page
+	\advance\cntone by -3 \advance\cntone by -\nullpage
+	\cnttwo=\cntone \divide\cnttwo by 16\multiply\cnttwo by 16
+	\ifnum\cntone=\cnttwo\divide\cnttwo by 16\advance\cnttwo by 1
+	{\ifnum\cnttwo>1{\bfseries\number\cnttwo}*\fi}\fi}
+
+\def\Leftauth{\cntone=\c@page
+	\advance\cntone by -1 \advance\cntone by -\nullpage
+	\cnttwo=\cntone \divide\cnttwo by 16\multiply\cnttwo by 16
+	\ifnum\cntone=\cnttwo \divide\cnttwo by 16\advance\cnttwo by 1
+	{\ifnum\cnttwo>1\footnotesize\hbox to
+	2em{\bfseries\number\cnttwo\hfil}
+	\hbox{\@ArticleDataFootRus} \else \hfil{\small\thepage}\fi} \else
+	\hfil{\small\thepage}\fi}
+
+\def\Rightauth{\cntone=\c@page
+	\advance\cntone by -3 \advance\cntone by -\nullpage
+	\cnttwo=\cntone \divide\cnttwo by 16\multiply\cnttwo by 16 \hbox
+	to 0pt{\hss\ifnum\cntone=\cnttwo\divide\cnttwo by 16
+	\advance\cnttwo by 1 {\ifnum\cnttwo>1
+	\footnotesize{\bfseries\number\cnttwo}*\else{}\fi} \else{}\fi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 04.04.2001
+\def\tinyhead{\tiny}%
+\def\ps@titlepage{%
+	\settoheight{\@fhd}{\@ArticleDataHeadA}%
+	\addtolength{\FirstHeadDepth}{-\@fhd}%
+	\setbox0=\hbox to \textwidth
+	{\small\makebox[0pt][l]{\@ArticleDataHeadA}%
+	\raisebox{-1.5\FirstHeadDepth}{\makebox[\textwidth][c]%
+	{%
+	\setlength{\@restrub}{\textwidth}%
+%	\settowidth{\@rubwidth}{\@RubrikaAndSubRubrika}%
+%	\ifdim\@rubwidth=0pt%
+%	\settowidth{\@rubwidth}{\@Rubrika}
+	\let\@RubrikaAndSubRubrika\@Rubrika
+%	\kern-3pt
+%	\fi%
+%	\ifdim\@rubwidth>0pt
+	%
+%	\addtolength{\@restrub}{-\@rubwidth}%
+%	\addtolength{\@restrub}{-2em}%
+	%
+%	\else \fi
+	%
+	\dblrulefill{.5\@restrub}\hfill
+	\raisebox{-10mm}{\makebox[0pt][c]{\underline{\@RubrikaAndSubRubrika}}}%
+	\hfill\dblrulefill{.5\@restrub}%
+%
+%	\setlength{\@restrub}{\textwidth}%
+%	\settowidth{\@rubwidth}{\@RubrikaAndSubRubrika}%
+%	\ifdim\@rubwidth=0pt%
+%	\settowidth{\@rubwidth}{\@Rubrika}
+%	\let\@RubrikaAndSubRubrika\@Rubrika
+%	\kern-3pt
+%	%!!
+%	\fi%
+%	\ifdim\@rubwidth>0pt
+%	%
+%	\addtolength{\@restrub}{-\@rubwidth}%
+%	\addtolength{\@restrub}{-2em}%
+%	%
+%	\else \fi
+%	%
+%	\dblrulefill{.5\@restrub}\hfill
+%	\@RubrikaAndSubRubrika\hfill\dblrulefill{.5\@restrub}%
+%
+}}%
+%
+\hfill}
+\gdef\@CRubrika{}%
+\gdef\@ERubrika{}%
+\let\@mkboth\@gobbletwo
+      \def\@@oddfoot{\hbox to \textwidth{\small\bf%
+              \hrulefill\;Submitted to~\MakeUppercase{\@JournalName}%,\ \@OrigYearOfIssue,\ \@OrigVolumeNo%
+%	      (\@OrigIssueNo),\ \pageref{FirstPage:\@nameincfi}--\pageref{LastPage:\@nameincfi}
+\;\hrulefill{}}}%
+      \def\@oddfoot{\vtop to \headheight  {\@@oddfoot\vss}}%
+      \def\@@evenfoot{\hbox to
+              \textwidth{\small\bf\hrulefill\;\MakeUppercase{\@JournalName},\ \@OrigYearOfIssue,\ %
+	      \@OrigVolumeNo(\@OrigIssueNo),\ \pageref{FirstPage:\@nameincfi}--\pageref{LastPage:\@nameincfi}\;\hrulefill}}%
+      \def\@evenfoot{\vtop to \headheight  {\@@evenfoot\vss}}%
+%
+\def\@oddhead{\unhbox0}
+\def\@evenhead{\unhbox0}
+}%
+
+\def\ps@headings@twoside{%
+\let\@mkboth\@gobbletwo
+%% КОЛОНТИТУЛЫ
+%%%
+      \def\@@oddfoot{\hbox to \textwidth{\small\bf%
+              \hrulefill\;Submitted to~\MakeUppercase{\@JournalName}%,\ \@OrigYearOfIssue,\ \@OrigVolumeNo%
+%	      (\@OrigIssueNo),\ \pageref{FirstPage:\@nameincfi}--\pageref{LastPage:\@nameincfi}
+\;\hrulefill}}%
+      \def\@oddfoot{\vtop to \headheight  {\@@oddfoot\vss}}%
+      \def\@@evenfoot{\hbox to
+              \textwidth{\small\bf\hrulefill\;Submitted to~\MakeUppercase{\@JournalName}%,\ \@OrigYearOfIssue,\ %
+%	      \@OrigVolumeNo(\@OrigIssueNo),\ \pageref{FirstPage:\@nameincfi}--\pageref{LastPage:\@nameincfi}
+\;\hrulefill}}%
+      \def\@evenfoot{\vtop to \headheight  {\@@evenfoot\vss}}%
+%%%
+      \def\@@evenhead{\hbox to \textwidth{\small\bfseries\thepage\hfil
+                   {\itshape\@authorrunning}\strut\hfil}}%
+      \def\@evenhead{\vtop to \headheight  {\@@evenhead\hrule\vss}}%
+      \def\@@oddhead{\hbox to \textwidth{\small\bfseries\hfil
+              {\itshape\@titlerunning}\hfil\thepage\strut}}%
+      \def\@oddhead{\vtop to \headheight{\@@oddhead\hrule\vss}}%
+%
+\def\chaptermark##1{}%
+\def\sectionmark##1{}%
+\def\subsectionmark##1{}%
+}%
+\let\ps@headings@oneside\ps@headings@twoside
+\let\ps@headings\ps@headings@twoside
+%
+\def\ps@myheadings{%
+\let\@mkboth\@gobbletwo
+%% КОЛОНТИТУЛЫ
+%%%
+      \def\@@oddfoot{\hbox to \textwidth{\small\bf%
+              \hrulefill\;\MakeUppercase{\@JournalName},\ \@OrigYearOfIssue,\ \@OrigVolumeNo%
+	      (\@OrigIssueNo)\;\hrulefill{\cfig{embl-nd.eps}}}}%
+      \def\@oddfoot{\vtop to \headheight  {\@@oddfoot\vss}}%
+      \def\@@evenfoot{\hbox to
+              \textwidth{\small\bf\cfig{embl-nd.eps}\hrulefill\;\MakeUppercase{\@JournalName},\ \@OrigYearOfIssue,\ %
+	      \@OrigVolumeNo(\@OrigIssueNo)\;\hrulefill}}%
+      \def\@evenfoot{\vtop to \headheight  {\@@evenfoot\vss}}%
+%%%
+      \def\@evenhead{}%
+      \def\@oddhead{}%
+%
+\def\chaptermark##1{}%
+\def\sectionmark##1{}%
+\def\subsectionmark##1{}%
+}%
+
+\newsavebox{\mytitlepagefootbox}
+\sbox{\mytitlepagefootbox}{~}
+\def\ps@mytitlepage{%
+\settoheight{\@fhd}{\@ArticleDataHeadA}%
+\addtolength{\FirstHeadDepth}{-\@fhd}%
+\setbox0=\hbox to \textwidth
+{\footnotesize\slshape\makebox[0pt][l]{\@ArticleDataHeadRusA}%
+\raisebox{-\FirstHeadDepth}{\makebox[\textwidth][c]%
+{%
+\setlength{\@restrub}{\textwidth}%
+\settowidth{\@rubwidth}{\@Rubrika}%
+\ifdim\@rubwidth>0pt
+\addtolength{\@restrub}{-\@rubwidth}%
+\addtolength{\@restrub}{-2em}%
+\fi \dblrulefill{.5\@restrub}\hfill
+\@Rubrika\hfill\dblrulefill{.5\@restrub}%
+}%
+}%
+\hfill}
+\gdef\@CRubrika{}%
+\gdef\@ERubrika{}%
+\let\@mkboth\@gobbletwo
+\def\@oddfoot{\usebox{\mytitlepagefootbox}}%
+\def\@evenfoot{\usebox{\mytitlepagefootbox}}%
+%
+\def\@oddhead{\unhbox0}
+\def\@evenhead{\unhbox0}
+}%
+
+%%------------------------------------------------------------------------------
+\newcounter{starfootnote}
+\newlength\footnotehangindent
+\setlength{\footnotehangindent}{1.8em}
+%%------------------------------------------------------------------------------
+\newcount\n@author % счетчик авторов
+% Дополнение: адрес организации представившей статью
+\def\firstaffiliation#1{\appdef@eval{\@firstaffiliation}{#1}}\edef\@firstaffiliation{}%
+% Адрес после нумерованных адресов
+\def\lastaffiliation#1{\appdef@eval{\@lastaffiliation}{#1}}\edef\@lastaffiliation{}%
+% Адреса по английских
+\def\affiliationeng#1{\gdef\@affiliationeng{#1}}\edef\@affiliationeng{}%
+% Дополнение:
+\def\firstcollaboration#1{\gdef\@firstcollaboration{#1}}\edef\@firstcollaboration{}%
+% Дополнение:
+\def\jouSHORTjournalPREFIX#1{\relax}
+\def\jouOrigYearOfIssue#1{\relax}
+\def\joupaperfilename#1{\relax}
+\let\startauthor\relax
+\let\endauthor\relax
+\def\jouauthorsnumber#1{\relax}
+\let\starttocauthor\relax
+\let\endtocauthor\relax
+\let\startsurname\relax
+\let\endsurname\relax
+\let\startfirstname\relax
+\let\endfirstname\relax
+\let\startkey\relax
+\let\endkey\relax
+\let\startprintkey\relax
+\let\endprintkey\relax
+\let\jouCSubRubrika\relax
+\let\jouCRubrika\relax
+\let\startCSubRubrika\relax
+\let\endCSubRubrika\relax
+\let\startCRubrika\relax
+\let\endCRubrika\relax
+\let\startauthorsjou\relax
+\let\endauthorsjou\relax
+\let\startfirstcollaboration\relax
+\let\endfirstcollaboration\relax
+\let\starttoctitle\relax
+\let\endtoctitle\relax
+\def\firstendenglishpaperpage#1{\gdef\@firstendenglishpaperpage{#1}}\edef\@firstendenglishpaperpage{???-???}%
+\def\firstendrussianpaperpage#1{\gdef\@firstendrussianpaperpage{#1}}\edef\@firstendrussianpaperpage{}%
+\def\surname#1{\noexpand\startsurname #1\noexpand\endsurname}
+\def\firstname#1{\noexpand\startfirstname #1\noexpand\endfirstname}
+\def\firstauthor#1{\gdef\@firstauthor{#1}}\edef\@firstauthor{???}%
+\def\jouOrigVolumeNo#1{\relax}
+\def\jouOrigIssueNo#1{\relax}
+\def\joufirstendruspaperpage#1{\relax}
+\def\joufirstendrussianpaperpage#1{\relax}
+\def\joufirstendengpaperpage#1{\relax}
+\def\joufirstendenglishpaperpage#1{\relax}
+%! 18.11.2005
+\def\jouydknumbers#1{\relax}
+\def\jouamsnumbers#1{\relax}
+%!!
+%%------------------------------------------------------------------------------
+% Дополнение:
+\def\@fnsymbolstar#1{\ensuremath{\ifcase#1\or \mbox{*}\or \mbox{**}\or \mbox{***}\or
+  \mbox{****}\or \mbox{*****}\or \mbox{******}\or  \mbox{*******}\or \mbox{********}\or
+  \mbox{*********}\or \mbox{**********}\or \mbox{***********}\or
+  \mbox{************}
+  \else\@ctrerr\fi}}
+%%------------------------------------------------------------------------------
+% Дополнение:
+\def\afterauthors#1{\gdef\@after@authors{#1}}\edef\@after@authors{\relax}%
+\def\lastpage@putlabel{%
+ \if@filesw
+  \begingroup
+  \setcounter{lastpaperpage}{\value{page}}
+  \advance\c@lastpaperpage\m@ne
+    \immediate\write\@auxout{\string\newlabel{LastPage:\@nameincfi}{{}{\thelastpaperpage}}}%
+  \endgroup
+ \fi
+%!
+\CONT@sw{\@booleanfalse\CONT@sw}{%
+%
+% Расчет номеров последней страницы статьи
+%
+\setcounter{lastpaperpage}{\value{page}}
+\advance\c@lastpaperpage\m@ne
+\setcounter{affil}{\value{lastpaperpage}}
+\addtocounter{affil}{-\value{firstpaperpage}}
+\setcounter{pslastpaperpage}{\value{psfirstpaperpage}}
+\addtocounter{pslastpaperpage}{\value{affil}}
+\setcounter{affil}{0} \setcounter{pspage}{\value{pslastpaperpage}}
+%!!
+\message{!!!\space lastpageputlabel:\space \@nameincfi.tex^^J}%
+\message{\space\space\space\space firstpaperpage\space\space\space:\space\thefirstpaperpage^^J}%
+\message{\space\space\space\space lastpaperpage\space\space\space\space :\space \thelastpaperpage^^J}%
+\message{\space\space\space\space psfirstpaperpage\space:\space \thepsfirstpaperpage^^J}%
+\message{\space\space\space\space pslastpaperpage\space\space :\space \thepslastpaperpage^^J}%
+\message{\space\space\space\space endinputpaperpage:\space \theendinputpaperpage^^J}%
+\ifnum\thelastpaperpage=\theendinputpaperpage\relax%
+\else{%
+\setcounter{affil}{\value{lastpaperpage}}
+\addtocounter{affil}{-\value{endinputpaperpage}}
+\message{^^J!!!??? Add \theaffil \space float pages for file \@nameincfi.tex }%
+\message{Press <return> key to continue. }%
+    \read\m@ne to \@tempa
+\setcounter{affil}{0}
+}%
+\fi
+}%
+}%
+%%------------------------------------------------------------------------------
+\renewcommand\title[2][]{%
+ \def\@title{#2}%
+ \def\@shorttitle{#1}%
+ \let\@AF@join\@title@join
+%!
+\@ifx@empty{\@toctitle}{\appdef@eval \@toctitle\@title}{}%
+\@ifx@empty{\@titlerunning}{\def\@titlerunning{#1}}{}%
+}%
+\def\@author@def#1#2{%
+ \move@AU\move@AF\move@AUAF
+ \let\@AF@join\@author@join
+ #1%
+ \def\@author{{#2}{}}%
+%!
+\def\@author@next{\startauthor #2\endauthor}
+\@ifx@empty{\@authors@jou}%
+{\@ifx@empty{\@author@step}{}{\appdef@eval
+\@authors@jou\@author@step}}%
+{%
+\@ifx@empty{\@author@step}{}%
+{%
+\appdef \@authors@jou{\ignorespaces}%
+\appdef \@authors@jou{\unskip,\space}%
+\appdef@eval \@authors@jou\@author@step%
+}%
+}%
+\let\@author@step = \@author@next
+\advance\n@author\@ne
+%!!
+}%
+\def\@author@finish{%
+ \move@AU\move@AF
+ \@ifx{\AU@grp\@empty}{}{%
+  \@ifx{\AF@grp\@empty}{%
+   \begingroup
+    \let\href\@secondoftwo
+    \let\AU@opr\@firstoftwo
+    \let\CO@opr\@firstoftwo
+    \class@warn{Assuming \string\noaffiliation\space for \AU@grp}%
+   \endgroup
+   \begingroup\@affiliation{\blankaffiliation}%\endgroup in \@affiliation
+   \move@AF
+  }{}%
+ }%
+ \move@AUAF
+%!
+\@ifx@empty{\@authors@jou}{\appdef@eval \@authors@jou\@author@step}%
+% Для русской и английской версий
+{\appdef \@authors@jou{\ifnum\n@author>2{,}\fi\ifnum\n@author=\tw@{,}\fi\space }%
+\appdef@eval \@authors@jou\@author@step}%
+}%
+\def\frontmatter@footnote#1{%
+ \begingroup
+  \@booleanfalse\temp@sw
+  \def\@tempa{#1}%
+  \let\@tempb\@empty
+  \def\@TBN@opr{\y@match\@tempa}%
+  \@FMN@list
+  \temp@sw{%
+   \expandafter\frontmatter@footnotemark
+   \expandafter{\@tempb}%
+  }{%
+   \stepcounter\@mpfn
+   \protected@xdef\@tempb{\the\csname c@\@mpfn\endcsname}%
+   \expandafter\frontmatter@footnotemark
+   \expandafter{\@tempb}%
+   \expandafter\g@addto@macro
+   \expandafter\@FMN@list
+   \expandafter{%
+   \expandafter \@TBN@opr
+   \expandafter {\@tempb}{#1}%
+               }%
+  }%
+ \endgroup
+}%
+%%------------------------------------------------------------------------------
+\def\frontmatter@footnote@star#1{%
+ \begingroup
+  \@booleanfalse\temp@sw
+  \def\@tempa{#1}%
+  \let\@tempb\@empty
+  \def\@TBN@opr{\y@match\@tempa}%
+  \@FMNS@list
+  \temp@sw{%
+   \expandafter\frontmatter@footnotemark@star
+   \expandafter{\@tempb}%
+  }{%
+   \global\advance\c@starfootnote\@ne
+   \protected@xdef\@tempb{\the\csname c@starfootnote\endcsname}%
+   \expandafter\frontmatter@footnotemark@star
+   \expandafter{\@tempb}%
+   \expandafter\g@addto@macro
+   \expandafter\@FMNS@list
+   \expandafter{%
+   \expandafter \@TBN@opr
+   \expandafter {\@tempb}{#1}%
+               }%
+  }%
+ \endgroup
+}%
+%%------------------------------------------------------------------------------
+\def\frontmatter@footnotemark@star#1{%
+%\nolinebreak\textsuperscript{\@fnsymbolstar\c@starfootnote}\nolinebreak
+\nolinebreak\textsuperscript{}\nolinebreak
+}%
+%%------------------------------------------------------------------------------
+\def\frontmatter@footnotemark#1{%
+ \leavevmode
+ \ifhmode\edef\@x@sf{\the\spacefactor}\nobreak\fi
+  \begingroup
+   \hyper@linkstart {link}{frontmatter@#1}%
+    \csname c@\@mpfn\endcsname#1\relax
+    \def\@thefnmark{\thempfn}%
+    \@makefnmark
+   \hyper@linkend
+  \endgroup
+ \ifhmode\spacefactor\@x@sf\fi
+ \relax
+}%
+%%------------------------------------------------------------------------------
+\def\@keywords@produce#1{%
+	\parbox[t]{\textwidth}{\parindent=2em{\@keywords@name~\textrm{#1} \hfill}}{}
+	}%
+\def\frontmatter@footnote@produce@footnote{%
+ \let\@TBN@opr\present@FM@footnote
+ \def\@makefnmark{\hbox{\@textsuperscript{\normalfont\@thefnmark}}}%
+ \@FMN@list
+ \global\let\@FMN@list\@empty
+}%
+\def\present@FM@footnote#1#2{%
+ \begingroup
+  \csname c@\@mpfn\endcsname#1\relax
+  \def\@thefnmark{\thempfn}%
+  \frontmatter@footnotetext{#2}%
+ \endgroup
+}%
+%%------------------------------------------------------------------------------
+% Дополнение:
+\def\frontmatter@footnote@produce@footnote@star{%
+ \let\@TBN@opr\present@FMNS@footnote
+ \def\@makefnmark{\hbox{\@textsuperscript{\normalfont\@thefnmark}}}%
+ \@FMNS@list
+ \global\let\@FMNS@list\@empty
+}%
+%%------------------------------------------------------------------------------
+% Дополнение:
+\def\present@FMNS@footnote#1#2{%
+ \begingroup
+  \let\thefootnote\frontmatter@thefootnote@star
+  \csname c@\@mpfn\endcsname#1\relax
+  \def\@thefnmark{\thempfn}%
+  \frontmatter@footnotetext{#2}%
+ \endgroup
+}%
+%%%
+%%% фоорматирование титульной страницы
+%%%
+\def\titleblock@produce{%
+ \begingroup
+%  \noindent\@ydk@produce\@ydk\par% УДК
+  \noindent\@amsmsc@produce\@amsmsc\par% AMS
+%
+\gdef\footnoterule{\kern-3\p@
+	\rule{0pt}{30pt}\hrule \@width 2.5in \kern 2.6\p@} % the \hrule is .4pt high
+  \ifx\@receivedaccepted\@empty
+    \begingroup
+      \ifx\@received\@empty
+      \else
+    	\begingroup
+    	\def\@thefnmark{}\frontmatter@footnotetext{%
+    	\vspace{-8pt}%
+    	\endgraf\@received
+    	\ifx\@accepted\@empty \ifx\@printed\@empty\else\\%
+    	\@printed\fi \else\\%
+    	\@accepted\fi\vskip8pt
+    		\hrule \@width 2.5in % the \hrule is .4pt high
+    	}\endgroup
+        \fi
+    \endgroup
+    \else 
+        \begingroup
+    	\def\@thefnmark{}\frontmatter@footnotetext{%
+    	\vspace{-8pt}%
+    	\endgraf\@receivedaccepted%
+            \vskip8pt
+    		\hrule \@width 2.5in % the \hrule is .4pt high
+    	}\endgroup
+  \fi
+  \ifx\@grants\@empty
+  \else
+	\begingroup
+	\def\@thefnmark{}\frontmatter@footnotetext{%
+	\vspace{-8pt}%
+	\endgraf\@grants\vskip8pt
+		\hrule \@width 2.5in % the \hrule is .4pt high
+	}\endgroup
+  \fi
+  \let\footnote\footnote@latex
+  \let\@makefnmark\@makefnmark@latex
+  \let\@footnotemark\@footnotemark@latex
+% Сноски в виде звездочек
+% Переносим в \beginpaper, чтобы учесть возможную * в \title
+  \let\@makefnmark\frontmatter@makefnmark
+  \frontmatter@setup
+  \thispagestyle{titlepage}\label{FirstPage:\@nameincfi}%
+  \frontmatter@title@produce % название
+%%!!
+  \groupauthors@sw{%
+	   \frontmatter@author@produce@group  % группа авторов
+  }{%
+    \@ifnum{\n@author=\z@}{}{\frontmatter@author@produce@script}%
+%!
+  }%
+  \frontmatter@abstract@produce  % abstract
+	\showKEYS@sw{\rule{0pt}{15pt}\@keywords@produce\@keywords}{}%
+  \par
+  \frontmatter@finalspace
+ \endgroup
+}%
+\def\@startpage{\pageref{FirstPage:\@nameincfi}}%
+\def\@endpage{\pageref{LastPage:\@nameincfi}}%
+%
+% НАСТРОЙКА БИБЛИОГРАФИИ
+%
+\def\NAT@bibsetnum#1{%
+ \setlength{\topsep}{\z@}%
+ \setlength{\itemindent}{\z@}%
+ \setlength{\listparindent}{\z@}%
+ \setlength{\labelwidth}{16pt}%
+ \setlength{\labelsep}{6pt}%
+ \setlength{\leftmargin}{24pt}%
+ \NATx@bibsetnum{\ref{LastBibItem:\@nameincfi}}%
+}%
+\renewenvironment{thebibliography}[1]{%
+ \NAT@thebibliography{#1}%
+ \@clubpenalty\clubpenalty
+ \let\@TBN@opr\present@bibnote
+ \@FMN@list
+ \setlength{\itemsep}{2pt plus 2pt minus 0pt}
+}{%
+ \@endnotesinbib
+ \edef\@currentlabel{\arabic{NAT@ctr}}%
+%! \label{LastBibItem}%
+\immediate\write\@partaux{\string\newlabel{LastBibItem:\@nameincfi}{{\@currentlabel}{\thepage}}}%
+%!!
+ \NAT@endthebibliography
+ \global\let\auto@bib\@empty
+}%
+\def\frontmatter@affiliationfont{\small\itshape}%
+%%------------------------------------------------------------------------------
+\def\frontmatter@author@produce@script{%
+  \begingroup
+    \let\@author@present\@author@present@script
+    \let\AU@temp\@empty
+    \@tempcnta\z@
+    \let\AF@opr \@gobble
+    \def\AU@opr{\@author@count\@tempcnta}%
+    \def\CO@opr{\@collaboration@count\AU@temp\@tempcnta}%
+    \@AAC@list
+    \expandafter\CO@opr\@author@cleared
+    \begingroup
+\frontmatter@authorformat
+\let\AF@opr \@affilID@def
+\let\AU@opr \@author@present
+\def\CO@opr{\@collaboration@present\AU@temp}%
+\set@listcomma@list\AU@temp
+\@AAC@list
+\unskip\unskip
+\@after@authors
+\par
+\endgroup
+    \begingroup
+\frontmatter@above@affiliation@script
+%% Collaboration
+\@ifempty\@firstcollaboration{}{{\normalfont\large\bfseries\@firstcollaboration}\par\smallskip}
+%% Вставляем адрес организации представившей статью
+{\def\@thefnmark{}\frontmatter@footnotetext{\vspace{-16pt}}}
+\ifx\@firstaffiliation\@empty
+	\else
+	{{\def\@thefnmark{}\frontmatter@footnotetext{\rule{0pt}{16pt}\normalfont\small\@firstaffiliation}}}
+	\fi
+\begingroup
+\def\@makefnmark{\relax}%
+     \let\AFF@opr \@affil@script
+     \@AFF@list
+     \@ifnum{\c@affil>\z@}{\vspace*{-\baselineskip}}{}%
+\endgroup
+\@ifempty\@lastaffiliation{}{{\normalfont\small\itshape\@lastaffiliation}\par}
+%!!
+\frontmatter@footnote@produce
+\frontmatter@footnote@produce@footnote@star
+\par
+\endgroup
+  \endgroup
+}%
+\def\frontmatter@thefootnote{%
+   \altaffilletter@sw{\@fnsymbolstar}{\@fnsymbol}\c@footnote
+}%
+\def\frontmatter@thefootnote@star{%
+%       для сносок в адресах
+%	\@fnsymbolstar\c@footnote
+}%
+\def\frontmatter@makefnmark{%
+ \@textsuperscript{%
+  \normalfont\@thefnmark)
+ }%
+}%
+\long\def\frontmatter@makefntext#1{%
+ \noindent
+ \hangindent=0em
+ \Hy@raisedlink{\hyper@anchorstart{frontmatter@\the\c@footnote}\hyper@anchorend}%
+ \hb@xt@\hangindent{\hss\@makefnmark}#1
+}%
+\def\@amsmsc@produce#1{%
+ \showAMS@sw{%
+  \begingroup
+	\parbox[t]{\frontmatter@abstractwidth}{{\small \@amsmsc@name:~\textrm{#1} \hfill}}
+  \endgroup
+ }{}%
+}%
+%! 11.11.2005
+\def\@ydk@produce#1{%
+ \showYDK@sw{%
+  \begingroup
+	\parbox[t]{\frontmatter@abstractwidth}{{\small \@ydk@name:~\textrm{#1} \hfill}}
+  \endgroup
+ }{}%
+}%
+%!!
+%%------------------------------------------------------------------------------
+%% Дополнение: сноски представленные звездочками
+\def\frontmatter@theasterfootnote{\@fnsymbolstar\c@footnote}%
+%%------------------------------------------------------------------------------
+%% Имеется покойник
+%% Ставим \Deceased после \title перед первым \author
+\def\Deceased{\begingroup
+\def\thefootnote{\ensuremath{\dagger}}
+\def\@fnmark{\@thefnmark}
+\footnotetext[1]{Deceased.}%
+\endgroup}
+%%------------------------------------------------------------------------------
+%% Ставим \author{\firstname{И.~И.} \surname{Иванов}\protect\\Deceasedmark}
+\def\Deceasedmark{\begingroup
+\def\thefootnote{\hspace{-3pt}\ignorespaces\ensuremath{\dagger}}
+\footnotemark[1]%
+\endgroup}
+%%------------------------------------------------------------------------------
+\newcommand{\articleinenglish}[1][The text was submitted by the authors in English.]{
+% Для русской и английской версий
+\@booleantrue\ArticleinEnglish@sw
+\edef\@OrigLanguage{English}
+%
+\begingroup
+\endgroup}
+% Для сносок в тексте
+\def\textmakefnmark#1#2{%
+	\c@footnote#1
+	\def\@fnmarkadd{#2}
+	\def\@makefnmark{\hbox{\@textsuperscript{\normalfont\@fnmark}}}
+}%
+% Если необязательный аргумент команды \footnote отрицательный, то
+% знак сноски будет состоять из '*' в количестве, равном абсолютному
+% значению этого аргумента.
+% Если необязательный аргумент команды \footnote равен нулю, то
+% знак сноски будет отсутствовать.
+\newcount\@fncount
+\def\@fnmark{\@fncount=\@thefnmark\relax%
+\ifnum\@thefnmark<0{\loop*\ifnum\@fncount<-1
+\advance\@fncount by 1\repeat}\else{\ifnum\@thefnmark=0$\kern10pt$\else%
+\mbox{\@thefnmark\@fnmarkadd}\fi}\fi}
+%%------------------------------------------------------------------------------
+%% Дополнение:
+\def\columntovsizetrue{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\columntovsize@sw\expandafter\makeatother}%
+\def\columntovsizefalse{\expandafter\makeatletter\expandafter\@booleanfalse\expandafter\columntovsize@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\widetextruletrue{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\widetextrule@sw\expandafter\makeatother}%
+\def\widetextrulefalse{\expandafter\makeatletter\expandafter\@booleanfalse\expandafter\widetextrule@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\widetextrulebelowtrue{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\widetextrulebelow@sw\expandafter\makeatother}%
+\def\widetextrulebelowfalse{\expandafter\makeatletter\expandafter\@booleanfalse\expandafter\widetextrulebelow@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\widetextruleabovetrue{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\widetextruleabove@sw\expandafter\makeatother}%
+\def\widetextruleabovefalse{\expandafter\makeatletter\expandafter\@booleanfalse\expandafter\widetextruleabove@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\nomaketitle{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\nomaketitle@sw\expandafter\makeatother}%
+\def\notitlepage{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\notitlepage@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+% max и min --- в русской версии курсивом, в английской --- прямо
+\def\max{\inEnglish@sw{\mathop{\mathrm{max}}\nolimits}%
+{\mathop{\mathit{max}}\nolimits}}
+\def\min{\inEnglish@sw{\mathop{\mathrm{min}}\nolimits}%
+{\mathop{\mathit{min}}\nolimits}}
+% et al. --- курсивом в английской и прямым в русской версии
+\def\etal{\inEnglish@sw{\textit{ et al.,}}{\textit{ et al.}}}
+%%------------------------------------------------------------------------------
+\newcounter{pspage} % номер текущей страницы, отсчитываемый от начала dvi-файла
+\newcounter{psfirstpaperpage} % номер первой страницы статьи, отсчитываемый от начала dvi-файла
+\newcounter{pslastpaperpage} % номер последней страницы статьи, отсчитываемый от начала dvi-файла
+\newcounter{firstpaperpage} % % текущий номер первой страницы статьи
+\newcounter{lastpaperpage} % % текущий номер последней страницы статьи
+\newcounter{endinputpaperpage} % % текущий номер последней страницы статьи
+\setcounter{psfirstpaperpage}{0}
+\setcounter{pslastpaperpage}{0}
+\setcounter{pslastpaperpage}{0}
+\setcounter{endinputpaperpage}{0}
+%%------------------------------------------------------------------------------
+\def\@removefromreset#1#2{{%
+  \expandafter\let\csname c@#1\endcsname\@removefromreset
+  \def\@elt##1{%
+    \expandafter\ifx\csname c@##1\endcsname\@removefromreset
+    \else
+      \noexpand\@elt{##1}%
+    \fi}%
+  \expandafter\xdef\csname cl@#2\endcsname{%
+    \csname cl@#2\endcsname}}}
+%%------------------------------------------------------------------------------
+\def\endpaperhook{\expandafter\makeatletter\expandafter\class@enddocumenthook\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\inEnglish#1{\inEnglish@sw{#1}{}}
+\def\inRussian#1{\inEnglish@sw{}{#1}}
+%%------------------------------------------------------------------------------
+\def\endclearpage{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\endclearpage@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\twoauthors{\expandafter\makeatletter\expandafter\@booleantrue\expandafter\twoauthors@sw\expandafter\makeatother}%
+%%------------------------------------------------------------------------------
+\def\addspaceskip#1#2{\spaceskip=#1\fontdimen2\the\font plus#2\fontdimen3\the\font%
+\xspaceskip=\spaceskip}
+%%------------------------------------------------------------------------------
+\def\engonepagearticle{\expandafter\makeatletter\expandafter\@booleantrue%
+\expandafter\engonepagearticle@sw\expandafter\makeatother}%
+\def\rusonepagearticle{\expandafter\makeatletter\expandafter\@booleantrue%
+\expandafter\rusonepagearticle@sw\expandafter\makeatother}%
+\@booleanfalse\rusonepagearticle@sw
+\@booleanfalse\engonepagearticle@sw
+%! 31.10.2005
+\def\PublishedInRussianYes{\expandafter\makeatletter\expandafter\@booleantrue%
+\expandafter\PublishedInRussian@sw\expandafter\makeatother}%
+\def\PublishedInRussianNo{\expandafter\makeatletter\expandafter\@booleanfalse%
+\expandafter\PublishedInRussian@sw\expandafter\makeatother}%
+\@booleanfalse\PublishedInRussian@sw
+%%%%%%%%%%%%%%%
+\renewenvironment{titlepage}{%
+  \let\wastwocol@sw\twocolumn@sw
+  \onecolumngrid
+  \thispagestyle{titlepage}%
+  \c@page\z@% article sets this to one not zero???
+}{%
+  \wastwocol@sw{\twocolumngrid}{\newpage}%
+}%
+% 21.12.2001
+\renewenvironment{abstract}{%
+  \aftermaketitle@chk{\begin{abstract}}%
+  \global\setbox\absbox\vbox\bgroup
+   \color@begingroup
+   \columnwidth\textwidth
+   \hsize\columnwidth
+   \@parboxrestore
+   \def\@mpfn{mpfootnote}\def\thempfn{\thempfootnote}\c@mpfootnote\z@
+   \let\@footnotetext\frontmatter@footnotetext
+   \minipagefootnote@init
+   \let\@listdepth\@mplistdepth \@mplistdepth\z@
+   \@minipagerestore
+   \@setminipage
+    \frontmatter@abstractheading
+    \frontmatter@abstractfont
+    \let\footnote\mini@note
+	\ignorespaces
+}{%
+    \par
+    \unskip
+    \minipagefootnote@here
+    \@minipagefalse   %% added 24 May 89
+    \color@endgroup
+  \egroup
+}%
+\def\frontmatter@abstractheading{%
+\vspace{0.1cm}% 29.01.2002
+}%
+  \def\frontmatter@abstractwidth{\textwidth - 2cm}%
+\def\frontmatter@abstractfont{%
+% \small
+  \parindent=2em
+  \advance\leftskip0cm
+  \advance\rightskip0cm
+%! \parskip3\p@\relax
+  }%
+\@ifxundefined\footinbib@sw{\@booleantrue\footinbib@sw}{}%
+\appdef\class@documenthook{%
+  \preprintsty@sw{%
+   \@ifxundefined\titlepage@sw{\@booleantrue\titlepage@sw}{}%
+   \def\baselinestretch{1.5}%
+   \def\frontmatter@abstractwidth{.75\textwidth}%
+   \def\frontmatter@affiliationfont{\it}%
+   \let\section\section@preprintsty
+   \let\subsection\subsection@preprintsty
+   \let\subsubsection\subsubsection@preprintsty
+  }{}%
+ }%
+\def\frontmatter@authorformat{%
+ \skip@\@flushglue
+ \@flushglue\z@ plus.3\hsize\relax
+ \centering
+ \baselineskip3ex
+ \parskip\z@skip
+ \@flushglue\skip@
+%!
+\def\prefixauthorformat{\raisebox{2pt}{\copyright}~\@OrigYearOfIssue~\@nameYearShortRus\quad}
+	\normalfont\large\bfseries
+%!!
+}%
+\def\frontmatter@above@affiliation{\smallskip}%
+\@ifx{\@journal\journal@yadfiz}{%
+\def\frontmatter@affiliationfont{\normalfont\footnotesize\it}%
+}{%
+\def\frontmatter@affiliationfont{\normalfont\small\itshape}%
+}%
+\@ifxundefined\groupauthors@sw{%
+ \clo@groupedaddress
+}{}%
+\def\frontmatter@setup{\normalfont\centering}%
+\def\frontmatter@title@produce{% форматирование названия
+   \begingroup
+	\addvspace{20pt plus 5pt}
+	\LARGE\bfseries\@title\par\addvspace{10pt plus 1pt}
+   \endgroup
+}%
+\def\frontmatter@makefnmark{\@textsuperscript{\normalfont\@thefnmark}}%
+\def\frontmatter@RRAPformat#1{% даты получения и подписания
+ \begingroup
+  \small
+  \parskip.5ex\relax
+  \everypar{\hbox\bgroup\@gobble@leavemode@uppercase}%
+  \def\par{\@ifvmode{}{\unskip\egroup\@@par}}%
+  #1\par
+ \endgroup
+}%
+\def\punct@RRAP{;\egroup\ \hbox\bgroup}%
+\def\@gobble@leavemode@uppercase#1#2{\expandafter\MakeTextUppercase}%
+
+\def\produce@preprints#1{%
+ \preprintsty@sw{%
+  \vtop to \z@{%
+   \def\baselinestretch{1}%
+   \small
+   \let\preprint\preprint@count
+   \count@\z@#1\@ifnum{\count@>\tw@}{%
+    \hbox{%
+     \let\preprint\preprint@hlist
+     #1\setbox\z@\lastbox
+    }%
+   }{%
+    \let\preprint\preprint@cr
+    \halign{\hfil##\cr#1\crcr}%
+    \par
+    \vss
+   }%
+  }%
+ }{}%
+}%
+\def\preprint@cr#1{#1\cr}%
+\def\preprint@count#1{\advance\count@\@ne}%
+\def\preprint@hlist#1{#1\hbox{, }}%
+%\def\section@preprintsty{%
+%  \@startsection
+%    {section}%
+%    {1}%
+%    {\z@}%
+%    {0.8cm \@plus1ex \@minus .2ex}%
+%    {0.5cm \@plus1ex \@minus.2ex}%
+%    {%
+%      \normalfont\small\bfseries
+%      \MakeTextUppercase
+%    }%
+%}%
+%\def\subsection@preprintsty{%
+%  \@startsection
+%   {subsection}%
+%    {2}%
+%    {\z@}%
+%    {.8cm \@plus1ex \@minus .2ex}%
+%    {.5cm \@plus1ex \@minus.2ex}%
+%    {%
+%     \normalfont\small\bfseries
+%    }%
+%}%
+%\def\subsubsection@preprintsty{%
+%  \@startsection
+%    {subsubsection}%
+%    {3}%
+%    {\z@}%
+%    {.8cm \@plus1ex \@minus .2ex}%
+%    {.5cm \@plus1ex \@minus.2ex}%
+%    {%
+%     \normalfont\small\itshape
+%    }%
+%}%
+ \@ifxundefined\author@note{\def\author@note{\rtx@bibnote}}{}%
+%!!
+\setcounter{tocdepth}{0}
+%
+\def\tableofcontents{%
+ \addtocontents{toc}{\string\tocdepth@munge}%
+ \print@toc{toc}%
+ \addtocontents{toc}{\string\tocdepth@restore}%
+}%
+\def\tocdepth@munge{%
+  \let\l@section@saved\l@section
+  \let\l@section\@gobble@tw@
+}%
+\def\@gobble@tw@#1#2{}%
+\def\tocdepth@restore{%
+  \let\l@section\l@section@saved
+}%
+\def\l@part#1#2{\addpenalty{\@secpenalty}%
+ \addvspace{2.25em plus\p@}%
+ \begingroup
+  \@tempdima 3em %
+  \parindent \z@ \rightskip \@pnumwidth %
+  \parfillskip -\@pnumwidth
+  {\large \bf %
+  \leavevmode %
+  #1\hfil \hb@xt@\@pnumwidth{\hss #2}}\par
+  \nobreak %
+ \endgroup
+}%
+\def\l@section#1#2{%
+ \addpenalty{\@secpenalty}%
+ \addvspace{0.2em plus\p@}%
+ \@tempdima 1.6em %
+ \begingroup
+  \parindent \z@ \rightskip \@pnumwidth
+  \parfillskip -\@pnumwidth
+  \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+		 #1\nobreak\mdseries\leaders\hb@xt@0.8em{\hss.\hss}\hfil
+		 \nobreak\hb@xt@\@pnumwidth{\hss #2}\par%
+ 	\penalty\@highpenalty
+ \endgroup%
+}%
+%!
+%\input section.rtx
+%!!
+\def\l@subsection{\@dottedtocline{2}{1.6em}{2.0em}}
+\def\l@subsubsection{\@dottedtocline{3}{5.0em}{1.5em}}
+\def\l@paragraph{\@dottedtocline{4}{6.5em}{1.5em}}
+\def\l@subparagraph{\@dottedtocline{5}{8.0em}{1.5em}}
+\def\listoffigures{\print@toc{lof}}%
+\def\l@figure{\@dottedtocline{1}{1.5em}{2.3em}}
+\def\listoftables{\print@toc{lot}}%
+\let\l@table\l@figure
+\def\tableft@skip@float{\@flushglue}%
+\def\tabmid@skip@float{\@flushglue}%
+\def\tabright@skip@float{\@flushglue}%
+\def\array@row@pre@float{\hline\hline\noalign{\vskip\doublerulesep}}%
+\def\array@row@pst@float{\noalign{\vskip\doublerulesep}\hline\hline}%
+\appdef\appendix{%
+ \let\@hangfrom@section\@hangfrom@appendix
+ \let\@hangfroms@section\@hangfroms@appendix
+ \let\@sectioncntformat\@appendixcntformat
+}%
+\def\@hangfrom@appendix#1#2{%
+ #1\@ifempty{#2}{}{#2}%
+}%
+\def\@hangfroms@appendix#1#2{%
+ #2%
+}%
+\def\@appendixcntformat#1{\hfill\textsl{\appendixname}\par\normalfont\centering}%
+\@ifpackageloaded{natbib}{%
+ \bibpunct{[}{]}{,}{n}{}{,}%
+}{}%
+\def\bibsection{%
+ \@ifx@empty\refname{%
+  \par
+ }{%
+  \section*{\refname}%
+ }%
+}%
+% 11.03.2001
+\def\class@bibsetup#1{\NAT@bibsetup{\ref{LastBibItem:\@nameincfi}}}%
+\let\bibpreamble\@empty
+\def\bibfont{%
+\small
+ \bibsep\z@\relax
+ \let\NAT@bibsetup\@bibsetup
+ \let\@bibsetup\class@bibsetup
+ \@ifxundefined\place@bibnumber{%
+  \let\@biblabel\place@bibnumber@inl
+ }{%
+  \let\@biblabel\place@bibnumber
+ }%
+ \def\newblock{\ }%
+}%
+\newenvironment{theindex}{%
+ \let\wastwocol@sw\twocolumn@sw
+ \columnseprule \z@
+ \columnsep 35\p@
+ \c@secnumdepth-\maxdimen
+ \onecolumngrid
+ \section{\indexname}%
+ \thispagestyle{plain}%
+ \parindent\z@
+ \parskip\z@ plus.3\p@\relax
+ \let\item\@idxitem
+ \wastwocol@sw{\twocolumngrid}{}%
+}{%
+ \onecolumngrid
+}%
+\def\@idxitem{\par\hangindent 40\p@}
+\def\subitem{\par\hangindent 40\p@ \hspace*{20\p@}}
+\def\subsubitem{\par\hangindent 40\p@ \hspace*{30\p@}}
+\def\indexspace{\par \vskip 10\p@ plus5\p@ minus3\p@\relax}
+\def\journal@prb{prb}%
+\def\journal@prl{prl}%
+\def\journal@prstab{prstab}%
+\def\journal@rmp{rmp}%
+\@ifx{\@journal\journal@prb}{%
+ \@ifxundefined\bibnotes@sw{\@booleantrue\bibnotes@sw}{}%
+ \bibpunct{}{}{,}{s}{}{\textsuperscript{,}}%
+ \def\NAT@sort{2}%
+ \def\onlinecite#1{\begingroup\let\@cite\NAT@citenum\citealp{#1}\endgroup}%
+\appdef\class@documenthook{%
+  \@ifxundefined\place@bibnumber{%
+   \def\place@bibnumber{\place@bibnumber@sup}%
+  }{}%
+ }%
+}{}%
+\@ifx{\@journal\journal@prl}{%
+ \@ifxundefined\bibnotes@sw{\@booleantrue\bibnotes@sw}{}%
+ \let\acknowledgmentsname\@empty
+ \let\refname\@empty
+\appdef\class@documenthook{%
+  \lengthcheck@sw{%
+   \Requirepackage{mathtime}%
+  }{}%
+ }%
+ \c@secnumdepth=-\maxdimen
+ \appdef\set@typesize@hook{%
+  \@ifnum{\@pointsize=10\relax}{%
+   \def\normalsize{%
+    \@setfontsize\normalsize\@xpt\@xiipt
+    \abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@
+    \belowdisplayskip \abovedisplayskip
+    \abovedisplayshortskip  \abovedisplayskip
+    \belowdisplayshortskip \abovedisplayskip
+    \let\@listi\@listI
+   }%
+  }{}%
+ }%
+ \appdef\set@pica@hook{%
+  \@ifnum{\@pointsize=10\relax}{%
+   \textheight = 694.0\p@
+  }{}%
+ }%
+}{}%
+\@ifx{\@journal\journal@prstab}{%
+}{}%
+\appdef\class@documenthook{%
+ \@ifxundefined\place@bibnumber{%
+  \def\place@bibnumber{\place@bibnumber@inl}%
+ }{}%
+ \@ifxundefined\@bibstyle{%
+  \def\@bibstyle{apsrev}%
+ }{}%
+}%
+%!
+\appdef\class@documenthook{%
+ \ps@headings
+}%
+%!
+\endinput
